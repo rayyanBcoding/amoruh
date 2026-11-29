@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { getProduct } from "@/lib/db";
+import { getProducts } from "@/lib/db";
 import {
   getDashboardData,
   type ActivityItem,
@@ -49,12 +49,15 @@ export interface DashboardApiResponse {
 }
 
 async function resolveProducts(ids: string[]): Promise<Map<string, DashboardProductRef>> {
-  const unique = Array.from(new Set(ids));
-  const products = await Promise.all(unique.map((id) => getProduct(id)));
+  const wanted = new Set(ids);
   const map = new Map<string, DashboardProductRef>();
-  products.forEach((p, i) => {
-    if (p) map.set(unique[i], { id: p.id, sku: p.sku, brand: p.brand, name: p.name, image: p.image, color: p.color });
-  });
+  if (wanted.size === 0) return map;
+  // getProduct reads the entire catalog; doing it per ID multiplies payload
+  // and datastore requests as dashboard tables grow.
+  const products = await getProducts();
+  for (const p of products) {
+    if (wanted.has(p.id)) map.set(p.id, { id:p.id, sku:p.sku, brand:p.brand, name:p.name, image:p.image, color:p.color });
+  }
   return map;
 }
 
