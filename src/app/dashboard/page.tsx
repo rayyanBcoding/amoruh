@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
 import { Nav } from "@/components/Nav";
 import type { Timeframe } from "@/lib/dashboard-db";
 import type { DashboardApiResponse } from "@/app/api/dashboard/route";
@@ -18,6 +19,7 @@ import { RecentActivityFeed } from "@/components/dashboard/RecentActivityFeed";
 // src/lib/dashboard-db.ts for the aggregation and src/app/api/dashboard/
 // route.ts for the composite endpoint this page calls.
 export default function DashboardPage() {
+  const router = useRouter();
   const [timeframe, setTimeframe] = useState<Timeframe>("30d");
   const [data, setData] = useState<DashboardApiResponse | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -25,17 +27,27 @@ export default function DashboardPage() {
   const load = useCallback(async (tf: Timeframe) => {
     try {
       const res = await fetch(`/api/dashboard?timeframe=${tf}`, { cache: "no-store" });
-      const payload = await res.json();
+      if (res.status === 401) {
+        setData(null);
+        setError("Your session ended. Sign in again to view the dashboard.");
+        router.replace("/login?next=%2Fdashboard");
+        return;
+      }
+      const payload = await res.json().catch(() => null);
       if (!res.ok) {
-        setError(payload?.error ?? "Could not load dashboard data.");
+        setError(payload?.error ?? `Could not load dashboard data (HTTP ${res.status}). Please retry.`);
+        return;
+      }
+      if (!payload) {
+        setError("The dashboard returned an unreadable response. Please retry.");
         return;
       }
       setError(null);
       setData(payload);
     } catch {
-      setError("Network error — is the server running?");
+      setError("Could not reach the dashboard. Check your connection and retry.");
     }
-  }, []);
+  }, [router]);
 
   useEffect(() => {
     // Deferred a tick — react-hooks/set-state-in-effect flags any direct
@@ -54,10 +66,12 @@ export default function DashboardPage() {
       <main className="mx-auto max-w-[1600px] space-y-6 px-6 py-6">
         <h1 className="font-display text-2xl font-extrabold text-ld-white lg:text-3xl">Dashboard</h1>
 
-        {error && <div className="rounded-xl border border-ld-red/40 bg-ld-red/10 px-4 py-3 text-sm font-medium text-ld-red">{error}</div>}
+        {error && <div role="alert" className="rounded-xl border border-ld-red/40 bg-ld-red/10 px-4 py-3 text-sm font-medium text-ld-red">
+          {error} <button type="button" onClick={() => void load(timeframe)} className="ml-3 font-bold underline">Retry</button>
+        </div>}
 
         {!data ? (
-          <div className="flex min-h-[50vh] items-center justify-center">
+          !error && <div className="flex min-h-[50vh] items-center justify-center">
             <p className="animate-pulse text-ld-muted">Loading dashboard…</p>
           </div>
         ) : (

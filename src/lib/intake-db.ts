@@ -399,6 +399,11 @@ export async function getLotsWithRemaining(productId: string): Promise<Inventory
     getPOs(),
   ]);
 
+  return lotsWithRemaining(lots, transactions, pos);
+}
+
+/** Pure join shared by individual and bulk reads; never changes the ledger. */
+function lotsWithRemaining(lots: InventoryLot[], transactions: InventoryTransaction[], pos: PurchaseOrder[]): InventoryLotWithRemaining[] {
   const remainingByLot = new Map<string, number>();
   for (const tx of transactions) {
     remainingByLot.set(tx.lotId, (remainingByLot.get(tx.lotId) ?? 0) + tx.quantityDelta);
@@ -438,15 +443,30 @@ export interface LandedCostEntry {
 export async function getLandedCostByProduct(): Promise<Record<string, LandedCostEntry>> {
   const productIds = await getAllProductIdsWithLots();
 
-  const entries = await Promise.all(
-    productIds.map(async (productId) => {
-      const lots = await getLotsWithRemaining(productId);
-      const weightedAvgLandedCost = computeWeightedAverageLandedCost(lots);
-      const totalRemaining = lots.reduce((sum, l) => sum + l.remaining, 0);
-      const totalRemainingValue = lots.reduce((sum, l) => sum + l.remaining * l.cost.landed, 0);
-      return [productId, { weightedAvgLandedCost, totalRemaining, totalRemainingValue }] as const;
-    })
-  );
+  if (productIds.length === 0) return {};
+  // Shared collections are read once per request, not once for every SKU.
+  const [transactions, pos] = await Promise.all([getAllInventoryTransactions(), getPOs()]);
+  const byProduct = new Map<string, InventoryTransaction[]>();
+  for (const tx of transactions) {
+    const list = byProduct.get(tx.productId) ?? [];
+    list.push(tx);
+    byProduct.set(tx.productId, list);
+  }
+  const entries: (readonly [string, LandedCostEntry])[] = [];
+  // Bound request size instead of firing hundreds of parallel REST commands.
+  const ids = [...new Set(productIds)];
+  for (let start = 0; start < ids.length; start += 100) {
+    const chunk = ids.slice(start, start + 100);
+    const stored = await redis.mget<(InventoryLot[] | null)[]>(...chunk.map(KEYS.lots));
+    chunk.forEach((productId, i) => {
+      const lots = lotsWithRemaining(stored[i] ?? [], byProduct.get(productId) ?? [], pos);
+      entries.push([productId, {
+        weightedAvgLandedCost: computeWeightedAverageLandedCost(lots),
+        totalRemaining: lots.reduce((sum, l) => sum + l.remaining, 0),
+        totalRemainingValue: lots.reduce((sum, l) => sum + l.remaining * l.cost.landed, 0),
+      }]);
+    });
+  }
 
   const result: Record<string, LandedCostEntry> = {};
   for (const [productId, value] of entries) {
