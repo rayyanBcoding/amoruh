@@ -18,6 +18,7 @@ export async function POST(req: Request) {
     operator?: string;
     idempotencyKey?: string;
     allowOversell?: boolean;
+    expectedAuctionNumber?: number;
   };
   try {
     body = await req.json();
@@ -49,6 +50,7 @@ export async function POST(req: Request) {
       operator: body.operator || "Live Show",
       idempotencyKey: body.idempotencyKey,
       allowOversell: body.allowOversell === true,
+      expectedAuctionNumber: body.expectedAuctionNumber,
     });
 
     broadcastStateChanged("live-record-sale");

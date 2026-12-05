@@ -1,3 +1,4 @@
+import { SalesError } from "@/lib/sales-analytics";
 import { NextResponse } from "next/server";
 import { getActiveSession, goLiveRecordNoSale } from "@/lib/live-db";
 import { broadcastStateChanged } from "@/lib/events";
@@ -10,7 +11,7 @@ export const dynamic = "force-dynamic";
 // Never touches inventory. The idempotency check and the presentation
 // write happen in ONE script — see recordNoSale() in sales-analytics.ts.
 export async function POST(req: Request) {
-  let body: { productId?: string; operator?: string; idempotencyKey?: string };
+  let body: { productId?: string; operator?: string; idempotencyKey?: string; expectedAuctionNumber?: number };
   try {
     body = await req.json();
   } catch {
@@ -35,14 +36,15 @@ export async function POST(req: Request) {
       productId: body.productId,
       operator: body.operator || "Live Show",
       idempotencyKey: body.idempotencyKey,
+      expectedAuctionNumber: body.expectedAuctionNumber,
     });
 
     broadcastStateChanged("live-no-sale");
     return NextResponse.json(result);
   } catch (err) {
     return NextResponse.json(
-      { error: err instanceof Error ? err.message : "Could not record No Sale." },
-      { status: 500 }
+      { error: err instanceof Error ? err.message : "Could not record No Sale.", code: err instanceof SalesError ? err.code : undefined },
+      { status: err instanceof SalesError ? err.status : 500 }
     );
   }
 }

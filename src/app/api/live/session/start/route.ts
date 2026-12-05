@@ -17,7 +17,8 @@ export async function POST(req: Request) {
     const name = typeof body?.name === "string" ? body.name : undefined;
     const operator = typeof body?.operator === "string" ? body.operator : "Unknown";
 
-    const session = await startLiveSession(name, operator);
+    if (body?.saleWorkflow !== undefined && !["provisional","manual"].includes(body.saleWorkflow)) return NextResponse.json({error:"Invalid sale workflow."},{status:400});
+    const session = await startLiveSession(name, operator, body.saleWorkflow ?? "provisional");
     broadcastStateChanged("live-session-start");
     return NextResponse.json({ session });
   } catch (err) {

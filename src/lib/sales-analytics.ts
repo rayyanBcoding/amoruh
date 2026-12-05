@@ -44,10 +44,11 @@ export class SalesError extends Error {
   }
 }
 
-export type SaleRecordStatus = "completed" | "canceled" | "refunded";
+export type SaleRecordStatus = "completed" | "provisional" | "canceled" | "refunded" | "returned";
 
 export interface SaleRecord {
   id: string;
+  provisional?: import("./provisional-live").SaleCommitment;
   productId: string;
   sku: string;
   /** Effective price — for quantity 1 this is simply the sale price; for
@@ -1015,6 +1016,7 @@ async function runLedgerMutation(m: LedgerMutation): Promise<string> {
 /** Orders of an ENDED Live are read-only: edit, cancel and restore are refused
  *  server-side (the UI also hides the controls). */
 async function assertSaleEditable(sale: SaleRecord): Promise<void> {
+  if (sale.provisional) throw new SalesError("Use LIVE reconciliation to correct this order's payment or stock state.", 409);
   if (!sale.liveSessionId) return;
   // same literal as live-db.ts's KEYS.session — not imported to avoid a cycle
   const session = await redis.get<{ status?: string }>(`amoruh:live:session:${sale.liveSessionId}`);

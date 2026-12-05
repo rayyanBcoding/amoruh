@@ -53,6 +53,7 @@ export function paidStateOf(status: string | null, paidTime: unknown): PaidState
 // ---------- record types ----------
 
 export interface OrderLineItem {
+  quantity?: number | null;
   lineItemId: string | null;
   roomId: string | null;
   /** seller_sku exactly as TikTok sent it — the auction number as a string. */
@@ -208,6 +209,7 @@ export function toOrderContent(rawOrder: unknown): OrderContent | null {
     const sku = str(li.seller_sku);
     return {
       lineItemId: str(li.id),
+      quantity: Number.isSafeInteger(li.quantity) && Number(li.quantity)>0 ? Number(li.quantity) : null,
       roomId: str(li.room_id) ?? str(o.room_id),
       sellerSku: sku,
       auctionNo: sku && /^\d+$/.test(sku) ? Number(sku) : null,

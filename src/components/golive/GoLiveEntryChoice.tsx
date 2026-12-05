@@ -14,6 +14,7 @@ import type { LiveMode } from "@/context/LiveSessionContext";
  *  already be settled) and report back which mode won so the page can
  *  mount the provider in that mode. */
 export function GoLiveEntryChoice({ onStarted }: { onStarted: (mode: LiveMode) => void }) {
+  const [saleWorkflow,setSaleWorkflow]=useState<"provisional"|"manual">("provisional");
   const [name, setName] = useState("");
   const [recentSessions, setRecentSessions] = useState<LiveSession[]>([]);
   const [busy, setBusy] = useState<LiveMode | null>(null);
@@ -35,7 +36,7 @@ export function GoLiveEntryChoice({ onStarted }: { onStarted: (mode: LiveMode) =
     const res = await fetch(url, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ name: name.trim() || undefined }),
+      body: JSON.stringify({ name: name.trim() || undefined, ...(mode === "real" ? {saleWorkflow} : {}) }),
     });
     const body = await res.json().catch(() => ({}));
     setBusy(null);
@@ -59,6 +60,11 @@ export function GoLiveEntryChoice({ onStarted }: { onStarted: (mode: LiveMode) =
           />
         </div>
 
+        <label className="mx-auto mt-3 block max-w-sm text-left text-xs text-ld-muted">Real Live sale tracking
+          <select value={saleWorkflow} onChange={e=>setSaleWorkflow(e.target.value as typeof saleWorkflow)} className="mt-1 w-full rounded border border-ld-border bg-ld-bg-elevated p-2 text-ld-white">
+            <option value="provisional">TikTok — provisional until reconciled</option><option value="manual">Manual — confirm sales immediately</option>
+          </select>
+        </label>
         {error && <p className="mt-3 text-sm font-semibold text-ld-red">{error}</p>}
 
         <div className="mt-5 flex flex-wrap items-center justify-center gap-3">

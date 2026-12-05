@@ -41,7 +41,7 @@ export function CurrentProductPanel({
   financials: CurrentProductFinancialsView | null;
   hasQueue: boolean;
 }) {
-  const { mode, nextItem, noSale, recordSale } = useLiveSession();
+  const { mode, data, nextItem, noSale, recordSale } = useLiveSession();
   const isTest = mode === "test";
   const [busy, setBusy] = useState<string | null>(null);
   const [showRecordSale, setShowRecordSale] = useState(false);
@@ -94,7 +94,7 @@ export function CurrentProductPanel({
             <div className="flex items-center gap-2">
               <span className="inline-flex items-center gap-1.5 rounded-full bg-ld-red/15 px-3 py-1 text-xs font-bold uppercase tracking-widest text-ld-red ring-1 ring-inset ring-ld-red/40">
                 <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-ld-red" />
-                Current Product
+                Current Product{data?.currentAuctionNumber ? ` · Auction #${data.currentAuctionNumber}` : ""}
               </span>
               {isTest && (
                 <span className="inline-flex items-center gap-1 rounded-full bg-ld-amber/15 px-3 py-1 text-xs font-bold uppercase tracking-widest text-ld-amber ring-1 ring-inset ring-ld-amber/40">
@@ -124,7 +124,7 @@ export function CurrentProductPanel({
               <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
                 <Stat
                   label={isTest ? "Simulated Inventory" : "Inventory"}
-                  value={`${product.inventory} units`}
+                  value={data?.inventoryAvailability ? `${data.inventoryAvailability.available} available · ${data.inventoryAvailability.reserved} reserved · ${data.inventoryAvailability.onHand} on hand` : `${product.inventory} units`}
                   accent={product.inventory <= 3 ? "text-ld-red" : undefined}
                 />
                 <Stat label="Shelf Location" value={product.shelf || "—"} />

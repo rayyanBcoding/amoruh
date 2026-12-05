@@ -10,7 +10,10 @@ const POLL_MS = 10_000;
 
 const FILTERS: { value: OrderLedgerStatusFilter; label: string }[] = [
   { value: "all", label: "All" },
-  { value: "active", label: "Active" },
+  { value: "active", label: "Confirmed" },
+  { value: "provisional", label: "Provisional" },
+  { value: "refunded", label: "Refunded" },
+  { value: "returned", label: "Returned" },
   { value: "canceled", label: "Canceled" },
 ];
 
@@ -56,7 +59,7 @@ function OrderRow({ row, onOpen }: { row: OrderLedgerRow; onOpen: () => void }) 
           canceled ? "bg-ld-red/15 text-ld-red" : "bg-ld-green/15 text-ld-green"
         }`}
       >
-        {canceled ? "Canceled" : "Active"}
+        {status === "active" ? "Confirmed" : status}
       </span>
     </button>
   );

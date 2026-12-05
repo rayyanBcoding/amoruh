@@ -58,6 +58,7 @@ export async function GET() {
 
     return NextResponse.json({
       session,
+      ...(session.saleWorkflow ? {currentAuctionNumber: await (await import("@/lib/provisional-live")).currentAuctionNumber(session.id), inventoryAvailability: currentProduct ? await (await import("@/lib/provisional-live")).inventoryAvailability(currentProduct.id) : null} : {}),
       currentProduct,
       currentProductFinancials,
       queue: queueProducts.filter((p) => p !== null),

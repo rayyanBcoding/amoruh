@@ -133,6 +133,17 @@ export class FakeRedis {
     return l.length;
   }
 
+  /** Minimal queued pipeline used by the read-only TikTok importer. */
+  pipeline() {
+    const queued: (() => Promise<unknown>)[] = [];
+    const pipeline = {
+      set: (key:string,value:unknown) => { queued.push(()=>this.set(key,value)); return pipeline; },
+      del: (key:string) => { queued.push(()=>this.del(key)); return pipeline; },
+      exec: async () => { const out:unknown[]=[];for(const command of queued)out.push(await command());return out; },
+    };
+    return pipeline;
+  }
+
   // ---- Lua ----
   async eval<TArgs extends unknown[], TResult>(script: string, keys: string[], args: TArgs): Promise<TResult> {
     this.evalCount++;
