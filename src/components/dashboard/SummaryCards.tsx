@@ -43,7 +43,7 @@ export function InventorySummaryCards({ inventory, valuation }: { inventory: Inv
     <div>
       <GroupLabel>Current Inventory</GroupLabel>
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
-        <Card label="Total Units" value={inventory.totalUnits.toLocaleString()} />
+        <Card label="Available Units" value={inventory.totalUnits.toLocaleString()} sub={valuation.reservedUnits ? `${valuation.reservedUnits} reserved · ${inventory.totalUnits + valuation.reservedUnits} on hand` : undefined} />
         <Card
           label="Inventory Cost Value"
           value={formatCurrency(valuation.totalValue)}

@@ -16,7 +16,7 @@ export async function GET(req: Request) {
       return NextResponse.json({ error: "No active Live Session." }, { status: 404 });
     }
     const statusParam = params.get("status");
-    const status: OrderLedgerStatusFilter = statusParam === "active" || statusParam === "canceled" ? statusParam : "all";
+    const status: OrderLedgerStatusFilter = statusParam && ["active","provisional","canceled","refunded","returned"].includes(statusParam) ? statusParam as OrderLedgerStatusFilter : "all";
     const page = await getSessionOrderLedger(sessionId, {
       q: params.get("q") ?? "",
       status,

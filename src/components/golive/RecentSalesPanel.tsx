@@ -1,4 +1,5 @@
 "use client";
+import Link from "next/link";
 
 import { useState } from "react";
 import { BottleImage } from "@/components/BottleImage";
@@ -59,7 +60,7 @@ function RecentRow({ view }: { view: RecentSaleView }) {
         </div>
       </div>
 
-      {!canceled && sale && (
+      {!canceled && sale && !sale.provisional && (
         <div className="mt-2 flex items-center gap-2">
           {editing ? (
             <>
@@ -110,13 +111,14 @@ function RecentRow({ view }: { view: RecentSaleView }) {
           )}
         </div>
       )}
+      {sale?.provisional && <p className="mt-1 text-xs text-ld-amber">{sale.status === "provisional" ? "Pending TikTok confirmation" : sale.status} · <Link href="/internal/live-reconciliation" className="underline">Reconcile</Link></p>}
       {canceled && <p className="mt-1 text-[11px] font-semibold uppercase tracking-wide text-ld-red">Cancelled</p>}
     </div>
   );
 }
 
 export function RecentSalesPanel({ recent }: { recent: RecentSaleView[] }) {
-  const soldCount = recent.filter((r) => r.presentation.outcome === "sold" && r.sale?.status !== "canceled").length;
+  const soldCount = recent.filter((r) => r.presentation.outcome === "sold" && (r.sale?.status === "completed" || r.sale?.status === "provisional")).length;
 
   return (
     <div className="glass-panel rounded-2xl p-5">

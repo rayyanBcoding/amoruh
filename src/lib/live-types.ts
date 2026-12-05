@@ -16,6 +16,8 @@ export interface LiveSession {
   operator: string;
   startedAt: string;
   endedAt: string | null;
+  /** Missing = historical workflow; new sessions opt in explicitly. */
+  saleWorkflow?: "provisional" | "manual";
 }
 
 /** High-frequency, per-session operational state — kept in its own key
@@ -56,6 +58,7 @@ export interface LivePresentation {
   saleId: string | null;
   timestamp: string;
   operator: string;
+  auctionNumber?: number;
 }
 
 /** One small, operator-editable settings record Break-Even reads from.
@@ -94,6 +97,12 @@ export type BreakEvenResult =
  *  live-db.ts. */
 export interface LiveSessionStats {
   sessionId: string;
+  provisionalRevenue?: number;
+  provisionalCostOfGoods?: number;
+  provisionalGrossProfit?: number | null;
+  provisionalUnits?: number;
+  provisionalOrders?: number;
+  provisionalOrdersMissingCost?: number;
   liveTimeMs: number;
   productsPresented: number;
   unitsSold: number;

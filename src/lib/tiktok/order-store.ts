@@ -114,6 +114,9 @@ export async function importOrders(rawOrders: unknown[], deps: { now?: () => Dat
     for (const [id, c] of contents) {
       const hash = contentHashOf(c);
       const prev = existing.get(id);
+      // A delayed import may overlap a newer one; never regress an order with
+      // an explicitly older source timestamp.
+      if (prev?.updateTime && c.updateTime && c.updateTime < prev.updateTime) { unchanged++; continue; }
       if (prev && prev.contentHash === hash) {
         unchanged++;
         continue;

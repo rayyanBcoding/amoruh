@@ -257,6 +257,8 @@ export interface InventoryValuation {
   /** Confidently-priced value only — a SKU counted in skusMissingCost
    *  never silently contributes $0 to this total; it's excluded. */
   totalValue: number;
+  valueFromReservations?: number;
+  reservedUnits?: number;
   valueFromLots: number;
   valueFromLegacyCost: number;
   skusValuedFromLots: number;
@@ -293,8 +295,19 @@ export async function getInventoryValuation(products: Product[]): Promise<Invent
     }
   }
 
+  // Reserved units remain physical assets until payment finalizes them.
+  const { reservedSales } = await import('./provisional-live');
+  const reserved = (await reservedSales()).filter(s => products.some(p => p.id === s.productId && p.status !== 'archived'));
+  const valueFromReservations = reserved.reduce((n, s) => n + (s.landedCostAtSale ?? 0) * s.provisional!.committedQuantity, 0);
+  const missingReserved = new Set(reserved.filter(s => s.landedCostAtSale === null).map(s => s.productId));
+  for (const id of missingReserved) {
+    const p = products.find(p => p.id === id)!;
+    if (p.inventory <= 0 || landedByProduct[id] || p.cost > 0) skusMissingCost++;
+  }
   return {
-    totalValue: valueFromLots + valueFromLegacyCost,
+    totalValue: valueFromLots + valueFromLegacyCost + valueFromReservations,
+    valueFromReservations,
+    reservedUnits: reserved.reduce((n, s) => n + s.provisional!.committedQuantity, 0),
     valueFromLots,
     valueFromLegacyCost,
     skusValuedFromLots,

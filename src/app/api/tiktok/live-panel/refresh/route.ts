@@ -1,3 +1,4 @@
+import { reconcileImportedRooms } from "@/lib/tiktok/reconciliation";
 import { NextResponse } from "next/server";
 import { TikTokApiError } from "@/lib/tiktok/errors";
 import { importRoom, RoomImportError } from "@/lib/tiktok/import-room";
@@ -10,18 +11,21 @@ export const maxDuration = 60;
 // POST /api/tiktok/live-panel/refresh { roomId?: "latest" | "<room_id>" }
 // Manual "Refresh TikTok Orders": safely imports/updates ONE room (bounded, idempotent,
 // read-only toward TikTok). "latest" = the room of the newest order (the LIVE in progress).
-// No SaleRecords, no inventory/profit changes, no cron/webhooks. A failure leaves stored
-// data untouched, and the manual Go Live flow keeps working regardless.
+// Successful imports then reconcile linked new-workflow sales in bounded batches.
+// No cron/webhooks; the manual Go Live flow works without TikTok.
 const noStore = { "cache-control": "no-store" };
 
 export async function POST(req: Request) {
+  if(req.headers.get("origin")!==new URL(req.url).origin)return NextResponse.json({error:"Same-origin request required."},{status:403,headers:noStore});
   try {
     const b = await req.json().catch(() => ({}));
     const roomId = typeof b?.roomId === "string" && b.roomId ? b.roomId : "latest";
     const r = await importRoom(roomId);
+    const reconciliation=await reconcileImportedRooms([r.roomId]);
     return NextResponse.json(
       {
         ok: true,
+        reconciliation,
         roomId: r.roomId,
         orders: r.scanned.orders,
         auctionNoMax: r.scanned.auctionNoMax,

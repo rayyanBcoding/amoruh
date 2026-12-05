@@ -224,7 +224,9 @@ export type InventoryTransactionReason =
   | "po_unexpected_item"
   | "sale"
   | "manual_adjustment"
-  | "sale_reversal";
+  | "sale_reversal"
+  | "sale_reservation"
+  | "reservation_release";
 
 /** Append-only ledger entry for one inventory movement against one lot.
  *  quantityDelta is signed: positive = added to the lot, negative = consumed. */

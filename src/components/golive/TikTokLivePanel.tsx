@@ -1,4 +1,5 @@
 "use client";
+import Link from "next/link";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { Product } from "@/lib/types";
@@ -194,10 +195,11 @@ export function TikTokLivePanel() {
 
   return (
     <div className="glass-panel rounded-2xl p-4">
+      <Link href="/internal/live-reconciliation" className="text-xs font-semibold text-ld-cyan underline">LIVE payment reconciliation →</Link>
       <div className="flex flex-wrap items-center justify-between gap-3">
         <button type="button" onClick={() => setOpen((o) => !o)} className="flex items-center gap-2 text-left" aria-expanded={open}>
           <span className="font-display text-sm font-bold uppercase tracking-widest text-ld-cyan">TikTok Auctions</span>
-          <span className="rounded-md bg-ld-amber/10 px-2 py-0.5 text-[10px] font-bold uppercase tracking-widest text-ld-amber ring-1 ring-inset ring-ld-amber/30">Preview · not recorded in sales or inventory</span>
+          <span className="rounded-md bg-ld-amber/10 px-2 py-0.5 text-[10px] font-bold uppercase tracking-widest text-ld-amber ring-1 ring-inset ring-ld-amber/30">Stored orders · linked sales reconcile on refresh</span>
           <span className="text-xs text-ld-muted">{open ? "▾ hide" : "▸ show"}</span>
         </button>
         <div className="flex flex-wrap items-center gap-2">
@@ -373,7 +375,7 @@ export function TikTokLivePanel() {
               </table>
             </div>
           )}
-          <p className="text-[11px] text-ld-muted">Profit uses each product&apos;s current unit cost. Selecting a product saves only the TikTok match — record the sale in AMORUH the usual way below.</p>
+          <p className="text-[11px] text-ld-muted">This matching preview uses current product cost. AMORUH provisional/confirmed totals use frozen sale costs above. Selecting a product here saves a match only; use LIVE payment reconciliation for settlement.</p>
         </div>
       )}
 

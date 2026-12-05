@@ -71,7 +71,7 @@ function defaultSessionState(sessionId: string): LiveSessionState {
 // competing Test Live are now all one atomic step — see
 // claimActiveSession() in live-mode-guard.ts for why a plain "GET the
 // test pointer, then SETNX my own" would race.
-export async function startLiveSession(name: string | undefined, operator: string): Promise<LiveSession> {
+export async function startLiveSession(name: string | undefined, operator: string, saleWorkflow?: "provisional" | "manual"): Promise<LiveSession> {
   const id = newId("live");
   const startedAt = new Date().toISOString();
   const session: LiveSession = {
@@ -81,6 +81,7 @@ export async function startLiveSession(name: string | undefined, operator: strin
     operator: operator?.trim() || "Unknown",
     startedAt,
     endedAt: null,
+    ...(saleWorkflow ? {saleWorkflow} : {}),
   };
   const state = defaultSessionState(id);
 
@@ -255,9 +256,15 @@ export interface GoLiveRecordSaleInput {
   operator: string;
   idempotencyKey: string;
   allowOversell?: boolean;
+  expectedAuctionNumber?: number;
 }
 
 export async function goLiveRecordSale(input: GoLiveRecordSaleInput) {
+  const session = await getSession(input.sessionId);
+  if (session?.saleWorkflow) {
+    const {resolveAuction}=await import("./provisional-live");
+    return resolveAuction(input);
+  }
   return recordSaleRecord({
     liveSessionId: input.sessionId,
     productId: input.productId,
@@ -270,13 +277,18 @@ export async function goLiveRecordSale(input: GoLiveRecordSaleInput) {
 }
 
 export interface GoLiveNoSaleInput {
+  expectedAuctionNumber?: number;
   sessionId: string;
   productId: string;
   operator: string;
   idempotencyKey: string;
 }
 
-export async function goLiveRecordNoSale(input: GoLiveNoSaleInput) {
+export async function goLiveRecordNoSale(input: GoLiveNoSaleInput): Promise<{presentationId:string;liveOrderNumber?:number|null}> {
+  if ((await getSession(input.sessionId))?.saleWorkflow) {
+    const {resolveAuction}=await import("./provisional-live");
+    return resolveAuction({...input,noSale:true});
+  }
   const product = await getProduct(input.productId);
   if (!product) throw new Error("Product not found.");
   return recordNoSaleRecord({
@@ -318,10 +330,10 @@ export interface OrderLedgerRow {
   product: OrderLedgerProduct | null;
   financials: ReturnType<typeof deriveSaleFinancials>;
   /** "active" is a SaleRecord with status "completed". */
-  status: "active" | "canceled";
+  status: "active" | "provisional" | "canceled" | "refunded" | "returned";
 }
 
-export type OrderLedgerStatusFilter = "all" | "active" | "canceled";
+export type OrderLedgerStatusFilter = "all" | OrderLedgerRow["status"];
 
 export interface OrderLedgerQuery {
   q?: string;
@@ -391,7 +403,7 @@ export async function getSessionOrderLedger(sessionId: string, query: OrderLedge
         sale,
         product: toLedgerProduct(productById.get(sale.productId)),
         financials: deriveSaleFinancials(sale),
-        status: sale.status === "canceled" ? ("canceled" as const) : ("active" as const),
+        status: sale.status === "completed" ? ("active" as const) : sale.status,
       };
     })
     .sort((a, b) => compareOrdersNewestFirst(a.sale, b.sale));
@@ -436,10 +448,10 @@ export async function getOrderDetail(saleId: string): Promise<OrderDetail | null
       sale,
       product: toLedgerProduct(product ?? undefined),
       financials: deriveSaleFinancials(sale),
-      status: sale.status === "canceled" ? "canceled" : "active",
+      status: sale.status === "completed" ? "active" : sale.status,
     },
     session,
-    editable: session ? session.status === "active" : false,
+    editable: session ? session.status === "active" && !sale.provisional : false,
     audit,
   };
 }
@@ -525,13 +537,14 @@ export async function getSessionStats(sessionId: string): Promise<LiveSessionSta
 
   return {
     sessionId,
+    ...(session.saleWorkflow === "provisional" ? (await import("./provisional-live")).provisionalTotals(views.flatMap(v=>v.sale?[v.sale]:[])) : {}),
     liveTimeMs,
     productsPresented: views.length,
     unitsSold,
     revenue,
     costOfGoods,
     estimatedGrossProfit,
-    enteredOrders: sold.length + canceledOrders,
+    enteredOrders: views.filter(v=>v.presentation.outcome === "sold").length,
     activeOrders: sold.length,
     canceledOrders,
     // margin on the orders that have a cost, so uncosted revenue doesn't distort it

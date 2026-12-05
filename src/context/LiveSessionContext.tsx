@@ -43,6 +43,8 @@ export interface CurrentProductFinancialsView {
 }
 
 interface ActiveSnapshot {
+  currentAuctionNumber?: number;
+  inventoryAvailability?: { onHand: number; reserved: number; available: number } | null;
   session: LiveSession | null;
   recentSessions?: LiveSession[];
   currentProduct?: Product | null;
@@ -258,24 +260,120 @@ export function LiveSessionProvider({ mode = "real", children }: { mode?: LiveMo
     [runAction, mode]
   );
 
+  // Retain the original auction and idempotency key after a lost response,
+  // even if the poll already sees the next auction. Session storage also
+  // survives a reload; changing the bid/product intentionally starts a new action.
+  const pendingCommit = useRef<{
+    fingerprint: string;
+    key: string;
+    auctionNumber?: number;
+  } | null>(null);
+  const requestKey = useCallback(
+    (fingerprint: string, auctionNumber?: number) => {
+      const storageKey = `amoruh:live:pending:${mode}`;
+      try {
+        const saved =
+          typeof window !== "undefined"
+            ? window.sessionStorage.getItem(storageKey)
+            : null;
+        if (!pendingCommit.current && saved)
+          pendingCommit.current = JSON.parse(saved);
+      } catch {
+        /* Storage unavailable: the in-memory retry key still works. */
+      }
+      if (pendingCommit.current?.fingerprint !== fingerprint)
+        pendingCommit.current = {
+          fingerprint,
+          key: newIdempotencyKey(),
+          auctionNumber,
+        };
+      try {
+        window.sessionStorage.setItem(
+          storageKey,
+          JSON.stringify(pendingCommit.current),
+        );
+      } catch {
+        /* optional persistence */
+      }
+      return pendingCommit.current;
+    },
+    [mode],
+  );
+  const clearPending = useCallback(() => {
+    pendingCommit.current = null;
+    try {
+      window.sessionStorage.removeItem(`amoruh:live:pending:${mode}`);
+    } catch {
+      /* optional persistence */
+    }
+  }, [mode]);
   const recordSale = useCallback(
-    (input: { productId: string; quantity: number; winningBid: number; operator?: string; allowOversell?: boolean }) =>
+    (input: {
+      productId: string;
+      quantity: number;
+      winningBid: number;
+      operator?: string;
+      allowOversell?: boolean;
+    }) =>
       runAction(async () => {
-        const { ok, error, code, data: body } = await postJson(apiPath(mode, "/record-sale"), { ...input, idempotencyKey: newIdempotencyKey() });
-        const liveOrderNumber = (body as { liveOrderNumber?: number | null } | null)?.liveOrderNumber ?? null;
-        if (ok && typeof liveOrderNumber === "number") setLastRecordedOrder({ number: liveOrderNumber, at: Date.now() });
+        const pending = requestKey(
+          JSON.stringify(["sale", data?.session?.id, input]),
+          data?.currentAuctionNumber,
+        );
+        const {
+          ok,
+          error,
+          code,
+          data: body,
+        } = await postJson(apiPath(mode, "/record-sale"), {
+          ...input,
+          expectedAuctionNumber: pending.auctionNumber,
+          idempotencyKey: pending.key,
+        });
+        const liveOrderNumber =
+          (body as { liveOrderNumber?: number | null } | null)
+            ?.liveOrderNumber ?? null;
+        if (ok || code === "auction_changed" || code === "product_changed")
+          clearPending();
+        if (ok && typeof liveOrderNumber === "number")
+          setLastRecordedOrder({ number: liveOrderNumber, at: Date.now() });
         return { ok, error, code, liveOrderNumber };
       }),
-    [runAction, mode]
+    [
+      runAction,
+      mode,
+      data?.currentAuctionNumber,
+      data?.session?.id,
+      requestKey,
+      clearPending,
+    ],
   );
 
   const noSale = useCallback(
     (productId: string, operator?: string) =>
       runAction(async () => {
-        const { ok, error } = await postJson(apiPath(mode, "/no-sale"), { productId, operator, idempotencyKey: newIdempotencyKey() });
+        const pending = requestKey(
+          JSON.stringify(["no-sale", data?.session?.id, productId]),
+          data?.currentAuctionNumber,
+        );
+        const { ok, error, code } = await postJson(apiPath(mode, "/no-sale"), {
+          productId,
+          operator,
+          expectedAuctionNumber: pending.auctionNumber,
+          idempotencyKey: pending.key,
+        });
+        if (ok || code === "auction_changed" || code === "product_changed")
+          clearPending();
         return { ok, error };
       }),
-    [runAction, mode]
+    [
+      runAction,
+      mode,
+      data?.currentAuctionNumber,
+      data?.session?.id,
+      requestKey,
+      clearPending,
+    ],
   );
 
   const cancelSale = useCallback(
