@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { DeleteEmptySessionButton } from "@/components/golive/DeleteEmptySessionButton";
 import { Nav } from "@/components/Nav";
 import { formatCurrency, formatDate, formatTime } from "@/lib/format";
 import type { LiveSession, LiveSessionStats } from "@/lib/live-types";
@@ -51,6 +52,7 @@ export default function LiveHistoryPage() {
                     <th className="px-5 py-3">GMV</th>
                     <th className="px-5 py-3">Units Sold</th>
                     <th className="px-5 py-3">Gross Profit</th>
+                    <th className="px-5 py-3">Cleanup</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -84,6 +86,7 @@ export default function LiveHistoryPage() {
                       <td className="px-5 py-3 text-ld-white">
                         {stats.estimatedGrossProfit != null ? formatCurrency(stats.estimatedGrossProfit) : "—"}
                       </td>
+                      <td className="px-5 py-3"><DeleteEmptySessionButton session={session} onDeleted={id => setRows(current => current?.filter(row => row.session.id !== id) ?? null)} /></td>
                     </tr>
                   ))}
                 </tbody>

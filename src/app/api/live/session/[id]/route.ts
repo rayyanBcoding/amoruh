@@ -37,3 +37,24 @@ export async function GET(_req: Request, { params }: { params: Promise<{ id: str
     );
   }
 }
+
+// Permanent cleanup is restricted to ended sessions without business activity.
+export async function DELETE(req: Request, { params }: { params: Promise<{ id: string }> }) {
+  const { AUTH_COOKIE_NAME, verifyAuthToken } = await import("@/lib/auth");
+  const { NextRequest } = await import("next/server");
+  const request = new NextRequest(req);
+  const headers = { "cache-control": "private, no-store" };
+  if (!await verifyAuthToken(request.cookies.get(AUTH_COOKIE_NAME)?.value)) return NextResponse.json({error:"Not authorized."},{status:401,headers});
+  if (req.headers.get("origin") !== new URL(req.url).origin) return NextResponse.json({error:"Same-origin request required."},{status:403,headers});
+  try {
+    const {id}=await params;
+    const {deleteEmptyLiveSession}=await import("@/lib/live-session-cleanup");
+    const result=await deleteEmptyLiveSession(id);
+    const {broadcastStateChanged}=await import("@/lib/events");
+    broadcastStateChanged("live-session-deleted");
+    return NextResponse.json(result,{headers});
+  } catch(error) {
+    const {SalesError}=await import("@/lib/sales-analytics");
+    return NextResponse.json({error:error instanceof Error?error.message:"Could not verify session safety; nothing was deleted."},{status:error instanceof SalesError?error.status:500,headers});
+  }
+}

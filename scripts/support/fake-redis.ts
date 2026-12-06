@@ -169,6 +169,8 @@ export class FakeRedis {
         this.rawSet(a[0], String(n));
         return n;
       }
+      case "ZCARD":
+        return this.zsets.get(a[0])?.size ?? 0;
       case "ZADD":
         this.rawZadd(a[0], Number(a[1]), a[2]);
         return 1;

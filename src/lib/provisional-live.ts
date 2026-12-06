@@ -748,6 +748,7 @@ export async function bindSessionRoom(sessionId: string, roomId: string) {
     `bind:${sessionId}:${roomId}`,
     sessionId,
     [
+      { key: PL.session(sessionId), value: session },
       { key: PL.binding(sessionId), value: existing },
       { key: ownerKey, value: owner },
     ],
