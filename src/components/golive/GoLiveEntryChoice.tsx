@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { DeleteEmptySessionButton } from "@/components/golive/DeleteEmptySessionButton";
 import { Button } from "@/components/Button";
 import { formatDate, formatTime } from "@/lib/format";
 import type { LiveSession } from "@/lib/live-types";
@@ -105,16 +106,13 @@ export function GoLiveEntryChoice({ onStarted }: { onStarted: (mode: LiveMode) =
         ) : (
           <div className="space-y-2">
             {recentSessions.map((s) => (
-              <Link
-                key={s.id}
-                href={`/golive/sessions/${s.id}`}
-                className="flex items-center justify-between rounded-xl border border-ld-border bg-ld-bg-elevated px-4 py-3 text-sm hover:border-ld-purple/50"
-              >
-                <span className="font-semibold text-ld-white">{s.name}</span>
-                <span className="text-xs text-ld-muted">
-                  {formatDate(s.startedAt)} · {formatTime(s.startedAt)}
-                </span>
-              </Link>
+              <div key={s.id} className="flex items-center gap-2 rounded-xl border border-ld-border bg-ld-bg-elevated px-3 py-1 text-sm">
+                <Link href={`/golive/sessions/${s.id}`} className="min-w-0 flex-1 py-2 hover:text-ld-cyan">
+                  <span className="block break-words font-semibold text-ld-white">{s.name}</span>
+                  <span className="text-xs text-ld-muted">{formatDate(s.startedAt)} · {formatTime(s.startedAt)}</span>
+                </Link>
+                <DeleteEmptySessionButton session={s} onDeleted={id => setRecentSessions(current => current.filter(row => row.id !== id))} />
+              </div>
             ))}
           </div>
         )}

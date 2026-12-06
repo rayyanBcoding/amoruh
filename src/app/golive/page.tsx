@@ -98,7 +98,7 @@ function GoLiveScreen({ onExit }: { onExit: () => void }) {
       {/* TikTok-assisted matching — preview only; the manual flow below is unchanged. */}
       {mode === "real" && <TikTokLivePanel />}
 
-      <div className="grid grid-cols-1 gap-6 xl:grid-cols-[1fr_380px]">
+      <div className="grid grid-cols-1 gap-6 xl:grid-cols-[minmax(0,1fr)_440px] 2xl:grid-cols-[minmax(0,1fr)_480px]">
         <div className="space-y-6">
           <div className="glass-panel rounded-2xl p-5">
             <ScannerPanel />

@@ -47,18 +47,21 @@ export function SearchPanel() {
       {results.length > 0 && (
         <div className="mt-3 space-y-2">
           {results.map((p) => (
-            <div key={p.id} className="flex items-center gap-3 rounded-xl border border-ld-border bg-ld-bg-elevated p-2.5">
-              <BottleImage src={p.image} alt={p.name} color={p.color} glow={false} className="h-10 w-10 shrink-0" />
+            <div key={p.id} className="grid grid-cols-[32px_minmax(0,1fr)] items-start gap-x-2.5 gap-y-2 rounded-xl border border-ld-border bg-ld-bg-elevated p-2.5">
+              <BottleImage src={p.image} alt={p.name} color={p.color} glow={false} className="h-8 w-8 shrink-0" />
               <div className="min-w-0 flex-1">
-                <p className="truncate text-sm font-semibold text-ld-white">{p.name}</p>
-                <p className="truncate text-xs text-ld-muted">
-                  {p.brand}{isProductGender(p.gender) && <> · {productGenderLabel(p.gender)}</>} · {p.inventory} in stock · {p.sku}
+                <p title={p.name} className="line-clamp-2 break-words text-sm font-semibold leading-snug text-ld-white">{p.name}</p>
+                <p className="break-words text-xs leading-snug text-ld-muted">
+                  {[p.brand, p.concentration, p.size, p.condition].filter(Boolean).join(" · ")}
+                </p>
+                <p className="break-words text-[11px] text-ld-muted">
+                  {isProductGender(p.gender) && <>{productGenderLabel(p.gender)} · </>}{p.inventory} in stock · {p.sku}
                 </p>
                 {liveNotesOneLiner(getLiveNotesView(p)) && (
                   <p className="truncate text-xs font-medium text-ld-cyan">{liveNotesOneLiner(getLiveNotesView(p))}</p>
                 )}
               </div>
-              <div className="flex shrink-0 gap-1.5">
+              <div className="col-start-2 flex flex-wrap gap-2">
                 <button
                   disabled={busyId !== null}
                   onClick={async () => {
@@ -67,7 +70,7 @@ export function SearchPanel() {
                     setBusyId(null);
                     setQuery("");
                   }}
-                  className="rounded-lg bg-ld-purple px-2.5 py-1.5 text-xs font-bold text-ld-white hover:brightness-105"
+                  className="rounded-lg bg-ld-purple min-h-11 min-w-16 px-2 py-2 text-xs font-bold text-ld-white hover:brightness-105"
                 >
                   Load Now
                 </button>
@@ -79,7 +82,7 @@ export function SearchPanel() {
                     setBusyId(null);
                     setQuery("");
                   }}
-                  className="rounded-lg bg-ld-border/40 px-2.5 py-1.5 text-xs font-bold text-ld-muted hover:bg-ld-border/70 hover:text-ld-white"
+                  className="rounded-lg bg-ld-border/40 min-h-11 min-w-16 px-2 py-2 text-xs font-bold text-ld-muted hover:bg-ld-border/70 hover:text-ld-white"
                 >
                   + Queue
                 </button>

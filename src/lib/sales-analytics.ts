@@ -576,6 +576,8 @@ if existing then
   return existing
 end
 
+if redis.call('GET', KEYS[14]) then return 'SESSION_DELETED' end
+
 local currentVersion = redis.call('GET', KEYS[2])
 if not currentVersion then
   currentVersion = '0'
@@ -781,6 +783,7 @@ export async function recordSale(input: RecordSaleInput): Promise<RecordSaleResu
       presentationsBySessionZsetKey(input.liveSessionId),
       sessionOrderSeqKey(input.liveSessionId),
       saleAuditKey(saleId),
+      `amoruh:live:deleted_session:${input.liveSessionId}`,
     ];
     const createdEvent: SaleAuditEvent = {
       id: newId("aud"),
@@ -816,6 +819,7 @@ export async function recordSale(input: RecordSaleInput): Promise<RecordSaleResu
     ];
 
     const evalResult = await redis.eval<(string | number)[], string>(RECORD_LIVE_SALE_SCRIPT, keys, args);
+    if (evalResult === "SESSION_DELETED") throw new SalesError("This LIVE session was deleted.", 409);
     if (evalResult === "CONFLICT") {
       continue;
     }
@@ -855,6 +859,7 @@ local existing = redis.call('GET', KEYS[1])
 if existing then
   return existing
 end
+if redis.call('GET', KEYS[4]) then return 'SESSION_DELETED' end
 redis.call('SET', KEYS[2], ARGV[2])
 redis.call('ZADD', KEYS[3], ARGV[3], ARGV[4])
 redis.call('SET', KEYS[1], ARGV[1], 'EX', 2592000)
@@ -890,10 +895,12 @@ export async function recordNoSale(input: RecordNoSaleInput): Promise<{ presenta
     idempotencyKeyOf(input.idempotencyKey),
     presentationKey(presentationId),
     presentationsBySessionZsetKey(input.liveSessionId),
+    `amoruh:live:deleted_session:${input.liveSessionId}`,
   ];
   const args = [presentationId, JSON.stringify(presentation), String(Date.now()), presentationId];
 
   const result = await redis.eval<(string | number)[], string>(NO_SALE_SCRIPT, keys, args);
+  if (result === "SESSION_DELETED") throw new SalesError("This LIVE session was deleted.", 409);
   return { presentationId: result };
 }
 
