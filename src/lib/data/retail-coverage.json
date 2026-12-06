@@ -14504,5 +14504,1983 @@
     },
     "notesIssue": null,
     "interpretation": null
+  },
+  {
+    "productId": "p_1796593257565_qor109",
+    "identity": {
+      "brand": "Burberry",
+      "name": "Brit",
+      "concentration": "Eau de Toilette",
+      "size": "3.4oz",
+      "condition": "New",
+      "barcode": "3614226905154",
+      "sku": "3614226905154"
+    },
+    "retailReference": {
+      "status": "verified",
+      "priceCents": 11200,
+      "currency": "USD",
+      "referenceSize": "100 mL",
+      "concentration": "Eau de Toilette",
+      "retailer": "Official brand website",
+      "sourceUrl": "https://us.burberry.com/burberry-brit-for-him-eau-de-toilette-100ml-p34547231",
+      "checkedAt": "2026-12-06",
+      "identityKey": "[\"Burberry\",\"Brit\",\"Eau de Toilette\",\"3.4oz\",\"New\",\"3614226905154\",\"3614226905154\"]",
+      "manuallyEdited": false,
+      "verificationNotes": "Observed regular USD price on approved source December 6, 2026 for 100 mL Eau de Toilette. Sale, subscription and refill prices excluded; reference is the normal retail bottle, not necessarily the stocked size."
+    },
+    "liveNotes": {
+      "keyNotes": [
+        "Ginger",
+        "Cedarwood",
+        "Tonka bean"
+      ],
+      "vibe": "Warm, spicy, woody",
+      "bestFor": "Fall/spring; work or casual evenings",
+      "source": "researched",
+      "updatedAt": "2026-12-06T06:00:00.000Z"
+    },
+    "notesIssue": null,
+    "interpretation": null
+  },
+  {
+    "productId": "p_1796593270790_6qgraa",
+    "identity": {
+      "brand": "Dolce & Gabbana",
+      "name": "K",
+      "concentration": "Eau de Toilette",
+      "size": "1.7oz",
+      "condition": "New",
+      "barcode": "8057971181483",
+      "sku": "8057971181483"
+    },
+    "retailReference": {
+      "status": "estimated",
+      "priceCents": 11000,
+      "currency": "USD",
+      "referenceSize": "100 mL",
+      "concentration": "Eau de Toilette",
+      "retailer": null,
+      "sourceUrl": null,
+      "checkedAt": "2026-12-06",
+      "identityKey": "[\"Dolce & Gabbana\",\"K\",\"Eau de Toilette\",\"1.7oz\",\"New\",\"8057971181483\",\"8057971181483\"]",
+      "manuallyEdited": false,
+      "verificationNotes": "Estimated regular USD retail for Dolce & Gabbana K, Eau de Toilette. Reviewed fragrance-line/brand retail tier; not an exact verified quote. Reference: 100 mL. Normal boxed bottle for testers; set value for gift sets. No AMORUH MSRP, costs, auction prices or discounted resale prices used."
+    },
+    "liveNotes": {
+      "keyNotes": [
+        "Blood orange",
+        "Juniper berries",
+        "Clary sage",
+        "Vetiver",
+        "Cedarwood"
+      ],
+      "vibe": "Fresh, aromatic, woody",
+      "bestFor": "Spring/summer; everyday or work",
+      "source": "ai_draft",
+      "updatedAt": "2026-12-06T06:00:00.000Z",
+      "check": true
+    },
+    "notesIssue": null,
+    "interpretation": null
+  },
+  {
+    "productId": "p_1796593289825_9zvnt9",
+    "identity": {
+      "brand": "Dolce & Gabbana",
+      "name": "Intenso",
+      "concentration": "Eau de Parfum",
+      "size": "2.5oz",
+      "condition": "New",
+      "barcode": "8057971180455",
+      "sku": "8057971180455"
+    },
+    "retailReference": {
+      "status": "estimated",
+      "priceCents": 14500,
+      "currency": "USD",
+      "referenceSize": "200 mL",
+      "concentration": "Eau de Parfum",
+      "retailer": null,
+      "sourceUrl": null,
+      "checkedAt": "2026-12-06",
+      "identityKey": "[\"Dolce & Gabbana\",\"Intenso\",\"Eau de Parfum\",\"2.5oz\",\"New\",\"8057971180455\",\"8057971180455\"]",
+      "manuallyEdited": false,
+      "verificationNotes": "Estimated regular USD retail for Dolce & Gabbana Intenso, Eau de Parfum. Reviewed fragrance-line/brand retail tier; not an exact verified quote. Reference: 200 mL. Normal boxed bottle for testers; set value for gift sets. No AMORUH MSRP, costs, auction prices or discounted resale prices used. Intenso standard sizes reviewed as 40/75/125/200 mL; no 100 mL. Estimate uses the largest 200 mL spray, not the 75 mL stock bottle."
+    },
+    "liveNotes": {
+      "keyNotes": [
+        "Basil",
+        "Lavender",
+        "Moepel accord",
+        "Tobacco",
+        "Sandalwood"
+      ],
+      "vibe": "Green, aromatic, softly woody",
+      "bestFor": "Fall/spring; work or evenings",
+      "source": "ai_draft",
+      "updatedAt": "2026-12-06T06:00:00.000Z",
+      "check": true
+    },
+    "notesIssue": null,
+    "interpretation": "Intenso standard sizes reviewed as 40/75/125/200 mL; no 100 mL. Estimate uses the largest 200 mL spray, not the 75 mL stock bottle."
+  },
+  {
+    "productId": "p_1796593312616_1btlku",
+    "identity": {
+      "brand": "Dolce & Gabbana",
+      "name": "The One",
+      "concentration": "Eau de Parfum",
+      "size": "1.7oz",
+      "condition": "New",
+      "barcode": "8056669925873",
+      "sku": "8056669925873"
+    },
+    "retailReference": {
+      "status": "estimated",
+      "priceCents": 15000,
+      "currency": "USD",
+      "referenceSize": "100 mL",
+      "concentration": "Eau de Parfum",
+      "retailer": null,
+      "sourceUrl": null,
+      "checkedAt": "2026-12-06",
+      "identityKey": "[\"Dolce & Gabbana\",\"The One\",\"Eau de Parfum\",\"1.7oz\",\"New\",\"8056669925873\",\"8056669925873\"]",
+      "manuallyEdited": false,
+      "verificationNotes": "Estimated regular USD retail for Dolce & Gabbana The One, Eau de Parfum. Reviewed fragrance-line/brand retail tier; not an exact verified quote. Reference: 100 mL. Normal boxed bottle for testers; set value for gift sets. No AMORUH MSRP, costs, auction prices or discounted resale prices used. Barcode 8056669925873 identifies the newer The One for Men EDP presentation. Use the orange/grapefruit, clary-sage and tobacco profile; do not copy the women's fragrance or the older formula blindly."
+    },
+    "liveNotes": {
+      "keyNotes": [
+        "Tarocco orange",
+        "Grapefruit",
+        "Clary sage",
+        "Tobacco",
+        "Amber woods"
+      ],
+      "vibe": "Warm, citrusy, tobacco woody",
+      "bestFor": "Fall/winter; dates or evenings",
+      "source": "researched",
+      "updatedAt": "2026-12-06T06:00:00.000Z"
+    },
+    "notesIssue": null,
+    "interpretation": "Barcode 8056669925873 identifies the newer The One for Men EDP presentation. Use the orange/grapefruit, clary-sage and tobacco profile; do not copy the women's fragrance or the older formula blindly."
+  },
+  {
+    "productId": "p_1796593321197_klkxyo",
+    "identity": {
+      "brand": "Calvin Klein",
+      "name": "Eternity",
+      "concentration": "Eau de Toilette",
+      "size": "1.6oz",
+      "condition": "New",
+      "barcode": "088300105304",
+      "sku": "088300105304"
+    },
+    "retailReference": {
+      "status": "estimated",
+      "priceCents": 11000,
+      "currency": "USD",
+      "referenceSize": "100 mL",
+      "concentration": "Eau de Toilette",
+      "retailer": null,
+      "sourceUrl": null,
+      "checkedAt": "2026-12-06",
+      "identityKey": "[\"Calvin Klein\",\"Eternity\",\"Eau de Toilette\",\"1.6oz\",\"New\",\"088300105304\",\"088300105304\"]",
+      "manuallyEdited": false,
+      "verificationNotes": "Estimated regular USD retail for Calvin Klein Eternity, Eau de Toilette. Reviewed fragrance-line/brand retail tier; not an exact verified quote. Reference: 100 mL. Normal boxed bottle for testers; set value for gift sets. No AMORUH MSRP, costs, auction prices or discounted resale prices used. Both provided Eternity barcodes identify the men's Eau de Toilette, not the women's EDP."
+    },
+    "liveNotes": {
+      "keyNotes": [
+        "Lavender",
+        "Mandarin",
+        "Sage",
+        "Sandalwood",
+        "Vetiver"
+      ],
+      "vibe": "Fresh, green, classic aromatic",
+      "bestFor": "Spring/summer; daytime or work",
+      "source": "ai_draft",
+      "updatedAt": "2026-12-06T06:00:00.000Z",
+      "check": true
+    },
+    "notesIssue": null,
+    "interpretation": "Both provided Eternity barcodes identify the men's Eau de Toilette, not the women's EDP."
+  },
+  {
+    "productId": "p_1796593344774_hxz30n",
+    "identity": {
+      "brand": "Hugo Boss",
+      "name": "Hugo XY",
+      "concentration": "Eau de Toilette",
+      "size": "3.4oz",
+      "condition": "New",
+      "barcode": "737052130934",
+      "sku": "737052130934"
+    },
+    "retailReference": {
+      "status": "estimated",
+      "priceCents": 9500,
+      "currency": "USD",
+      "referenceSize": "100 mL",
+      "concentration": "Eau de Toilette",
+      "retailer": null,
+      "sourceUrl": null,
+      "checkedAt": "2026-12-06",
+      "identityKey": "[\"Hugo Boss\",\"Hugo XY\",\"Eau de Toilette\",\"3.4oz\",\"New\",\"737052130934\",\"737052130934\"]",
+      "manuallyEdited": false,
+      "verificationNotes": "Estimated regular USD retail for Hugo Boss Hugo XY, Eau de Toilette. Reviewed fragrance-line/brand retail tier; not an exact verified quote. Reference: 100 mL. Normal boxed bottle for testers; set value for gift sets. No AMORUH MSRP, costs, auction prices or discounted resale prices used."
+    },
+    "liveNotes": {
+      "keyNotes": [
+        "Pear leaf",
+        "Bergamot",
+        "Mint",
+        "Basil",
+        "Cedarwood"
+      ],
+      "vibe": "Green, minty, woody",
+      "bestFor": "Spring/summer; casual daytime",
+      "source": "ai_draft",
+      "updatedAt": "2026-12-06T06:00:00.000Z",
+      "check": true
+    },
+    "notesIssue": null,
+    "interpretation": null
+  },
+  {
+    "productId": "p_1796593350037_ec2rgx",
+    "identity": {
+      "brand": "Lattafa",
+      "name": "Maahir Legacy",
+      "concentration": "Eau de Parfum",
+      "size": "3.4oz",
+      "condition": "New",
+      "barcode": "6290360590189",
+      "sku": "6290360590189"
+    },
+    "retailReference": {
+      "status": "estimated",
+      "priceCents": 5500,
+      "currency": "USD",
+      "referenceSize": "100 mL",
+      "concentration": "Eau de Parfum",
+      "retailer": null,
+      "sourceUrl": null,
+      "checkedAt": "2026-12-06",
+      "identityKey": "[\"Lattafa\",\"Maahir Legacy\",\"Eau de Parfum\",\"3.4oz\",\"New\",\"6290360590189\",\"6290360590189\"]",
+      "manuallyEdited": false,
+      "verificationNotes": "Estimated regular USD retail for Lattafa Maahir Legacy, Eau de Parfum. Reviewed fragrance-line/brand retail tier; not an exact verified quote. Reference: 100 mL. Normal boxed bottle for testers; set value for gift sets. No AMORUH MSRP, costs, auction prices or discounted resale prices used."
+    },
+    "liveNotes": {
+      "keyNotes": [
+        "Lime",
+        "Spearmint",
+        "Lavender",
+        "Juniper berries",
+        "Vetiver"
+      ],
+      "vibe": "Fresh, citrusy, aromatic",
+      "bestFor": "Spring/summer; daytime or work",
+      "source": "researched",
+      "updatedAt": "2026-12-06T06:00:00.000Z"
+    },
+    "notesIssue": null,
+    "interpretation": null
+  },
+  {
+    "productId": "p_1796593355353_j2peat",
+    "identity": {
+      "brand": "Lattafa",
+      "name": "Musamam",
+      "concentration": "Eau de Parfum",
+      "size": "3.4oz",
+      "condition": "New",
+      "barcode": "6291108737323",
+      "sku": "6291108737323"
+    },
+    "retailReference": {
+      "status": "estimated",
+      "priceCents": 7000,
+      "currency": "USD",
+      "referenceSize": "100 mL",
+      "concentration": "Eau de Parfum",
+      "retailer": null,
+      "sourceUrl": null,
+      "checkedAt": "2026-12-06",
+      "identityKey": "[\"Lattafa\",\"Musamam\",\"Eau de Parfum\",\"3.4oz\",\"New\",\"6291108737323\",\"6291108737323\"]",
+      "manuallyEdited": false,
+      "verificationNotes": "Estimated regular USD retail for Lattafa Musamam, Eau de Parfum. Reviewed fragrance-line/brand retail tier; not an exact verified quote. Reference: 100 mL. Normal boxed bottle for testers; set value for gift sets. No AMORUH MSRP, costs, auction prices or discounted resale prices used."
+    },
+    "liveNotes": {
+      "keyNotes": [
+        "Saffron",
+        "Lavender",
+        "Mandarin",
+        "Amberwood",
+        "Incense"
+      ],
+      "vibe": "Spicy, resinous, woody",
+      "bestFor": "Fall/winter; evenings",
+      "source": "researched",
+      "updatedAt": "2026-12-06T06:00:00.000Z"
+    },
+    "notesIssue": null,
+    "interpretation": null
+  },
+  {
+    "productId": "p_1796593362464_u7qn0r",
+    "identity": {
+      "brand": "Mont Blanc",
+      "name": "Legend Blue",
+      "concentration": "Eau de Parfum",
+      "size": "1.7oz",
+      "condition": "New",
+      "barcode": "3386460144247",
+      "sku": "3386460144247"
+    },
+    "retailReference": {
+      "status": "estimated",
+      "priceCents": 12000,
+      "currency": "USD",
+      "referenceSize": "100 mL",
+      "concentration": "Eau de Parfum",
+      "retailer": null,
+      "sourceUrl": null,
+      "checkedAt": "2026-12-06",
+      "identityKey": "[\"Mont Blanc\",\"Legend Blue\",\"Eau de Parfum\",\"1.7oz\",\"New\",\"3386460144247\",\"3386460144247\"]",
+      "manuallyEdited": false,
+      "verificationNotes": "Estimated regular USD retail for Mont Blanc Legend Blue, Eau de Parfum. Reviewed fragrance-line/brand retail tier; not an exact verified quote. Reference: 100 mL. Normal boxed bottle for testers; set value for gift sets. No AMORUH MSRP, costs, auction prices or discounted resale prices used."
+    },
+    "liveNotes": {
+      "keyNotes": [
+        "Spearmint",
+        "Lavender",
+        "Cedarwood",
+        "Sandalwood",
+        "Ambroxan"
+      ],
+      "vibe": "Fresh, aromatic, woody",
+      "bestFor": "Spring/summer; work or everyday",
+      "source": "researched",
+      "updatedAt": "2026-12-06T06:00:00.000Z"
+    },
+    "notesIssue": null,
+    "interpretation": null
+  },
+  {
+    "productId": "p_1796593374935_n1xpxj",
+    "identity": {
+      "brand": "Paco Rabanne",
+      "name": "1 Million",
+      "concentration": "Eau de Toilette",
+      "size": "3.4oz",
+      "condition": "New",
+      "barcode": "3349666007921",
+      "sku": "3349666007921"
+    },
+    "retailReference": {
+      "status": "estimated",
+      "priceCents": 12600,
+      "currency": "USD",
+      "referenceSize": "100 mL",
+      "concentration": "Eau de Toilette",
+      "retailer": null,
+      "sourceUrl": null,
+      "checkedAt": "2026-12-06",
+      "identityKey": "[\"Paco Rabanne\",\"1 Million\",\"Eau de Toilette\",\"3.4oz\",\"New\",\"3349666007921\",\"3349666007921\"]",
+      "manuallyEdited": false,
+      "verificationNotes": "Estimated regular USD retail for Paco Rabanne 1 Million, Eau de Toilette. Reviewed fragrance-line/brand retail tier; not an exact verified quote. Reference: 100 mL. Normal boxed bottle for testers; set value for gift sets. No AMORUH MSRP, costs, auction prices or discounted resale prices used."
+    },
+    "liveNotes": {
+      "keyNotes": [
+        "Blood mandarin",
+        "Mint",
+        "Cinnamon",
+        "Leather",
+        "Amber"
+      ],
+      "vibe": "Sweet, spicy, warm",
+      "bestFor": "Fall/winter; nights out",
+      "source": "ai_draft",
+      "updatedAt": "2026-12-06T06:00:00.000Z",
+      "check": true
+    },
+    "notesIssue": null,
+    "interpretation": null
+  },
+  {
+    "productId": "p_1796593397074_hh9g0n",
+    "identity": {
+      "brand": "Rasasi",
+      "name": "Hawas",
+      "concentration": "Eau de Parfum",
+      "size": "3.38oz",
+      "condition": "New",
+      "barcode": "614514331026",
+      "sku": "614514331026"
+    },
+    "retailReference": {
+      "status": "estimated",
+      "priceCents": 8500,
+      "currency": "USD",
+      "referenceSize": "100 mL",
+      "concentration": "Eau de Parfum",
+      "retailer": null,
+      "sourceUrl": null,
+      "checkedAt": "2026-12-06",
+      "identityKey": "[\"Rasasi\",\"Hawas\",\"Eau de Parfum\",\"3.38oz\",\"New\",\"614514331026\",\"614514331026\"]",
+      "manuallyEdited": false,
+      "verificationNotes": "Estimated regular USD retail for Rasasi Hawas, Eau de Parfum. Reviewed fragrance-line/brand retail tier; not an exact verified quote. Reference: 100 mL. Normal boxed bottle for testers; set value for gift sets. No AMORUH MSRP, costs, auction prices or discounted resale prices used."
+    },
+    "liveNotes": {
+      "keyNotes": [
+        "Apple",
+        "Bergamot",
+        "Cinnamon",
+        "Watery notes",
+        "Ambergris"
+      ],
+      "vibe": "Fresh, fruity, aquatic",
+      "bestFor": "Spring/summer; casual or nights out",
+      "source": "ai_draft",
+      "updatedAt": "2026-12-06T06:00:00.000Z",
+      "check": true
+    },
+    "notesIssue": null,
+    "interpretation": null
+  },
+  {
+    "productId": "p_1796593409804_6za0aa",
+    "identity": {
+      "brand": "Salvatore Ferragamo",
+      "name": "Subtil",
+      "concentration": "Eau de Toilette",
+      "size": "1.7oz",
+      "condition": "New",
+      "barcode": "8032529110153",
+      "sku": "8032529110153"
+    },
+    "retailReference": {
+      "status": "estimated",
+      "priceCents": 10000,
+      "currency": "USD",
+      "referenceSize": "100 mL",
+      "concentration": "Eau de Toilette",
+      "retailer": null,
+      "sourceUrl": null,
+      "checkedAt": "2026-12-06",
+      "identityKey": "[\"Salvatore Ferragamo\",\"Subtil\",\"Eau de Toilette\",\"1.7oz\",\"New\",\"8032529110153\",\"8032529110153\"]",
+      "manuallyEdited": false,
+      "verificationNotes": "Estimated regular USD retail for Salvatore Ferragamo Subtil, Eau de Toilette. Reviewed fragrance-line/brand retail tier; not an exact verified quote. Reference: 100 mL. Normal boxed bottle for testers; set value for gift sets. No AMORUH MSRP, costs, auction prices or discounted resale prices used."
+    },
+    "liveNotes": {
+      "keyNotes": [
+        "Mandarin",
+        "Ginger",
+        "Violet",
+        "Amber",
+        "Musk"
+      ],
+      "vibe": "Spicy, fresh, softly woody",
+      "bestFor": "Spring/fall; work or evenings",
+      "source": "ai_draft",
+      "updatedAt": "2026-12-06T06:00:00.000Z",
+      "check": true
+    },
+    "notesIssue": null,
+    "interpretation": null
+  },
+  {
+    "productId": "p_1796593431504_kfiiw7",
+    "identity": {
+      "brand": "Versace",
+      "name": "Dylan Blue",
+      "concentration": "Eau de Toilette",
+      "size": "6.7oz",
+      "condition": "New",
+      "barcode": "8011003826490",
+      "sku": "8011003826490"
+    },
+    "retailReference": {
+      "status": "estimated",
+      "priceCents": 12900,
+      "currency": "USD",
+      "referenceSize": "100 mL",
+      "concentration": "Eau de Toilette",
+      "retailer": null,
+      "sourceUrl": null,
+      "checkedAt": "2026-12-06",
+      "identityKey": "[\"Versace\",\"Dylan Blue\",\"Eau de Toilette\",\"6.7oz\",\"New\",\"8011003826490\",\"8011003826490\"]",
+      "manuallyEdited": false,
+      "verificationNotes": "Estimated regular USD retail for Versace Dylan Blue, Eau de Toilette. Reviewed fragrance-line/brand retail tier; not an exact verified quote. Reference: 100 mL. Normal boxed bottle for testers; set value for gift sets. No AMORUH MSRP, costs, auction prices or discounted resale prices used."
+    },
+    "liveNotes": {
+      "keyNotes": [
+        "Bergamot",
+        "Grapefruit",
+        "Black pepper",
+        "Patchouli",
+        "Incense"
+      ],
+      "vibe": "Fresh, aromatic, woody",
+      "bestFor": "All seasons; work or evenings",
+      "source": "ai_draft",
+      "updatedAt": "2026-12-06T06:00:00.000Z",
+      "check": true
+    },
+    "notesIssue": null,
+    "interpretation": null
+  },
+  {
+    "productId": "p_1796593437522_aqnwdr",
+    "identity": {
+      "brand": "Versace",
+      "name": "Man Eau Fraiche",
+      "concentration": "Eau de Toilette",
+      "size": "1.0oz",
+      "condition": "New",
+      "barcode": "8018365500013",
+      "sku": "8018365500013"
+    },
+    "retailReference": {
+      "status": "estimated",
+      "priceCents": 11000,
+      "currency": "USD",
+      "referenceSize": "100 mL",
+      "concentration": "Eau de Toilette",
+      "retailer": null,
+      "sourceUrl": null,
+      "checkedAt": "2026-12-06",
+      "identityKey": "[\"Versace\",\"Man Eau Fraiche\",\"Eau de Toilette\",\"1.0oz\",\"New\",\"8018365500013\",\"8018365500013\"]",
+      "manuallyEdited": false,
+      "verificationNotes": "Estimated regular USD retail for Versace Man Eau Fraiche, Eau de Toilette. Reviewed fragrance-line/brand retail tier; not an exact verified quote. Reference: 100 mL. Normal boxed bottle for testers; set value for gift sets. No AMORUH MSRP, costs, auction prices or discounted resale prices used."
+    },
+    "liveNotes": {
+      "keyNotes": [
+        "Lemon",
+        "Star fruit",
+        "Cedarwood",
+        "Tarragon",
+        "Musk"
+      ],
+      "vibe": "Citrusy, light, woody",
+      "bestFor": "Spring/summer; casual daytime",
+      "source": "ai_draft",
+      "updatedAt": "2026-12-06T06:00:00.000Z",
+      "check": true
+    },
+    "notesIssue": null,
+    "interpretation": null
+  },
+  {
+    "productId": "p_1796593465633_lc6lxm",
+    "identity": {
+      "brand": "Versace",
+      "name": "Eros Energy",
+      "concentration": "Eau de Parfum",
+      "size": "3.4oz",
+      "condition": "New",
+      "barcode": "8011003890804",
+      "sku": "8011003890804"
+    },
+    "retailReference": {
+      "status": "verified",
+      "priceCents": 14900,
+      "currency": "USD",
+      "referenceSize": "100 mL",
+      "concentration": "Eau de Parfum",
+      "retailer": "Ulta",
+      "sourceUrl": "https://www.ulta.com/p/eros-energy-eau-de-parfum-pimprod2048102?sku=2630388",
+      "checkedAt": "2026-12-06",
+      "identityKey": "[\"Versace\",\"Eros Energy\",\"Eau de Parfum\",\"3.4oz\",\"New\",\"8011003890804\",\"8011003890804\"]",
+      "manuallyEdited": false,
+      "verificationNotes": "Observed regular USD price on approved source December 6, 2026 for 100 mL Eau de Parfum. Sale, subscription and refill prices excluded; reference is the normal retail bottle, not necessarily the stocked size."
+    },
+    "liveNotes": {
+      "keyNotes": [
+        "Bergamot",
+        "Blood orange",
+        "Lime",
+        "Grapefruit",
+        "Lemon"
+      ],
+      "vibe": "Bright, citrusy, energetic",
+      "bestFor": "Spring/summer; daytime",
+      "source": "researched",
+      "updatedAt": "2026-12-06T06:00:00.000Z"
+    },
+    "notesIssue": null,
+    "interpretation": null
+  },
+  {
+    "productId": "p_1796593473864_ci91g3",
+    "identity": {
+      "brand": "Versace",
+      "name": "Eros",
+      "concentration": "Eau de Toilette",
+      "size": "1.0oz",
+      "condition": "New",
+      "barcode": "8011003809196",
+      "sku": "8011003809196"
+    },
+    "retailReference": {
+      "status": "estimated",
+      "priceCents": 13000,
+      "currency": "USD",
+      "referenceSize": "100 mL",
+      "concentration": "Eau de Toilette",
+      "retailer": null,
+      "sourceUrl": null,
+      "checkedAt": "2026-12-06",
+      "identityKey": "[\"Versace\",\"Eros\",\"Eau de Toilette\",\"1.0oz\",\"New\",\"8011003809196\",\"8011003809196\"]",
+      "manuallyEdited": false,
+      "verificationNotes": "Estimated regular USD retail for Versace Eros, Eau de Toilette. Reviewed fragrance-line/brand retail tier; not an exact verified quote. Reference: 100 mL. Normal boxed bottle for testers; set value for gift sets. No AMORUH MSRP, costs, auction prices or discounted resale prices used."
+    },
+    "liveNotes": {
+      "keyNotes": [
+        "Mint",
+        "Green apple",
+        "Tonka bean",
+        "Vanilla",
+        "Cedarwood"
+      ],
+      "vibe": "Fresh, sweet, bold",
+      "bestFor": "Fall/spring; nights out",
+      "source": "ai_draft",
+      "updatedAt": "2026-12-06T06:00:00.000Z",
+      "check": true
+    },
+    "notesIssue": null,
+    "interpretation": null
+  },
+  {
+    "productId": "p_1796593480953_agoai0",
+    "identity": {
+      "brand": "Yves Saint Laurent",
+      "name": "MYSLF",
+      "concentration": "Eau de Parfum",
+      "size": "2.0oz",
+      "condition": "New",
+      "barcode": "3614273852821",
+      "sku": "3614273852821"
+    },
+    "retailReference": {
+      "status": "verified",
+      "priceCents": 17000,
+      "currency": "USD",
+      "referenceSize": "100 mL",
+      "concentration": "Eau de Parfum",
+      "retailer": "Ulta",
+      "sourceUrl": "https://www.ulta.com/p/myslf-eau-de-parfum-with-fresh-accord-warm-woods-pimprod2040826?sku=2614198",
+      "checkedAt": "2026-12-06",
+      "identityKey": "[\"Yves Saint Laurent\",\"MYSLF\",\"Eau de Parfum\",\"2.0oz\",\"New\",\"3614273852821\",\"3614273852821\"]",
+      "manuallyEdited": false,
+      "verificationNotes": "Observed regular USD price on approved source December 6, 2026 for 100 mL Eau de Parfum. Sale, subscription and refill prices excluded; reference is the normal retail bottle, not necessarily the stocked size."
+    },
+    "liveNotes": {
+      "keyNotes": [
+        "Bergamot",
+        "Orange blossom",
+        "Patchouli",
+        "Ambrox accord"
+      ],
+      "vibe": "Fresh, floral, woody",
+      "bestFor": "All seasons; work or evenings",
+      "source": "researched",
+      "updatedAt": "2026-12-06T06:00:00.000Z"
+    },
+    "notesIssue": null,
+    "interpretation": null
+  },
+  {
+    "productId": "p_1796593486464_6vyshi",
+    "identity": {
+      "brand": "Calvin Klein",
+      "name": "CK Bee (Tester)",
+      "concentration": "Eau de Toilette",
+      "size": "3.3oz",
+      "condition": "New",
+      "barcode": "3616303322588",
+      "sku": "3616303322588"
+    },
+    "retailReference": {
+      "status": "estimated",
+      "priceCents": 8000,
+      "currency": "USD",
+      "referenceSize": "100 mL",
+      "concentration": "Eau de Toilette",
+      "retailer": null,
+      "sourceUrl": null,
+      "checkedAt": "2026-12-06",
+      "identityKey": "[\"Calvin Klein\",\"CK Bee (Tester)\",\"Eau de Toilette\",\"3.3oz\",\"New\",\"3616303322588\",\"3616303322588\"]",
+      "manuallyEdited": false,
+      "verificationNotes": "Estimated regular USD retail for Calvin Klein CK Bee (Tester), Eau de Toilette. Reviewed fragrance-line/brand retail tier; not an exact verified quote. Reference: 100 mL. Normal boxed bottle for testers; set value for gift sets. No AMORUH MSRP, costs, auction prices or discounted resale prices used. Catalog spelling CK Bee is interpreted as CK Be EDT using exact barcode 3616303322588. Product name, concentration and barcode are preserved. Retail references the normal boxed 100 mL bottle, not tester resale."
+    },
+    "liveNotes": {
+      "keyNotes": [
+        "Bergamot",
+        "Lavender",
+        "Mint",
+        "Sandalwood",
+        "Musk"
+      ],
+      "vibe": "Clean, soft, musky",
+      "bestFor": "Spring/summer; everyday or work",
+      "source": "researched",
+      "updatedAt": "2026-12-06T06:00:00.000Z"
+    },
+    "notesIssue": null,
+    "interpretation": "Catalog spelling CK Bee is interpreted as CK Be EDT using exact barcode 3616303322588. Product name, concentration and barcode are preserved. Retail references the normal boxed 100 mL bottle, not tester resale."
+  },
+  {
+    "productId": "p_1796593506387_q0yu57",
+    "identity": {
+      "brand": "Hugo Boss",
+      "name": "Hugo Dark Blue (Tester)",
+      "concentration": "Eau de Toilette",
+      "size": "2.5oz",
+      "condition": "New",
+      "barcode": "737052031453",
+      "sku": "737052031453"
+    },
+    "retailReference": {
+      "status": "estimated",
+      "priceCents": 9500,
+      "currency": "USD",
+      "referenceSize": "75 mL",
+      "concentration": "Eau de Toilette",
+      "retailer": null,
+      "sourceUrl": null,
+      "checkedAt": "2026-12-06",
+      "identityKey": "[\"Hugo Boss\",\"Hugo Dark Blue (Tester)\",\"Eau de Toilette\",\"2.5oz\",\"New\",\"737052031453\",\"737052031453\"]",
+      "manuallyEdited": false,
+      "verificationNotes": "Estimated regular USD retail for Hugo Boss Hugo Dark Blue (Tester), Eau de Toilette. Reviewed fragrance-line/brand retail tier; not an exact verified quote. Reference: 75 mL. Normal boxed bottle for testers; set value for gift sets. No AMORUH MSRP, costs, auction prices or discounted resale prices used. Normal retail bottle; 75 mL is the largest standard Dark Blue spray identified, with no 100 mL size identified."
+    },
+    "liveNotes": {
+      "keyNotes": [
+        "Orange",
+        "Ginger",
+        "Cardamom",
+        "Cypress",
+        "Benzoin"
+      ],
+      "vibe": "Spicy, woody, warm",
+      "bestFor": "Fall/winter; evenings",
+      "source": "ai_draft",
+      "updatedAt": "2026-12-06T06:00:00.000Z",
+      "check": true
+    },
+    "notesIssue": null,
+    "interpretation": "Normal retail bottle; 75 mL is the largest standard Dark Blue spray identified, with no 100 mL size identified."
+  },
+  {
+    "productId": "p_1796593519571_ti49sq",
+    "identity": {
+      "brand": "Salvatore Ferragamo",
+      "name": "F Black 3PC Set",
+      "concentration": "Eau de Toilette",
+      "size": "3.4oz",
+      "condition": "New",
+      "barcode": "8052464894680",
+      "sku": "8052464894680"
+    },
+    "retailReference": {
+      "status": "estimated",
+      "priceCents": 12000,
+      "currency": "USD",
+      "referenceSize": "Estimated 3-piece set: EDT 100 mL + shower gel 75 mL + aftershave balm 75 mL",
+      "concentration": "Eau de Toilette",
+      "retailer": null,
+      "sourceUrl": null,
+      "checkedAt": "2026-12-06",
+      "identityKey": "[\"Salvatore Ferragamo\",\"F Black 3PC Set\",\"Eau de Toilette\",\"3.4oz\",\"New\",\"8052464894680\",\"8052464894680\"]",
+      "manuallyEdited": false,
+      "verificationNotes": "Estimated regular USD retail for Salvatore Ferragamo F Black 3PC Set, Eau de Toilette. Reviewed fragrance-line/brand retail tier; not an exact verified quote. Reference: Estimated 3-piece set: EDT 100 mL + shower gel 75 mL + aftershave balm 75 mL. Normal boxed bottle for testers; set value for gift sets. No AMORUH MSRP, costs, auction prices or discounted resale prices used. Barcode-specific set contents from supplier listing; value is a full-set estimate, not a verified MSRP or three full perfume bottles."
+    },
+    "liveNotes": {
+      "keyNotes": [
+        "Lavender",
+        "Apple",
+        "Black pepper",
+        "Tonka bean",
+        "Labdanum"
+      ],
+      "vibe": "Aromatic, spicy, warm",
+      "bestFor": "Fall/spring; work or gifting",
+      "source": "researched",
+      "updatedAt": "2026-12-06T06:00:00.000Z"
+    },
+    "notesIssue": null,
+    "interpretation": "Barcode-specific set contents from supplier listing; value is a full-set estimate, not a verified MSRP or three full perfume bottles."
+  },
+  {
+    "productId": "p_1796593527217_yhqtf0",
+    "identity": {
+      "brand": "Davidoff",
+      "name": "Cool Water Woman 3PC Set",
+      "concentration": "Eau de Toilette",
+      "size": "1.7oz",
+      "condition": "New",
+      "barcode": "3616306130753",
+      "sku": "3616306130753"
+    },
+    "retailReference": {
+      "status": "estimated",
+      "priceCents": 8500,
+      "currency": "USD",
+      "referenceSize": "Estimated 3-piece set with EDT 50 mL; companion sizes unverified",
+      "concentration": "Eau de Toilette",
+      "retailer": null,
+      "sourceUrl": null,
+      "checkedAt": "2026-12-06",
+      "identityKey": "[\"Davidoff\",\"Cool Water Woman 3PC Set\",\"Eau de Toilette\",\"1.7oz\",\"New\",\"3616306130753\",\"3616306130753\"]",
+      "manuallyEdited": false,
+      "verificationNotes": "Estimated regular USD retail for Davidoff Cool Water Woman 3PC Set, Eau de Toilette. Reviewed fragrance-line/brand retail tier; not an exact verified quote. Reference: Estimated 3-piece set with EDT 50 mL; companion sizes unverified. Normal boxed bottle for testers; set value for gift sets. No AMORUH MSRP, costs, auction prices or discounted resale prices used. Notes describe Cool Water Woman EDT; set value includes companion products without inventing their sizes."
+    },
+    "liveNotes": {
+      "keyNotes": [
+        "Watermelon",
+        "Pineapple",
+        "Lily of the valley",
+        "Lotus",
+        "Musk"
+      ],
+      "vibe": "Fresh, aquatic, floral",
+      "bestFor": "Spring/summer; daytime or gifting",
+      "source": "ai_draft",
+      "updatedAt": "2026-12-06T06:00:00.000Z",
+      "check": true
+    },
+    "notesIssue": null,
+    "interpretation": "Notes describe Cool Water Woman EDT; set value includes companion products without inventing their sizes."
+  },
+  {
+    "productId": "p_1796593532338_9d19qf",
+    "identity": {
+      "brand": "Marc Jacobs",
+      "name": "Daisy 4PC Mini Set",
+      "concentration": "",
+      "size": "4ml",
+      "condition": "New",
+      "barcode": "3616303428174",
+      "sku": "3616303428174"
+    },
+    "retailReference": {
+      "status": "estimated",
+      "priceCents": 6500,
+      "currency": "USD",
+      "referenceSize": "Estimated mixed 4-mini set: Daisy EDT 4 mL + Perfect EDP 5 mL + Daisy Love EDT 4 mL + Daisy Eau So Fresh EDT 4 mL",
+      "concentration": "",
+      "retailer": null,
+      "sourceUrl": null,
+      "checkedAt": "2026-12-06",
+      "identityKey": "[\"Marc Jacobs\",\"Daisy 4PC Mini Set\",\"\",\"4ml\",\"New\",\"3616303428174\",\"3616303428174\"]",
+      "manuallyEdited": false,
+      "verificationNotes": "Estimated regular USD retail for Marc Jacobs Daisy 4PC Mini Set, named set/mist. Reviewed fragrance-line/brand retail tier; not an exact verified quote. Reference: Estimated mixed 4-mini set: Daisy EDT 4 mL + Perfect EDP 5 mL + Daisy Love EDT 4 mL + Daisy Eau So Fresh EDT 4 mL. Normal boxed bottle for testers; set value for gift sets. No AMORUH MSRP, costs, auction prices or discounted resale prices used. Barcode 3616303428174 mini set. Individual scent notes are a quick sampler summary, not a shared perfume pyramid. Stock size is left unchanged."
+    },
+    "liveNotes": {
+      "keyNotes": [
+        "Daisy: violet",
+        "Perfect: rhubarb",
+        "Daisy Love: cloudberry",
+        "Daisy Eau So Fresh: raspberry"
+      ],
+      "vibe": "Mixed fresh, fruity, floral scents",
+      "bestFor": "Spring/summer; travel or gifting",
+      "source": "researched",
+      "updatedAt": "2026-12-06T06:00:00.000Z"
+    },
+    "notesIssue": null,
+    "interpretation": "Barcode 3616303428174 mini set. Individual scent notes are a quick sampler summary, not a shared perfume pyramid. Stock size is left unchanged."
+  },
+  {
+    "productId": "p_1796593538063_xa6pw7",
+    "identity": {
+      "brand": "Afnan",
+      "name": "Supremacy Gold",
+      "concentration": "Eau de Parfum",
+      "size": "3.4oz",
+      "condition": "New",
+      "barcode": "6290171000983",
+      "sku": "6290171000983"
+    },
+    "retailReference": {
+      "status": "verified",
+      "priceCents": 5000,
+      "currency": "USD",
+      "referenceSize": "100 mL",
+      "concentration": "Eau de Parfum",
+      "retailer": "Official brand website",
+      "sourceUrl": "https://us.afnan.com/products/supremacy-gold",
+      "checkedAt": "2026-12-06",
+      "identityKey": "[\"Afnan\",\"Supremacy Gold\",\"Eau de Parfum\",\"3.4oz\",\"New\",\"6290171000983\",\"6290171000983\"]",
+      "manuallyEdited": false,
+      "verificationNotes": "Observed regular USD price on approved source December 6, 2026 for 100 mL Eau de Parfum. Sale, subscription and refill prices excluded; reference is the normal retail bottle, not necessarily the stocked size. Official product variant JSON: price 5000 cents, compare_at_price null, EDP / 100 ML / Pour Femme."
+    },
+    "liveNotes": {
+      "keyNotes": [
+        "Ylang-ylang",
+        "Neroli",
+        "Vanilla",
+        "White musk",
+        "Sandalwood"
+      ],
+      "vibe": "Floral, creamy, musky",
+      "bestFor": "Fall/spring; evenings or special occasions",
+      "source": "researched",
+      "updatedAt": "2026-12-06T06:00:00.000Z"
+    },
+    "notesIssue": null,
+    "interpretation": null
+  },
+  {
+    "productId": "p_1796593542818_m8li3d",
+    "identity": {
+      "brand": "Burberry",
+      "name": "Goddess",
+      "concentration": "Parfum",
+      "size": "1.6oz",
+      "condition": "New",
+      "barcode": "3616305271556",
+      "sku": "3616305271556"
+    },
+    "retailReference": {
+      "status": "verified",
+      "priceCents": 20400,
+      "currency": "USD",
+      "referenceSize": "100 mL",
+      "concentration": "Parfum",
+      "retailer": "Official brand website",
+      "sourceUrl": "https://us.burberry.com/burberry-goddess-parfum-100ml-p40851871",
+      "checkedAt": "2026-12-06",
+      "identityKey": "[\"Burberry\",\"Goddess\",\"Parfum\",\"1.6oz\",\"New\",\"3616305271556\",\"3616305271556\"]",
+      "manuallyEdited": false,
+      "verificationNotes": "Observed regular USD price on approved source December 6, 2026 for 100 mL Parfum. Sale, subscription and refill prices excluded; reference is the normal retail bottle, not necessarily the stocked size."
+    },
+    "liveNotes": {
+      "keyNotes": [
+        "Raspberry",
+        "Vanilla trio",
+        "Suede"
+      ],
+      "vibe": "Fruity, warm, textured",
+      "bestFor": "Fall/winter; evenings",
+      "source": "researched",
+      "updatedAt": "2026-12-06T06:00:00.000Z"
+    },
+    "notesIssue": null,
+    "interpretation": "Parfum raspberry/vanilla/suede profile, not Goddess Eau de Parfum or Eau de Parfum Intense."
+  },
+  {
+    "productId": "p_1796593555311_p2du6w",
+    "identity": {
+      "brand": "Burberry",
+      "name": "Her",
+      "concentration": "Eau de Toilette",
+      "size": "3.3oz",
+      "condition": "New",
+      "barcode": "3616301975755",
+      "sku": "3616301975755"
+    },
+    "retailReference": {
+      "status": "verified",
+      "priceCents": 15500,
+      "currency": "USD",
+      "referenceSize": "100 mL",
+      "concentration": "Eau de Toilette",
+      "retailer": "Official brand website",
+      "sourceUrl": "https://us.burberry.com/her-eau-de-toilette-100ml-p40826261",
+      "checkedAt": "2026-12-06",
+      "identityKey": "[\"Burberry\",\"Her\",\"Eau de Toilette\",\"3.3oz\",\"New\",\"3616301975755\",\"3616301975755\"]",
+      "manuallyEdited": false,
+      "verificationNotes": "Observed regular USD price on approved source December 6, 2026 for 100 mL Eau de Toilette. Sale, subscription and refill prices excluded; reference is the normal retail bottle, not necessarily the stocked size."
+    },
+    "liveNotes": {
+      "keyNotes": [
+        "Green pear",
+        "Peony",
+        "Honeysuckle",
+        "Rose",
+        "Musk"
+      ],
+      "vibe": "Fresh, fruity, floral",
+      "bestFor": "Spring/summer; daytime",
+      "source": "researched",
+      "updatedAt": "2026-12-06T06:00:00.000Z"
+    },
+    "notesIssue": null,
+    "interpretation": "Green-pear Her Eau de Toilette, not the strawberry-led Her Eau de Parfum."
+  },
+  {
+    "productId": "p_1796593620771_pvvxhb",
+    "identity": {
+      "brand": "Burberry",
+      "name": "Burberrys for Women",
+      "concentration": "Eau de Parfum",
+      "size": "1.6oz",
+      "condition": "New",
+      "barcode": "3614226905697",
+      "sku": "3614226905697"
+    },
+    "retailReference": {
+      "status": "verified",
+      "priceCents": 14800,
+      "currency": "USD",
+      "referenceSize": "100 mL",
+      "concentration": "Eau de Parfum",
+      "retailer": "Official brand website",
+      "sourceUrl": "https://us.burberry.com/burberry-for-women-eau-de-parfum-100ml-p34547001",
+      "checkedAt": "2026-12-06",
+      "identityKey": "[\"Burberry\",\"Burberrys for Women\",\"Eau de Parfum\",\"1.6oz\",\"New\",\"3614226905697\",\"3614226905697\"]",
+      "manuallyEdited": false,
+      "verificationNotes": "Observed regular USD price on approved source December 6, 2026 for 100 mL Eau de Parfum. Sale, subscription and refill prices excluded; reference is the normal retail bottle, not necessarily the stocked size."
+    },
+    "liveNotes": {
+      "keyNotes": [
+        "Blackcurrant",
+        "Green apple",
+        "Jasmine",
+        "Sandalwood",
+        "Vanilla"
+      ],
+      "vibe": "Fruity, woody, softly warm",
+      "bestFor": "Fall/spring; everyday or evenings",
+      "source": "researched",
+      "updatedAt": "2026-12-06T06:00:00.000Z"
+    },
+    "notesIssue": null,
+    "interpretation": "Classic Burberry for Women EDP; older Burberrys naming is preserved."
+  },
+  {
+    "productId": "p_1796593636850_kn3hq4",
+    "identity": {
+      "brand": "Marc Jacobs",
+      "name": "Daisy Love",
+      "concentration": "Eau de Toilette",
+      "size": "1.7oz",
+      "condition": "New",
+      "barcode": "3614225452079",
+      "sku": "3614225452079"
+    },
+    "retailReference": {
+      "status": "estimated",
+      "priceCents": 14500,
+      "currency": "USD",
+      "referenceSize": "100 mL",
+      "concentration": "Eau de Toilette",
+      "retailer": null,
+      "sourceUrl": null,
+      "checkedAt": "2026-12-06",
+      "identityKey": "[\"Marc Jacobs\",\"Daisy Love\",\"Eau de Toilette\",\"1.7oz\",\"New\",\"3614225452079\",\"3614225452079\"]",
+      "manuallyEdited": false,
+      "verificationNotes": "Estimated regular USD retail for Marc Jacobs Daisy Love, Eau de Toilette. Reviewed fragrance-line/brand retail tier; not an exact verified quote. Reference: 100 mL. Normal boxed bottle for testers; set value for gift sets. No AMORUH MSRP, costs, auction prices or discounted resale prices used."
+    },
+    "liveNotes": {
+      "keyNotes": [
+        "Cloudberry",
+        "Daisy accord",
+        "Driftwood",
+        "Cashmere musk"
+      ],
+      "vibe": "Sweet, airy, fruity floral",
+      "bestFor": "Spring/summer; casual daytime",
+      "source": "ai_draft",
+      "updatedAt": "2026-12-06T06:00:00.000Z",
+      "check": true
+    },
+    "notesIssue": null,
+    "interpretation": null
+  },
+  {
+    "productId": "p_1796593664894_1wbxb9",
+    "identity": {
+      "brand": "Hermes",
+      "name": "Eau de Basilic Pourpre",
+      "concentration": "Eau de Cologne",
+      "size": "3.3oz",
+      "condition": "New",
+      "barcode": "3346130000020",
+      "sku": "3346130000020"
+    },
+    "retailReference": {
+      "status": "estimated",
+      "priceCents": 14500,
+      "currency": "USD",
+      "referenceSize": "100 mL",
+      "concentration": "Eau de Cologne",
+      "retailer": null,
+      "sourceUrl": null,
+      "checkedAt": "2026-12-06",
+      "identityKey": "[\"Hermes\",\"Eau de Basilic Pourpre\",\"Eau de Cologne\",\"3.3oz\",\"New\",\"3346130000020\",\"3346130000020\"]",
+      "manuallyEdited": false,
+      "verificationNotes": "Estimated regular USD retail for Hermes Eau de Basilic Pourpre, Eau de Cologne. Reviewed fragrance-line/brand retail tier; not an exact verified quote. Reference: 100 mL. Normal boxed bottle for testers; set value for gift sets. No AMORUH MSRP, costs, auction prices or discounted resale prices used. Hermes Eau de Basilic Pourpre Eau de Cologne. Reference uses a 100 mL spray; French source supports scent identity only, not a verified USD price."
+    },
+    "liveNotes": {
+      "keyNotes": [
+        "Purple basil",
+        "Bergamot",
+        "Geranium"
+      ],
+      "vibe": "Green, herbal, fresh",
+      "bestFor": "Spring/summer; daytime or work",
+      "source": "researched",
+      "updatedAt": "2026-12-06T06:00:00.000Z"
+    },
+    "notesIssue": null,
+    "interpretation": "Hermes Eau de Basilic Pourpre Eau de Cologne. Reference uses a 100 mL spray; French source supports scent identity only, not a verified USD price."
+  },
+  {
+    "productId": "p_1796593697435_6uancr",
+    "identity": {
+      "brand": "Juicy Couture",
+      "name": "Juicy Couture",
+      "concentration": "Eau de Parfum",
+      "size": "3.4oz",
+      "condition": "New",
+      "barcode": "098691036491",
+      "sku": "098691036491"
+    },
+    "retailReference": {
+      "status": "estimated",
+      "priceCents": 12900,
+      "currency": "USD",
+      "referenceSize": "100 mL",
+      "concentration": "Eau de Parfum",
+      "retailer": null,
+      "sourceUrl": null,
+      "checkedAt": "2026-12-06",
+      "identityKey": "[\"Juicy Couture\",\"Juicy Couture\",\"Eau de Parfum\",\"3.4oz\",\"New\",\"098691036491\",\"098691036491\"]",
+      "manuallyEdited": false,
+      "verificationNotes": "Estimated regular USD retail for Juicy Couture Juicy Couture, Eau de Parfum. Reviewed fragrance-line/brand retail tier; not an exact verified quote. Reference: 100 mL. Normal boxed bottle for testers; set value for gift sets. No AMORUH MSRP, costs, auction prices or discounted resale prices used."
+    },
+    "liveNotes": {
+      "keyNotes": [
+        "Watermelon",
+        "Tuberose",
+        "Caramel",
+        "Creme brulee",
+        "Vanilla"
+      ],
+      "vibe": "Fruity, white floral, sweet",
+      "bestFor": "Fall/spring; everyday or evenings",
+      "source": "ai_draft",
+      "updatedAt": "2026-12-06T06:00:00.000Z",
+      "check": true
+    },
+    "notesIssue": null,
+    "interpretation": null
+  },
+  {
+    "productId": "p_1796593703039_32lh3c",
+    "identity": {
+      "brand": "Katy Perry",
+      "name": "Killer Queen",
+      "concentration": "Eau de Parfum",
+      "size": "3.4oz",
+      "condition": "New",
+      "barcode": "3607348816552",
+      "sku": "3607348816552"
+    },
+    "retailReference": {
+      "status": "estimated",
+      "priceCents": 6500,
+      "currency": "USD",
+      "referenceSize": "100 mL",
+      "concentration": "Eau de Parfum",
+      "retailer": null,
+      "sourceUrl": null,
+      "checkedAt": "2026-12-06",
+      "identityKey": "[\"Katy Perry\",\"Killer Queen\",\"Eau de Parfum\",\"3.4oz\",\"New\",\"3607348816552\",\"3607348816552\"]",
+      "manuallyEdited": false,
+      "verificationNotes": "Estimated regular USD retail for Katy Perry Killer Queen, Eau de Parfum. Reviewed fragrance-line/brand retail tier; not an exact verified quote. Reference: 100 mL. Normal boxed bottle for testers; set value for gift sets. No AMORUH MSRP, costs, auction prices or discounted resale prices used."
+    },
+    "liveNotes": {
+      "keyNotes": [
+        "Wild berries",
+        "Dark plum",
+        "Frangipani",
+        "Praline",
+        "Patchouli"
+      ],
+      "vibe": "Fruity, sweet, warm",
+      "bestFor": "Fall/winter; evenings",
+      "source": "ai_draft",
+      "updatedAt": "2026-12-06T06:00:00.000Z",
+      "check": true
+    },
+    "notesIssue": null,
+    "interpretation": null
+  },
+  {
+    "productId": "p_1796593718611_hoy8pv",
+    "identity": {
+      "brand": "Lattafa",
+      "name": "Kingdom",
+      "concentration": "Eau de Parfum",
+      "size": "3.4oz",
+      "condition": "New",
+      "barcode": "6290360598352",
+      "sku": "6290360598352"
+    },
+    "retailReference": {
+      "status": "estimated",
+      "priceCents": 5500,
+      "currency": "USD",
+      "referenceSize": "100 mL",
+      "concentration": "Eau de Parfum",
+      "retailer": null,
+      "sourceUrl": null,
+      "checkedAt": "2026-12-06",
+      "identityKey": "[\"Lattafa\",\"Kingdom\",\"Eau de Parfum\",\"3.4oz\",\"New\",\"6290360598352\",\"6290360598352\"]",
+      "manuallyEdited": false,
+      "verificationNotes": "Estimated regular USD retail for Lattafa Kingdom, Eau de Parfum. Reviewed fragrance-line/brand retail tier; not an exact verified quote. Reference: 100 mL. Normal boxed bottle for testers; set value for gift sets. No AMORUH MSRP, costs, auction prices or discounted resale prices used. Exact barcode 6290360598352 identifies The Kingdom WOMEN. Do not use the men's lavender/tobacco fragrance. Catalog identity is not renamed by enrichment."
+    },
+    "liveNotes": {
+      "keyNotes": [
+        "Pear",
+        "Peony",
+        "Praline",
+        "Tonka bean",
+        "Vanilla"
+      ],
+      "vibe": "Fruity, floral, sweet",
+      "bestFor": "Fall/spring; dates or everyday",
+      "source": "researched",
+      "updatedAt": "2026-12-06T06:00:00.000Z"
+    },
+    "notesIssue": null,
+    "interpretation": "Exact barcode 6290360598352 identifies The Kingdom WOMEN. Do not use the men's lavender/tobacco fragrance. Catalog identity is not renamed by enrichment."
+  },
+  {
+    "productId": "p_1796593725606_kx4ro7",
+    "identity": {
+      "brand": "New Brand",
+      "name": "Prestige My Style",
+      "concentration": "Eau de Parfum",
+      "size": "3.3oz",
+      "condition": "New",
+      "barcode": "5425039222196",
+      "sku": "5425039222196"
+    },
+    "retailReference": {
+      "status": "estimated",
+      "priceCents": 3000,
+      "currency": "USD",
+      "referenceSize": "100 mL",
+      "concentration": "Eau de Parfum",
+      "retailer": null,
+      "sourceUrl": null,
+      "checkedAt": "2026-12-06",
+      "identityKey": "[\"New Brand\",\"Prestige My Style\",\"Eau de Parfum\",\"3.3oz\",\"New\",\"5425039222196\",\"5425039222196\"]",
+      "manuallyEdited": false,
+      "verificationNotes": "Estimated regular USD retail for New Brand Prestige My Style, Eau de Parfum. Reviewed fragrance-line/brand retail tier; not an exact verified quote. Reference: 100 mL. Normal boxed bottle for testers; set value for gift sets. No AMORUH MSRP, costs, auction prices or discounted resale prices used. Retailer note descriptions differ; use broad fruity/floral/vanilla/musk accords as a reviewable draft, not an invented precise pyramid."
+    },
+    "liveNotes": {
+      "keyNotes": [
+        "Fruity accords",
+        "Floral accords",
+        "Vanilla",
+        "Musk"
+      ],
+      "vibe": "Soft, sweet, fruity floral",
+      "bestFor": "Spring/fall; casual daytime",
+      "source": "ai_draft",
+      "updatedAt": "2026-12-06T06:00:00.000Z",
+      "check": true
+    },
+    "notesIssue": null,
+    "interpretation": "Retailer note descriptions differ; use broad fruity/floral/vanilla/musk accords as a reviewable draft, not an invented precise pyramid."
+  },
+  {
+    "productId": "p_1796593735418_t0zbic",
+    "identity": {
+      "brand": "New Brand",
+      "name": "Prestige Sensual",
+      "concentration": "Eau de Parfum",
+      "size": "3.3oz",
+      "condition": "New",
+      "barcode": "5425039221076",
+      "sku": "5425039221076"
+    },
+    "retailReference": {
+      "status": "estimated",
+      "priceCents": 3000,
+      "currency": "USD",
+      "referenceSize": "100 mL",
+      "concentration": "Eau de Parfum",
+      "retailer": null,
+      "sourceUrl": null,
+      "checkedAt": "2026-12-06",
+      "identityKey": "[\"New Brand\",\"Prestige Sensual\",\"Eau de Parfum\",\"3.3oz\",\"New\",\"5425039221076\",\"5425039221076\"]",
+      "manuallyEdited": false,
+      "verificationNotes": "Estimated regular USD retail for New Brand Prestige Sensual, Eau de Parfum. Reviewed fragrance-line/brand retail tier; not an exact verified quote. Reference: 100 mL. Normal boxed bottle for testers; set value for gift sets. No AMORUH MSRP, costs, auction prices or discounted resale prices used. Manufacturer catalog search excerpt associates barcode 5425039221076 with sweet, white-flower, citrus, gourmand and woody accords. Retailers disagree on exact named ingredients; broad accords only, flagged for review."
+    },
+    "liveNotes": {
+      "keyNotes": [
+        "Sweet accord",
+        "White flowers",
+        "Citrus",
+        "Woody accord"
+      ],
+      "vibe": "Sweet, floral, warm",
+      "bestFor": "Fall/spring; evenings",
+      "source": "ai_draft",
+      "updatedAt": "2026-12-06T06:00:00.000Z",
+      "check": true
+    },
+    "notesIssue": null,
+    "interpretation": "Manufacturer catalog search excerpt associates barcode 5425039221076 with sweet, white-flower, citrus, gourmand and woody accords. Retailers disagree on exact named ingredients; broad accords only, flagged for review."
+  },
+  {
+    "productId": "p_1796593767575_2n8wvs",
+    "identity": {
+      "brand": "Calvin Klein",
+      "name": "Obsession",
+      "concentration": "Eau de Parfum",
+      "size": "1.7oz",
+      "condition": "New",
+      "barcode": "088300103300",
+      "sku": "088300103300"
+    },
+    "retailReference": {
+      "status": "estimated",
+      "priceCents": 11000,
+      "currency": "USD",
+      "referenceSize": "100 mL",
+      "concentration": "Eau de Parfum",
+      "retailer": null,
+      "sourceUrl": null,
+      "checkedAt": "2026-12-06",
+      "identityKey": "[\"Calvin Klein\",\"Obsession\",\"Eau de Parfum\",\"1.7oz\",\"New\",\"088300103300\",\"088300103300\"]",
+      "manuallyEdited": false,
+      "verificationNotes": "Estimated regular USD retail for Calvin Klein Obsession, Eau de Parfum. Reviewed fragrance-line/brand retail tier; not an exact verified quote. Reference: 100 mL. Normal boxed bottle for testers; set value for gift sets. No AMORUH MSRP, costs, auction prices or discounted resale prices used. EDP barcodes identify Obsession for Women, not Obsession for Men EDT."
+    },
+    "liveNotes": {
+      "keyNotes": [
+        "Mandarin",
+        "Vanilla",
+        "Spices",
+        "Amber",
+        "Sandalwood"
+      ],
+      "vibe": "Warm, spicy, amber",
+      "bestFor": "Fall/winter; evenings",
+      "source": "ai_draft",
+      "updatedAt": "2026-12-06T06:00:00.000Z",
+      "check": true
+    },
+    "notesIssue": null,
+    "interpretation": "EDP barcodes identify Obsession for Women, not Obsession for Men EDT."
+  },
+  {
+    "productId": "p_1796593786335_40solq",
+    "identity": {
+      "brand": "Paco Rabanne",
+      "name": "Lady Million",
+      "concentration": "Eau de Parfum",
+      "size": "1.7oz",
+      "condition": "New",
+      "barcode": "3349668612604",
+      "sku": "3349668612604"
+    },
+    "retailReference": {
+      "status": "estimated",
+      "priceCents": 22000,
+      "currency": "USD",
+      "referenceSize": "200 mL",
+      "concentration": "Eau de Parfum",
+      "retailer": null,
+      "sourceUrl": null,
+      "checkedAt": "2026-12-06",
+      "identityKey": "[\"Paco Rabanne\",\"Lady Million\",\"Eau de Parfum\",\"1.7oz\",\"New\",\"3349668612604\",\"3349668612604\"]",
+      "manuallyEdited": false,
+      "verificationNotes": "Estimated regular USD retail for Paco Rabanne Lady Million, Eau de Parfum. Reviewed fragrance-line/brand retail tier; not an exact verified quote. Reference: 200 mL. Normal boxed bottle for testers; set value for gift sets. No AMORUH MSRP, costs, auction prices or discounted resale prices used. Normal Lady Million EDP bottle sizes identified as 30/50/80/200 mL; no 100 mL standard spray identified. Estimate uses largest 200 mL, consistent with the earlier reviewed line, not 80 mL or tester resale."
+    },
+    "liveNotes": {
+      "keyNotes": [
+        "Raspberry",
+        "Orange blossom",
+        "Jasmine",
+        "Honey",
+        "Patchouli"
+      ],
+      "vibe": "Sweet, floral, warm",
+      "bestFor": "Fall/spring; evenings",
+      "source": "ai_draft",
+      "updatedAt": "2026-12-06T06:00:00.000Z",
+      "check": true
+    },
+    "notesIssue": null,
+    "interpretation": "Normal Lady Million EDP bottle sizes identified as 30/50/80/200 mL; no 100 mL standard spray identified. Estimate uses largest 200 mL, consistent with the earlier reviewed line, not 80 mL or tester resale."
+  },
+  {
+    "productId": "p_1796593805604_yzim2b",
+    "identity": {
+      "brand": "Swiss Arabian",
+      "name": "Layali",
+      "concentration": "Eau de Parfum",
+      "size": "1.7oz",
+      "condition": "New",
+      "barcode": "6295124026249",
+      "sku": "6295124026249"
+    },
+    "retailReference": {
+      "status": "estimated",
+      "priceCents": 4000,
+      "currency": "USD",
+      "referenceSize": "50 mL",
+      "concentration": "Eau de Parfum",
+      "retailer": null,
+      "sourceUrl": null,
+      "checkedAt": "2026-12-06",
+      "identityKey": "[\"Swiss Arabian\",\"Layali\",\"Eau de Parfum\",\"1.7oz\",\"New\",\"6295124026249\",\"6295124026249\"]",
+      "manuallyEdited": false,
+      "verificationNotes": "Estimated regular USD retail for Swiss Arabian Layali, Eau de Parfum. Reviewed fragrance-line/brand retail tier; not an exact verified quote. Reference: 50 mL. Normal boxed bottle for testers; set value for gift sets. No AMORUH MSRP, costs, auction prices or discounted resale prices used. Exact barcode 6295124026249 identifies the 50 mL EDP spray. Do not substitute the popular 15 mL oil or Layali Rouge; no 100 mL spray identified."
+    },
+    "liveNotes": {
+      "keyNotes": [
+        "Plum",
+        "Blackcurrant",
+        "Jasmine",
+        "Oud",
+        "Amber"
+      ],
+      "vibe": "Fruity, floral, warm",
+      "bestFor": "Fall/winter; evenings",
+      "source": "researched",
+      "updatedAt": "2026-12-06T06:00:00.000Z"
+    },
+    "notesIssue": null,
+    "interpretation": "Exact barcode 6295124026249 identifies the 50 mL EDP spray. Do not substitute the popular 15 mL oil or Layali Rouge; no 100 mL spray identified."
+  },
+  {
+    "productId": "p_1796593809457_tg79ro",
+    "identity": {
+      "brand": "DKNY",
+      "name": "Golden Delicious Fragrance Mist",
+      "concentration": "",
+      "size": "8.4oz",
+      "condition": "New",
+      "barcode": "085715950529",
+      "sku": "085715950529"
+    },
+    "retailReference": {
+      "status": "estimated",
+      "priceCents": 2500,
+      "currency": "USD",
+      "referenceSize": "250 mL body mist",
+      "concentration": "",
+      "retailer": null,
+      "sourceUrl": null,
+      "checkedAt": "2026-12-06",
+      "identityKey": "[\"DKNY\",\"Golden Delicious Fragrance Mist\",\"\",\"8.4oz\",\"New\",\"085715950529\",\"085715950529\"]",
+      "manuallyEdited": false,
+      "verificationNotes": "Estimated regular USD retail for DKNY Golden Delicious Fragrance Mist, named set/mist. Reviewed fragrance-line/brand retail tier; not an exact verified quote. Reference: 250 mL body mist. Normal boxed bottle for testers; set value for gift sets. No AMORUH MSRP, costs, auction prices or discounted resale prices used. Exact barcode body mist, not Golden Delicious EDP. Reference uses the 250 mL mist itself, not a full-size perfume price. Notes are a line-profile draft."
+    },
+    "liveNotes": {
+      "keyNotes": [
+        "Golden apple",
+        "Orange blossom",
+        "White rose",
+        "Sandalwood",
+        "Musk"
+      ],
+      "vibe": "Light, fruity, floral",
+      "bestFor": "Spring/summer; casual body mist",
+      "source": "ai_draft",
+      "updatedAt": "2026-12-06T06:00:00.000Z",
+      "check": true
+    },
+    "notesIssue": null,
+    "interpretation": "Exact barcode body mist, not Golden Delicious EDP. Reference uses the 250 mL mist itself, not a full-size perfume price. Notes are a line-profile draft."
+  },
+  {
+    "productId": "p_1796593838555_f8uqxh",
+    "identity": {
+      "brand": "Marc Jacobs",
+      "name": "Daisy (Tester)",
+      "concentration": "Eau de Toilette",
+      "size": "3.4oz",
+      "condition": "New",
+      "barcode": "009531112305",
+      "sku": "009531112305"
+    },
+    "retailReference": {
+      "status": "estimated",
+      "priceCents": 13700,
+      "currency": "USD",
+      "referenceSize": "100 mL",
+      "concentration": "Eau de Toilette",
+      "retailer": null,
+      "sourceUrl": null,
+      "checkedAt": "2026-12-06",
+      "identityKey": "[\"Marc Jacobs\",\"Daisy (Tester)\",\"Eau de Toilette\",\"3.4oz\",\"New\",\"009531112305\",\"009531112305\"]",
+      "manuallyEdited": false,
+      "verificationNotes": "Estimated regular USD retail for Marc Jacobs Daisy (Tester), Eau de Toilette. Reviewed fragrance-line/brand retail tier; not an exact verified quote. Reference: 100 mL. Normal boxed bottle for testers; set value for gift sets. No AMORUH MSRP, costs, auction prices or discounted resale prices used. Original Daisy EDT, not Daisy Dream, Daisy Love or Daisy Wild. Normal retail 100 mL bottle reference."
+    },
+    "liveNotes": {
+      "keyNotes": [
+        "Wild strawberry",
+        "Violet leaves",
+        "Gardenia",
+        "Jasmine",
+        "Musk"
+      ],
+      "vibe": "Fresh, floral, airy",
+      "bestFor": "Spring/summer; daytime",
+      "source": "ai_draft",
+      "updatedAt": "2026-12-06T06:00:00.000Z",
+      "check": true
+    },
+    "notesIssue": null,
+    "interpretation": "Original Daisy EDT, not Daisy Dream, Daisy Love or Daisy Wild. Normal retail 100 mL bottle reference."
+  },
+  {
+    "productId": "p_1796593852707_65z36n",
+    "identity": {
+      "brand": "Hugo Boss",
+      "name": "Hugo Deep Red (Tester)",
+      "concentration": "Eau de Parfum",
+      "size": "2.5oz",
+      "condition": "New",
+      "barcode": "3616306721739",
+      "sku": "3616306721739"
+    },
+    "retailReference": {
+      "status": "estimated",
+      "priceCents": 9500,
+      "currency": "USD",
+      "referenceSize": "75 mL",
+      "concentration": "Eau de Parfum",
+      "retailer": null,
+      "sourceUrl": null,
+      "checkedAt": "2026-12-06",
+      "identityKey": "[\"Hugo Boss\",\"Hugo Deep Red (Tester)\",\"Eau de Parfum\",\"2.5oz\",\"New\",\"3616306721739\",\"3616306721739\"]",
+      "manuallyEdited": false,
+      "verificationNotes": "Estimated regular USD retail for Hugo Boss Hugo Deep Red (Tester), Eau de Parfum. Reviewed fragrance-line/brand retail tier; not an exact verified quote. Reference: 75 mL. Normal boxed bottle for testers; set value for gift sets. No AMORUH MSRP, costs, auction prices or discounted resale prices used. Normal retail 75 mL EDP reference for the new-pack tester; no standard 100 mL identified. Product identity is preserved."
+    },
+    "liveNotes": {
+      "keyNotes": [
+        "Blackcurrant",
+        "Blood orange",
+        "Pear",
+        "Freesia",
+        "Sandalwood"
+      ],
+      "vibe": "Fruity, sweet, warm",
+      "bestFor": "Fall/winter; evenings",
+      "source": "ai_draft",
+      "updatedAt": "2026-12-06T06:00:00.000Z",
+      "check": true
+    },
+    "notesIssue": null,
+    "interpretation": "Normal retail 75 mL EDP reference for the new-pack tester; no standard 100 mL identified. Product identity is preserved."
+  },
+  {
+    "productId": "p_1796593859340_4wduwm",
+    "identity": {
+      "brand": "Dolce & Gabbana",
+      "name": "Q 2PC Set",
+      "concentration": "Eau de Parfum",
+      "size": "3.3oz",
+      "condition": "New",
+      "barcode": "8054754403541",
+      "sku": "8054754403541"
+    },
+    "retailReference": {
+      "status": "estimated",
+      "priceCents": 16500,
+      "currency": "USD",
+      "referenceSize": "Estimated 2-piece set with Q EDP 100 mL; companion size unverified",
+      "concentration": "Eau de Parfum",
+      "retailer": null,
+      "sourceUrl": null,
+      "checkedAt": "2026-12-06",
+      "identityKey": "[\"Dolce & Gabbana\",\"Q 2PC Set\",\"Eau de Parfum\",\"3.3oz\",\"New\",\"8054754403541\",\"8054754403541\"]",
+      "manuallyEdited": false,
+      "verificationNotes": "Estimated regular USD retail for Dolce & Gabbana Q 2PC Set, Eau de Parfum. Reviewed fragrance-line/brand retail tier; not an exact verified quote. Reference: Estimated 2-piece set with Q EDP 100 mL; companion size unverified. Normal boxed bottle for testers; set value for gift sets. No AMORUH MSRP, costs, auction prices or discounted resale prices used. Q Eau de Parfum, not Q Intense or Parfum. Estimate covers the named two-piece set; no invented companion size."
+    },
+    "liveNotes": {
+      "keyNotes": [
+        "Sicilian lemon",
+        "Cherry",
+        "Heliotrope",
+        "Cedarwood",
+        "Musk"
+      ],
+      "vibe": "Fruity, bright, woody",
+      "bestFor": "Spring/fall; daytime or gifting",
+      "source": "ai_draft",
+      "updatedAt": "2026-12-06T06:00:00.000Z",
+      "check": true
+    },
+    "notesIssue": null,
+    "interpretation": "Q Eau de Parfum, not Q Intense or Parfum. Estimate covers the named two-piece set; no invented companion size."
+  },
+  {
+    "productId": "p_1796593919966_wce6m4",
+    "identity": {
+      "brand": "Juicy Couture",
+      "name": "Viva La Juicy Rose (Tester)",
+      "concentration": "Eau de Parfum",
+      "size": "3.4oz",
+      "condition": "New",
+      "barcode": "719346628402",
+      "sku": "719346628402"
+    },
+    "retailReference": {
+      "status": "estimated",
+      "priceCents": 12900,
+      "currency": "USD",
+      "referenceSize": "100 mL",
+      "concentration": "Eau de Parfum",
+      "retailer": null,
+      "sourceUrl": null,
+      "checkedAt": "2026-12-06",
+      "identityKey": "[\"Juicy Couture\",\"Viva La Juicy Rose (Tester)\",\"Eau de Parfum\",\"3.4oz\",\"New\",\"719346628402\",\"719346628402\"]",
+      "manuallyEdited": false,
+      "verificationNotes": "Estimated regular USD retail for Juicy Couture Viva La Juicy Rose (Tester), Eau de Parfum. Reviewed fragrance-line/brand retail tier; not an exact verified quote. Reference: 100 mL. Normal boxed bottle for testers; set value for gift sets. No AMORUH MSRP, costs, auction prices or discounted resale prices used."
+    },
+    "liveNotes": {
+      "keyNotes": [
+        "Pear",
+        "Mandarin",
+        "Rose",
+        "Peony",
+        "Ambroxan"
+      ],
+      "vibe": "Fresh, fruity, rosy",
+      "bestFor": "Spring/summer; daytime or celebrations",
+      "source": "ai_draft",
+      "updatedAt": "2026-12-06T06:00:00.000Z",
+      "check": true
+    },
+    "notesIssue": null,
+    "interpretation": null
+  },
+  {
+    "productId": "p_1796593927424_x58wu9",
+    "identity": {
+      "brand": "Juicy Couture",
+      "name": "Viva La Juicy La Fleur",
+      "concentration": "Eau de Toilette",
+      "size": "2.5oz",
+      "condition": "New",
+      "barcode": "719346593953",
+      "sku": "719346593953"
+    },
+    "retailReference": {
+      "status": "estimated",
+      "priceCents": 12000,
+      "currency": "USD",
+      "referenceSize": "150 mL",
+      "concentration": "Eau de Toilette",
+      "retailer": null,
+      "sourceUrl": null,
+      "checkedAt": "2026-12-06",
+      "identityKey": "[\"Juicy Couture\",\"Viva La Juicy La Fleur\",\"Eau de Toilette\",\"2.5oz\",\"New\",\"719346593953\",\"719346593953\"]",
+      "manuallyEdited": false,
+      "verificationNotes": "Estimated regular USD retail for Juicy Couture Viva La Juicy La Fleur, Eau de Toilette. Reviewed fragrance-line/brand retail tier; not an exact verified quote. Reference: 150 mL. Normal boxed bottle for testers; set value for gift sets. No AMORUH MSRP, costs, auction prices or discounted resale prices used. La Fleur Eau de Toilette, not Viva La Juicy Eau de Parfum. Largest standard 150 mL reference; no standard 100 mL identified."
+    },
+    "liveNotes": {
+      "keyNotes": [
+        "Red berries",
+        "Mandarin",
+        "Honeysuckle",
+        "Gardenia",
+        "Jasmine"
+      ],
+      "vibe": "Fruity, floral, light",
+      "bestFor": "Spring/summer; daytime",
+      "source": "ai_draft",
+      "updatedAt": "2026-12-06T06:00:00.000Z",
+      "check": true
+    },
+    "notesIssue": null,
+    "interpretation": "La Fleur Eau de Toilette, not Viva La Juicy Eau de Parfum. Largest standard 150 mL reference; no standard 100 mL identified."
+  },
+  {
+    "productId": "p_1796593934543_0x9zng",
+    "identity": {
+      "brand": "Juicy Couture",
+      "name": "Juicy Couture",
+      "concentration": "Eau de Parfum",
+      "size": "1.0oz",
+      "condition": "New",
+      "barcode": "098691043161",
+      "sku": "098691043161"
+    },
+    "retailReference": {
+      "status": "estimated",
+      "priceCents": 12900,
+      "currency": "USD",
+      "referenceSize": "100 mL",
+      "concentration": "Eau de Parfum",
+      "retailer": null,
+      "sourceUrl": null,
+      "checkedAt": "2026-12-06",
+      "identityKey": "[\"Juicy Couture\",\"Juicy Couture\",\"Eau de Parfum\",\"1.0oz\",\"New\",\"098691043161\",\"098691043161\"]",
+      "manuallyEdited": false,
+      "verificationNotes": "Estimated regular USD retail for Juicy Couture Juicy Couture, Eau de Parfum. Reviewed fragrance-line/brand retail tier; not an exact verified quote. Reference: 100 mL. Normal boxed bottle for testers; set value for gift sets. No AMORUH MSRP, costs, auction prices or discounted resale prices used."
+    },
+    "liveNotes": {
+      "keyNotes": [
+        "Watermelon",
+        "Tuberose",
+        "Caramel",
+        "Creme brulee",
+        "Vanilla"
+      ],
+      "vibe": "Fruity, white floral, sweet",
+      "bestFor": "Fall/spring; everyday or evenings",
+      "source": "ai_draft",
+      "updatedAt": "2026-12-06T06:00:00.000Z",
+      "check": true
+    },
+    "notesIssue": null,
+    "interpretation": null
+  },
+  {
+    "productId": "p_1796595308509_9fkxmp",
+    "identity": {
+      "brand": "Hugo Boss",
+      "name": "Boss No 1",
+      "concentration": "Eau de Toilette",
+      "size": "3.3oz",
+      "condition": "New",
+      "barcode": "3616301623335",
+      "sku": "3616301623335"
+    },
+    "retailReference": {
+      "status": "estimated",
+      "priceCents": 10000,
+      "currency": "USD",
+      "referenceSize": "100 mL",
+      "concentration": "Eau de Toilette",
+      "retailer": null,
+      "sourceUrl": null,
+      "checkedAt": "2026-12-06",
+      "identityKey": "[\"Hugo Boss\",\"Boss No 1\",\"Eau de Toilette\",\"3.3oz\",\"New\",\"3616301623335\",\"3616301623335\"]",
+      "manuallyEdited": false,
+      "verificationNotes": "Estimated regular USD retail for Hugo Boss Boss No 1, Eau de Toilette. Reviewed fragrance-line/brand retail tier; not an exact verified quote. Reference: 100 mL. Normal boxed bottle for testers; set value for gift sets. No AMORUH MSRP, costs, auction prices or discounted resale prices used. Boss Number One EDT, not Boss Bottled or Boss The Scent."
+    },
+    "liveNotes": {
+      "keyNotes": [
+        "Apple",
+        "Honey",
+        "Rose",
+        "Tobacco",
+        "Oakmoss"
+      ],
+      "vibe": "Rich, aromatic, classic",
+      "bestFor": "Fall/winter; evenings",
+      "source": "ai_draft",
+      "updatedAt": "2026-12-06T06:00:00.000Z",
+      "check": true
+    },
+    "notesIssue": null,
+    "interpretation": "Boss Number One EDT, not Boss Bottled or Boss The Scent."
+  },
+  {
+    "productId": "p_1796596251738_q8riml",
+    "identity": {
+      "brand": "Paco Rabanne",
+      "name": "1 Million",
+      "concentration": "Eau de Toilette",
+      "size": "3.4oz",
+      "condition": "New",
+      "barcode": "3349668678099",
+      "sku": "3349668678099"
+    },
+    "retailReference": {
+      "status": "estimated",
+      "priceCents": 12600,
+      "currency": "USD",
+      "referenceSize": "100 mL",
+      "concentration": "Eau de Toilette",
+      "retailer": null,
+      "sourceUrl": null,
+      "checkedAt": "2026-12-06",
+      "identityKey": "[\"Paco Rabanne\",\"1 Million\",\"Eau de Toilette\",\"3.4oz\",\"New\",\"3349668678099\",\"3349668678099\"]",
+      "manuallyEdited": false,
+      "verificationNotes": "Estimated regular USD retail for Paco Rabanne 1 Million, Eau de Toilette. Reviewed fragrance-line/brand retail tier; not an exact verified quote. Reference: 100 mL. Normal boxed bottle for testers; set value for gift sets. No AMORUH MSRP, costs, auction prices or discounted resale prices used."
+    },
+    "liveNotes": {
+      "keyNotes": [
+        "Blood mandarin",
+        "Mint",
+        "Cinnamon",
+        "Leather",
+        "Amber"
+      ],
+      "vibe": "Sweet, spicy, warm",
+      "bestFor": "Fall/winter; nights out",
+      "source": "ai_draft",
+      "updatedAt": "2026-12-06T06:00:00.000Z",
+      "check": true
+    },
+    "notesIssue": null,
+    "interpretation": null
+  },
+  {
+    "productId": "p_1796596295695_kdpmnw",
+    "identity": {
+      "brand": "Calvin Klein",
+      "name": "Eternity",
+      "concentration": "Eau de Toilette",
+      "size": "1.6oz",
+      "condition": "New",
+      "barcode": "088300605309",
+      "sku": "088300605309"
+    },
+    "retailReference": {
+      "status": "estimated",
+      "priceCents": 11000,
+      "currency": "USD",
+      "referenceSize": "100 mL",
+      "concentration": "Eau de Toilette",
+      "retailer": null,
+      "sourceUrl": null,
+      "checkedAt": "2026-12-06",
+      "identityKey": "[\"Calvin Klein\",\"Eternity\",\"Eau de Toilette\",\"1.6oz\",\"New\",\"088300605309\",\"088300605309\"]",
+      "manuallyEdited": false,
+      "verificationNotes": "Estimated regular USD retail for Calvin Klein Eternity, Eau de Toilette. Reviewed fragrance-line/brand retail tier; not an exact verified quote. Reference: 100 mL. Normal boxed bottle for testers; set value for gift sets. No AMORUH MSRP, costs, auction prices or discounted resale prices used. Both provided Eternity barcodes identify the men's Eau de Toilette, not the women's EDP."
+    },
+    "liveNotes": {
+      "keyNotes": [
+        "Lavender",
+        "Mandarin",
+        "Sage",
+        "Sandalwood",
+        "Vetiver"
+      ],
+      "vibe": "Fresh, green, classic aromatic",
+      "bestFor": "Spring/summer; daytime or work",
+      "source": "ai_draft",
+      "updatedAt": "2026-12-06T06:00:00.000Z",
+      "check": true
+    },
+    "notesIssue": null,
+    "interpretation": "Both provided Eternity barcodes identify the men's Eau de Toilette, not the women's EDP."
+  },
+  {
+    "productId": "p_1796596616597_xmgpcg",
+    "identity": {
+      "brand": "Burberry",
+      "name": "Touch (Men)",
+      "concentration": "Eau de Toilette",
+      "size": "1.6oz",
+      "condition": "New",
+      "barcode": "3614227748729",
+      "sku": "3614227748729"
+    },
+    "retailReference": {
+      "status": "verified",
+      "priceCents": 11200,
+      "currency": "USD",
+      "referenceSize": "100 mL",
+      "concentration": "Eau de Toilette",
+      "retailer": "Official brand website",
+      "sourceUrl": "https://us.burberry.com/burberry-touch-eau-de-toilette-100ml-p34546231",
+      "checkedAt": "2026-12-06",
+      "identityKey": "[\"Burberry\",\"Touch (Men)\",\"Eau de Toilette\",\"1.6oz\",\"New\",\"3614227748729\",\"3614227748729\"]",
+      "manuallyEdited": false,
+      "verificationNotes": "Observed regular USD price on approved source December 6, 2026 for 100 mL Eau de Toilette. Sale, subscription and refill prices excluded; reference is the normal retail bottle, not necessarily the stocked size."
+    },
+    "liveNotes": {
+      "keyNotes": [
+        "Violet leaf",
+        "White pepper",
+        "Cedarwood",
+        "Vetiver",
+        "Musk"
+      ],
+      "vibe": "Fresh, soft, woody",
+      "bestFor": "All seasons; work or everyday",
+      "source": "researched",
+      "updatedAt": "2026-12-06T06:00:00.000Z"
+    },
+    "notesIssue": null,
+    "interpretation": null
+  },
+  {
+    "productId": "p_1796596741730_nciqjc",
+    "identity": {
+      "brand": "Calvin Klein",
+      "name": "Obsession",
+      "concentration": "Eau de Parfum",
+      "size": "1.7oz",
+      "condition": "New",
+      "barcode": "088300603305",
+      "sku": "088300603305"
+    },
+    "retailReference": {
+      "status": "estimated",
+      "priceCents": 11000,
+      "currency": "USD",
+      "referenceSize": "100 mL",
+      "concentration": "Eau de Parfum",
+      "retailer": null,
+      "sourceUrl": null,
+      "checkedAt": "2026-12-06",
+      "identityKey": "[\"Calvin Klein\",\"Obsession\",\"Eau de Parfum\",\"1.7oz\",\"New\",\"088300603305\",\"088300603305\"]",
+      "manuallyEdited": false,
+      "verificationNotes": "Estimated regular USD retail for Calvin Klein Obsession, Eau de Parfum. Reviewed fragrance-line/brand retail tier; not an exact verified quote. Reference: 100 mL. Normal boxed bottle for testers; set value for gift sets. No AMORUH MSRP, costs, auction prices or discounted resale prices used. EDP barcodes identify Obsession for Women, not Obsession for Men EDT."
+    },
+    "liveNotes": {
+      "keyNotes": [
+        "Mandarin",
+        "Vanilla",
+        "Spices",
+        "Amber",
+        "Sandalwood"
+      ],
+      "vibe": "Warm, spicy, amber",
+      "bestFor": "Fall/winter; evenings",
+      "source": "ai_draft",
+      "updatedAt": "2026-12-06T06:00:00.000Z",
+      "check": true
+    },
+    "notesIssue": null,
+    "interpretation": "EDP barcodes identify Obsession for Women, not Obsession for Men EDT."
+  },
+  {
+    "productId": "p_1796597388963_60sjp1",
+    "identity": {
+      "brand": "Marc Jacobs",
+      "name": "Daisy 4PC Mini Set",
+      "concentration": "",
+      "size": "4ml",
+      "condition": "New",
+      "barcode": "3616307084468",
+      "sku": "3616307084468"
+    },
+    "retailReference": {
+      "status": "estimated",
+      "priceCents": 6500,
+      "currency": "USD",
+      "referenceSize": "Estimated mixed 4-mini set, roughly 17 mL total; exact contents need packaging confirmation",
+      "concentration": "",
+      "retailer": null,
+      "sourceUrl": null,
+      "checkedAt": "2026-12-06",
+      "identityKey": "[\"Marc Jacobs\",\"Daisy 4PC Mini Set\",\"\",\"4ml\",\"New\",\"3616307084468\",\"3616307084468\"]",
+      "manuallyEdited": false,
+      "verificationNotes": "Estimated regular USD retail for Marc Jacobs Daisy 4PC Mini Set, named set/mist. Reviewed fragrance-line/brand retail tier; not an exact verified quote. Reference: Estimated mixed 4-mini set, roughly 17 mL total; exact contents need packaging confirmation. Normal boxed bottle for testers; set value for gift sets. No AMORUH MSRP, costs, auction prices or discounted resale prices used. Barcode 3616307084468 is a different mini assortment from 3616303428174. Sources agree on Perfect, Daisy Eau So Fresh and Daisy Wild but disagree on the fourth vial (Daisy versus Daisy Pop). Notes cover only the three common named scents. Confirm packaging; do not reuse the older set's contents."
+    },
+    "liveNotes": {
+      "keyNotes": [
+        "Perfect: rhubarb",
+        "Daisy Eau So Fresh: raspberry",
+        "Daisy Wild: banana blossom"
+      ],
+      "vibe": "Mixed fresh, fruity, floral scents",
+      "bestFor": "Spring/summer; travel or gifting",
+      "source": "ai_draft",
+      "updatedAt": "2026-12-06T06:00:00.000Z",
+      "check": true
+    },
+    "notesIssue": null,
+    "interpretation": "Barcode 3616307084468 is a different mini assortment from 3616303428174. Sources agree on Perfect, Daisy Eau So Fresh and Daisy Wild but disagree on the fourth vial (Daisy versus Daisy Pop). Notes cover only the three common named scents. Confirm packaging; do not reuse the older set's contents."
   }
 ]

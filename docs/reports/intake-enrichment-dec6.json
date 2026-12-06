@@ -1,0 +1,1163 @@
+[
+  {
+    "productId": "p_1796593257565_qor109",
+    "brand": "Burberry",
+    "name": "Brit",
+    "barcode": "3614226905154",
+    "notesSource": "researched",
+    "notesNeedsReview": false,
+    "notes": [
+      "Ginger",
+      "Cedarwood",
+      "Tonka bean"
+    ],
+    "vibe": "Warm, spicy, woody",
+    "bestFor": "Fall/spring; work or casual evenings",
+    "retailStatus": "verified",
+    "priceCents": 11200,
+    "referenceSize": "100 mL",
+    "notesSources": [
+      "https://us.burberry.com/burberry-brit-for-him-eau-de-toilette-100ml-p34547231"
+    ],
+    "retailSource": "https://us.burberry.com/burberry-brit-for-him-eau-de-toilette-100ml-p34547231",
+    "interpretation": null
+  },
+  {
+    "productId": "p_1796593270790_6qgraa",
+    "brand": "Dolce & Gabbana",
+    "name": "K",
+    "barcode": "8057971181483",
+    "notesSource": "ai_draft",
+    "notesNeedsReview": true,
+    "notes": [
+      "Blood orange",
+      "Juniper berries",
+      "Clary sage",
+      "Vetiver",
+      "Cedarwood"
+    ],
+    "vibe": "Fresh, aromatic, woody",
+    "bestFor": "Spring/summer; everyday or work",
+    "retailStatus": "estimated",
+    "priceCents": 11000,
+    "referenceSize": "100 mL",
+    "notesSources": [],
+    "retailSource": null,
+    "interpretation": null
+  },
+  {
+    "productId": "p_1796593289825_9zvnt9",
+    "brand": "Dolce & Gabbana",
+    "name": "Intenso",
+    "barcode": "8057971180455",
+    "notesSource": "ai_draft",
+    "notesNeedsReview": true,
+    "notes": [
+      "Basil",
+      "Lavender",
+      "Moepel accord",
+      "Tobacco",
+      "Sandalwood"
+    ],
+    "vibe": "Green, aromatic, softly woody",
+    "bestFor": "Fall/spring; work or evenings",
+    "retailStatus": "estimated",
+    "priceCents": 14500,
+    "referenceSize": "200 mL",
+    "notesSources": [],
+    "retailSource": null,
+    "interpretation": "Intenso standard sizes reviewed as 40/75/125/200 mL; no 100 mL. Estimate uses the largest 200 mL spray, not the 75 mL stock bottle."
+  },
+  {
+    "productId": "p_1796593312616_1btlku",
+    "brand": "Dolce & Gabbana",
+    "name": "The One",
+    "barcode": "8056669925873",
+    "notesSource": "researched",
+    "notesNeedsReview": false,
+    "notes": [
+      "Tarocco orange",
+      "Grapefruit",
+      "Clary sage",
+      "Tobacco",
+      "Amber woods"
+    ],
+    "vibe": "Warm, citrusy, tobacco woody",
+    "bestFor": "Fall/winter; dates or evenings",
+    "retailStatus": "estimated",
+    "priceCents": 15000,
+    "referenceSize": "100 mL",
+    "notesSources": [
+      "https://www.edgars.co.za/collections/beauty-new-in/products/d-g-the-one-pour-homme-edp-42840601-50ml"
+    ],
+    "retailSource": null,
+    "interpretation": "Barcode 8056669925873 identifies the newer The One for Men EDP presentation. Use the orange/grapefruit, clary-sage and tobacco profile; do not copy the women's fragrance or the older formula blindly."
+  },
+  {
+    "productId": "p_1796593321197_klkxyo",
+    "brand": "Calvin Klein",
+    "name": "Eternity",
+    "barcode": "088300105304",
+    "notesSource": "ai_draft",
+    "notesNeedsReview": true,
+    "notes": [
+      "Lavender",
+      "Mandarin",
+      "Sage",
+      "Sandalwood",
+      "Vetiver"
+    ],
+    "vibe": "Fresh, green, classic aromatic",
+    "bestFor": "Spring/summer; daytime or work",
+    "retailStatus": "estimated",
+    "priceCents": 11000,
+    "referenceSize": "100 mL",
+    "notesSources": [],
+    "retailSource": null,
+    "interpretation": "Both provided Eternity barcodes identify the men's Eau de Toilette, not the women's EDP."
+  },
+  {
+    "productId": "p_1796593344774_hxz30n",
+    "brand": "Hugo Boss",
+    "name": "Hugo XY",
+    "barcode": "737052130934",
+    "notesSource": "ai_draft",
+    "notesNeedsReview": true,
+    "notes": [
+      "Pear leaf",
+      "Bergamot",
+      "Mint",
+      "Basil",
+      "Cedarwood"
+    ],
+    "vibe": "Green, minty, woody",
+    "bestFor": "Spring/summer; casual daytime",
+    "retailStatus": "estimated",
+    "priceCents": 9500,
+    "referenceSize": "100 mL",
+    "notesSources": [],
+    "retailSource": null,
+    "interpretation": null
+  },
+  {
+    "productId": "p_1796593350037_ec2rgx",
+    "brand": "Lattafa",
+    "name": "Maahir Legacy",
+    "barcode": "6290360590189",
+    "notesSource": "researched",
+    "notesNeedsReview": false,
+    "notes": [
+      "Lime",
+      "Spearmint",
+      "Lavender",
+      "Juniper berries",
+      "Vetiver"
+    ],
+    "vibe": "Fresh, citrusy, aromatic",
+    "bestFor": "Spring/summer; daytime or work",
+    "retailStatus": "estimated",
+    "priceCents": 5500,
+    "referenceSize": "100 mL",
+    "notesSources": [
+      "https://lattafa.com/product/maahir-legacy/"
+    ],
+    "retailSource": null,
+    "interpretation": null
+  },
+  {
+    "productId": "p_1796593355353_j2peat",
+    "brand": "Lattafa",
+    "name": "Musamam",
+    "barcode": "6291108737323",
+    "notesSource": "researched",
+    "notesNeedsReview": false,
+    "notes": [
+      "Saffron",
+      "Lavender",
+      "Mandarin",
+      "Amberwood",
+      "Incense"
+    ],
+    "vibe": "Spicy, resinous, woody",
+    "bestFor": "Fall/winter; evenings",
+    "retailStatus": "estimated",
+    "priceCents": 7000,
+    "referenceSize": "100 mL",
+    "notesSources": [
+      "https://lattafa.com/product/musamam/"
+    ],
+    "retailSource": null,
+    "interpretation": null
+  },
+  {
+    "productId": "p_1796593362464_u7qn0r",
+    "brand": "Mont Blanc",
+    "name": "Legend Blue",
+    "barcode": "3386460144247",
+    "notesSource": "researched",
+    "notesNeedsReview": false,
+    "notes": [
+      "Spearmint",
+      "Lavender",
+      "Cedarwood",
+      "Sandalwood",
+      "Ambroxan"
+    ],
+    "vibe": "Fresh, aromatic, woody",
+    "bestFor": "Spring/summer; work or everyday",
+    "retailStatus": "estimated",
+    "priceCents": 12000,
+    "referenceSize": "100 mL",
+    "notesSources": [
+      "https://www.interparfumsinc.com/products/legend-blue"
+    ],
+    "retailSource": null,
+    "interpretation": null
+  },
+  {
+    "productId": "p_1796593374935_n1xpxj",
+    "brand": "Paco Rabanne",
+    "name": "1 Million",
+    "barcode": "3349666007921",
+    "notesSource": "ai_draft",
+    "notesNeedsReview": true,
+    "notes": [
+      "Blood mandarin",
+      "Mint",
+      "Cinnamon",
+      "Leather",
+      "Amber"
+    ],
+    "vibe": "Sweet, spicy, warm",
+    "bestFor": "Fall/winter; nights out",
+    "retailStatus": "estimated",
+    "priceCents": 12600,
+    "referenceSize": "100 mL",
+    "notesSources": [],
+    "retailSource": null,
+    "interpretation": null
+  },
+  {
+    "productId": "p_1796593397074_hh9g0n",
+    "brand": "Rasasi",
+    "name": "Hawas",
+    "barcode": "614514331026",
+    "notesSource": "ai_draft",
+    "notesNeedsReview": true,
+    "notes": [
+      "Apple",
+      "Bergamot",
+      "Cinnamon",
+      "Watery notes",
+      "Ambergris"
+    ],
+    "vibe": "Fresh, fruity, aquatic",
+    "bestFor": "Spring/summer; casual or nights out",
+    "retailStatus": "estimated",
+    "priceCents": 8500,
+    "referenceSize": "100 mL",
+    "notesSources": [],
+    "retailSource": null,
+    "interpretation": null
+  },
+  {
+    "productId": "p_1796593409804_6za0aa",
+    "brand": "Salvatore Ferragamo",
+    "name": "Subtil",
+    "barcode": "8032529110153",
+    "notesSource": "ai_draft",
+    "notesNeedsReview": true,
+    "notes": [
+      "Mandarin",
+      "Ginger",
+      "Violet",
+      "Amber",
+      "Musk"
+    ],
+    "vibe": "Spicy, fresh, softly woody",
+    "bestFor": "Spring/fall; work or evenings",
+    "retailStatus": "estimated",
+    "priceCents": 10000,
+    "referenceSize": "100 mL",
+    "notesSources": [],
+    "retailSource": null,
+    "interpretation": null
+  },
+  {
+    "productId": "p_1796593431504_kfiiw7",
+    "brand": "Versace",
+    "name": "Dylan Blue",
+    "barcode": "8011003826490",
+    "notesSource": "ai_draft",
+    "notesNeedsReview": true,
+    "notes": [
+      "Bergamot",
+      "Grapefruit",
+      "Black pepper",
+      "Patchouli",
+      "Incense"
+    ],
+    "vibe": "Fresh, aromatic, woody",
+    "bestFor": "All seasons; work or evenings",
+    "retailStatus": "estimated",
+    "priceCents": 12900,
+    "referenceSize": "100 mL",
+    "notesSources": [],
+    "retailSource": null,
+    "interpretation": null
+  },
+  {
+    "productId": "p_1796593437522_aqnwdr",
+    "brand": "Versace",
+    "name": "Man Eau Fraiche",
+    "barcode": "8018365500013",
+    "notesSource": "ai_draft",
+    "notesNeedsReview": true,
+    "notes": [
+      "Lemon",
+      "Star fruit",
+      "Cedarwood",
+      "Tarragon",
+      "Musk"
+    ],
+    "vibe": "Citrusy, light, woody",
+    "bestFor": "Spring/summer; casual daytime",
+    "retailStatus": "estimated",
+    "priceCents": 11000,
+    "referenceSize": "100 mL",
+    "notesSources": [],
+    "retailSource": null,
+    "interpretation": null
+  },
+  {
+    "productId": "p_1796593465633_lc6lxm",
+    "brand": "Versace",
+    "name": "Eros Energy",
+    "barcode": "8011003890804",
+    "notesSource": "researched",
+    "notesNeedsReview": false,
+    "notes": [
+      "Bergamot",
+      "Blood orange",
+      "Lime",
+      "Grapefruit",
+      "Lemon"
+    ],
+    "vibe": "Bright, citrusy, energetic",
+    "bestFor": "Spring/summer; daytime",
+    "retailStatus": "verified",
+    "priceCents": 14900,
+    "referenceSize": "100 mL",
+    "notesSources": [
+      "https://www.ulta.com/p/eros-energy-eau-de-parfum-pimprod2048102?sku=2630388"
+    ],
+    "retailSource": "https://www.ulta.com/p/eros-energy-eau-de-parfum-pimprod2048102?sku=2630388",
+    "interpretation": null
+  },
+  {
+    "productId": "p_1796593473864_ci91g3",
+    "brand": "Versace",
+    "name": "Eros",
+    "barcode": "8011003809196",
+    "notesSource": "ai_draft",
+    "notesNeedsReview": true,
+    "notes": [
+      "Mint",
+      "Green apple",
+      "Tonka bean",
+      "Vanilla",
+      "Cedarwood"
+    ],
+    "vibe": "Fresh, sweet, bold",
+    "bestFor": "Fall/spring; nights out",
+    "retailStatus": "estimated",
+    "priceCents": 13000,
+    "referenceSize": "100 mL",
+    "notesSources": [],
+    "retailSource": null,
+    "interpretation": null
+  },
+  {
+    "productId": "p_1796593480953_agoai0",
+    "brand": "Yves Saint Laurent",
+    "name": "MYSLF",
+    "barcode": "3614273852821",
+    "notesSource": "researched",
+    "notesNeedsReview": false,
+    "notes": [
+      "Bergamot",
+      "Orange blossom",
+      "Patchouli",
+      "Ambrox accord"
+    ],
+    "vibe": "Fresh, floral, woody",
+    "bestFor": "All seasons; work or evenings",
+    "retailStatus": "verified",
+    "priceCents": 17000,
+    "referenceSize": "100 mL",
+    "notesSources": [
+      "https://www.ulta.com/p/myslf-eau-de-parfum-with-fresh-accord-warm-woods-pimprod2040826?sku=2614198"
+    ],
+    "retailSource": "https://www.ulta.com/p/myslf-eau-de-parfum-with-fresh-accord-warm-woods-pimprod2040826?sku=2614198",
+    "interpretation": null
+  },
+  {
+    "productId": "p_1796593486464_6vyshi",
+    "brand": "Calvin Klein",
+    "name": "CK Bee (Tester)",
+    "barcode": "3616303322588",
+    "notesSource": "researched",
+    "notesNeedsReview": false,
+    "notes": [
+      "Bergamot",
+      "Lavender",
+      "Mint",
+      "Sandalwood",
+      "Musk"
+    ],
+    "vibe": "Clean, soft, musky",
+    "bestFor": "Spring/summer; everyday or work",
+    "retailStatus": "estimated",
+    "priceCents": 8000,
+    "referenceSize": "100 mL",
+    "notesSources": [
+      "https://www.jomashop.com/calvin-klein-unisex-ck-be-edt-spray-3-4-oz-tester-fragrances-3616303322588.html"
+    ],
+    "retailSource": null,
+    "interpretation": "Catalog spelling CK Bee is interpreted as CK Be EDT using exact barcode 3616303322588. Product name, concentration and barcode are preserved. Retail references the normal boxed 100 mL bottle, not tester resale."
+  },
+  {
+    "productId": "p_1796593506387_q0yu57",
+    "brand": "Hugo Boss",
+    "name": "Hugo Dark Blue (Tester)",
+    "barcode": "737052031453",
+    "notesSource": "ai_draft",
+    "notesNeedsReview": true,
+    "notes": [
+      "Orange",
+      "Ginger",
+      "Cardamom",
+      "Cypress",
+      "Benzoin"
+    ],
+    "vibe": "Spicy, woody, warm",
+    "bestFor": "Fall/winter; evenings",
+    "retailStatus": "estimated",
+    "priceCents": 9500,
+    "referenceSize": "75 mL",
+    "notesSources": [],
+    "retailSource": null,
+    "interpretation": "Normal retail bottle; 75 mL is the largest standard Dark Blue spray identified, with no 100 mL size identified."
+  },
+  {
+    "productId": "p_1796593519571_ti49sq",
+    "brand": "Salvatore Ferragamo",
+    "name": "F Black 3PC Set",
+    "barcode": "8052464894680",
+    "notesSource": "researched",
+    "notesNeedsReview": false,
+    "notes": [
+      "Lavender",
+      "Apple",
+      "Black pepper",
+      "Tonka bean",
+      "Labdanum"
+    ],
+    "vibe": "Aromatic, spicy, warm",
+    "bestFor": "Fall/spring; work or gifting",
+    "retailStatus": "estimated",
+    "priceCents": 12000,
+    "referenceSize": "Estimated 3-piece set: EDT 100 mL + shower gel 75 mL + aftershave balm 75 mL",
+    "notesSources": [
+      "https://www.scentsworld.com/sal59260/"
+    ],
+    "retailSource": null,
+    "interpretation": "Barcode-specific set contents from supplier listing; value is a full-set estimate, not a verified MSRP or three full perfume bottles."
+  },
+  {
+    "productId": "p_1796593527217_yhqtf0",
+    "brand": "Davidoff",
+    "name": "Cool Water Woman 3PC Set",
+    "barcode": "3616306130753",
+    "notesSource": "ai_draft",
+    "notesNeedsReview": true,
+    "notes": [
+      "Watermelon",
+      "Pineapple",
+      "Lily of the valley",
+      "Lotus",
+      "Musk"
+    ],
+    "vibe": "Fresh, aquatic, floral",
+    "bestFor": "Spring/summer; daytime or gifting",
+    "retailStatus": "estimated",
+    "priceCents": 8500,
+    "referenceSize": "Estimated 3-piece set with EDT 50 mL; companion sizes unverified",
+    "notesSources": [],
+    "retailSource": null,
+    "interpretation": "Notes describe Cool Water Woman EDT; set value includes companion products without inventing their sizes."
+  },
+  {
+    "productId": "p_1796593532338_9d19qf",
+    "brand": "Marc Jacobs",
+    "name": "Daisy 4PC Mini Set",
+    "barcode": "3616303428174",
+    "notesSource": "researched",
+    "notesNeedsReview": false,
+    "notes": [
+      "Daisy: violet",
+      "Perfect: rhubarb",
+      "Daisy Love: cloudberry",
+      "Daisy Eau So Fresh: raspberry"
+    ],
+    "vibe": "Mixed fresh, fruity, floral scents",
+    "bestFor": "Spring/summer; travel or gifting",
+    "retailStatus": "estimated",
+    "priceCents": 6500,
+    "referenceSize": "Estimated mixed 4-mini set: Daisy EDT 4 mL + Perfect EDP 5 mL + Daisy Love EDT 4 mL + Daisy Eau So Fresh EDT 4 mL",
+    "notesSources": [
+      "https://perfumeshops.co.uk/products/marc-jacobs-miniatures-for-women-gift-set-4ml-daisy-edt-5ml-perfect-edp-4ml-daisy-love-edt-4ml-daisy-eau-so-fresh-edt"
+    ],
+    "retailSource": null,
+    "interpretation": "Barcode 3616303428174 mini set. Individual scent notes are a quick sampler summary, not a shared perfume pyramid. Stock size is left unchanged."
+  },
+  {
+    "productId": "p_1796593538063_xa6pw7",
+    "brand": "Afnan",
+    "name": "Supremacy Gold",
+    "barcode": "6290171000983",
+    "notesSource": "researched",
+    "notesNeedsReview": false,
+    "notes": [
+      "Ylang-ylang",
+      "Neroli",
+      "Vanilla",
+      "White musk",
+      "Sandalwood"
+    ],
+    "vibe": "Floral, creamy, musky",
+    "bestFor": "Fall/spring; evenings or special occasions",
+    "retailStatus": "verified",
+    "priceCents": 5000,
+    "referenceSize": "100 mL",
+    "notesSources": [
+      "https://us.afnan.com/products/supremacy-gold"
+    ],
+    "retailSource": "https://us.afnan.com/products/supremacy-gold",
+    "interpretation": null
+  },
+  {
+    "productId": "p_1796593542818_m8li3d",
+    "brand": "Burberry",
+    "name": "Goddess",
+    "barcode": "3616305271556",
+    "notesSource": "researched",
+    "notesNeedsReview": false,
+    "notes": [
+      "Raspberry",
+      "Vanilla trio",
+      "Suede"
+    ],
+    "vibe": "Fruity, warm, textured",
+    "bestFor": "Fall/winter; evenings",
+    "retailStatus": "verified",
+    "priceCents": 20400,
+    "referenceSize": "100 mL",
+    "notesSources": [
+      "https://us.burberry.com/burberry-goddess-parfum-100ml-p40851871"
+    ],
+    "retailSource": "https://us.burberry.com/burberry-goddess-parfum-100ml-p40851871",
+    "interpretation": "Parfum raspberry/vanilla/suede profile, not Goddess Eau de Parfum or Eau de Parfum Intense."
+  },
+  {
+    "productId": "p_1796593555311_p2du6w",
+    "brand": "Burberry",
+    "name": "Her",
+    "barcode": "3616301975755",
+    "notesSource": "researched",
+    "notesNeedsReview": false,
+    "notes": [
+      "Green pear",
+      "Peony",
+      "Honeysuckle",
+      "Rose",
+      "Musk"
+    ],
+    "vibe": "Fresh, fruity, floral",
+    "bestFor": "Spring/summer; daytime",
+    "retailStatus": "verified",
+    "priceCents": 15500,
+    "referenceSize": "100 mL",
+    "notesSources": [
+      "https://us.burberry.com/her-eau-de-toilette-100ml-p40826261"
+    ],
+    "retailSource": "https://us.burberry.com/her-eau-de-toilette-100ml-p40826261",
+    "interpretation": "Green-pear Her Eau de Toilette, not the strawberry-led Her Eau de Parfum."
+  },
+  {
+    "productId": "p_1796593620771_pvvxhb",
+    "brand": "Burberry",
+    "name": "Burberrys for Women",
+    "barcode": "3614226905697",
+    "notesSource": "researched",
+    "notesNeedsReview": false,
+    "notes": [
+      "Blackcurrant",
+      "Green apple",
+      "Jasmine",
+      "Sandalwood",
+      "Vanilla"
+    ],
+    "vibe": "Fruity, woody, softly warm",
+    "bestFor": "Fall/spring; everyday or evenings",
+    "retailStatus": "verified",
+    "priceCents": 14800,
+    "referenceSize": "100 mL",
+    "notesSources": [
+      "https://us.burberry.com/burberry-for-women-eau-de-parfum-100ml-p34547001"
+    ],
+    "retailSource": "https://us.burberry.com/burberry-for-women-eau-de-parfum-100ml-p34547001",
+    "interpretation": "Classic Burberry for Women EDP; older Burberrys naming is preserved."
+  },
+  {
+    "productId": "p_1796593636850_kn3hq4",
+    "brand": "Marc Jacobs",
+    "name": "Daisy Love",
+    "barcode": "3614225452079",
+    "notesSource": "ai_draft",
+    "notesNeedsReview": true,
+    "notes": [
+      "Cloudberry",
+      "Daisy accord",
+      "Driftwood",
+      "Cashmere musk"
+    ],
+    "vibe": "Sweet, airy, fruity floral",
+    "bestFor": "Spring/summer; casual daytime",
+    "retailStatus": "estimated",
+    "priceCents": 14500,
+    "referenceSize": "100 mL",
+    "notesSources": [],
+    "retailSource": null,
+    "interpretation": null
+  },
+  {
+    "productId": "p_1796593664894_1wbxb9",
+    "brand": "Hermes",
+    "name": "Eau de Basilic Pourpre",
+    "barcode": "3346130000020",
+    "notesSource": "researched",
+    "notesNeedsReview": false,
+    "notes": [
+      "Purple basil",
+      "Bergamot",
+      "Geranium"
+    ],
+    "vibe": "Green, herbal, fresh",
+    "bestFor": "Spring/summer; daytime or work",
+    "retailStatus": "estimated",
+    "priceCents": 14500,
+    "referenceSize": "100 mL",
+    "notesSources": [
+      "https://www.hermes.com/fr/fr/product/eau-de-basilic-pourpre-eau-de-cologne-V105009V0/"
+    ],
+    "retailSource": null,
+    "interpretation": "Hermes Eau de Basilic Pourpre Eau de Cologne. Reference uses a 100 mL spray; French source supports scent identity only, not a verified USD price."
+  },
+  {
+    "productId": "p_1796593697435_6uancr",
+    "brand": "Juicy Couture",
+    "name": "Juicy Couture",
+    "barcode": "098691036491",
+    "notesSource": "ai_draft",
+    "notesNeedsReview": true,
+    "notes": [
+      "Watermelon",
+      "Tuberose",
+      "Caramel",
+      "Creme brulee",
+      "Vanilla"
+    ],
+    "vibe": "Fruity, white floral, sweet",
+    "bestFor": "Fall/spring; everyday or evenings",
+    "retailStatus": "estimated",
+    "priceCents": 12900,
+    "referenceSize": "100 mL",
+    "notesSources": [],
+    "retailSource": null,
+    "interpretation": null
+  },
+  {
+    "productId": "p_1796593703039_32lh3c",
+    "brand": "Katy Perry",
+    "name": "Killer Queen",
+    "barcode": "3607348816552",
+    "notesSource": "ai_draft",
+    "notesNeedsReview": true,
+    "notes": [
+      "Wild berries",
+      "Dark plum",
+      "Frangipani",
+      "Praline",
+      "Patchouli"
+    ],
+    "vibe": "Fruity, sweet, warm",
+    "bestFor": "Fall/winter; evenings",
+    "retailStatus": "estimated",
+    "priceCents": 6500,
+    "referenceSize": "100 mL",
+    "notesSources": [],
+    "retailSource": null,
+    "interpretation": null
+  },
+  {
+    "productId": "p_1796593718611_hoy8pv",
+    "brand": "Lattafa",
+    "name": "Kingdom",
+    "barcode": "6290360598352",
+    "notesSource": "researched",
+    "notesNeedsReview": false,
+    "notes": [
+      "Pear",
+      "Peony",
+      "Praline",
+      "Tonka bean",
+      "Vanilla"
+    ],
+    "vibe": "Fruity, floral, sweet",
+    "bestFor": "Fall/spring; dates or everyday",
+    "retailStatus": "estimated",
+    "priceCents": 5500,
+    "referenceSize": "100 mL",
+    "notesSources": [
+      "https://lattafa.com/product/kingdom-women/",
+      "https://www.jomashop.com/lattafa-ladies-the-kingdom-edp-spray-3-4-oz-fragrances-6290360598352.html"
+    ],
+    "retailSource": null,
+    "interpretation": "Exact barcode 6290360598352 identifies The Kingdom WOMEN. Do not use the men's lavender/tobacco fragrance. Catalog identity is not renamed by enrichment."
+  },
+  {
+    "productId": "p_1796593725606_kx4ro7",
+    "brand": "New Brand",
+    "name": "Prestige My Style",
+    "barcode": "5425039222196",
+    "notesSource": "ai_draft",
+    "notesNeedsReview": true,
+    "notes": [
+      "Fruity accords",
+      "Floral accords",
+      "Vanilla",
+      "Musk"
+    ],
+    "vibe": "Soft, sweet, fruity floral",
+    "bestFor": "Spring/fall; casual daytime",
+    "retailStatus": "estimated",
+    "priceCents": 3000,
+    "referenceSize": "100 mL",
+    "notesSources": [
+      "https://www.perfume-click.co.uk/New-Brand-Prestige-My-Style-Eau-de-Parfum-100ml-Spray-s166670/",
+      "https://www.tjhughes.co.uk/products/new-brand-prestige-my-style-eau-de-parfum-100ml"
+    ],
+    "retailSource": null,
+    "interpretation": "Retailer note descriptions differ; use broad fruity/floral/vanilla/musk accords as a reviewable draft, not an invented precise pyramid."
+  },
+  {
+    "productId": "p_1796593735418_t0zbic",
+    "brand": "New Brand",
+    "name": "Prestige Sensual",
+    "barcode": "5425039221076",
+    "notesSource": "ai_draft",
+    "notesNeedsReview": true,
+    "notes": [
+      "Sweet accord",
+      "White flowers",
+      "Citrus",
+      "Woody accord"
+    ],
+    "vibe": "Sweet, floral, warm",
+    "bestFor": "Fall/spring; evenings",
+    "retailStatus": "estimated",
+    "priceCents": 3000,
+    "referenceSize": "100 mL",
+    "notesSources": [
+      "https://nb.pcdesignperfumes.com/NEWBRAND-Catalogue.pdf#page=107"
+    ],
+    "retailSource": null,
+    "interpretation": "Manufacturer catalog search excerpt associates barcode 5425039221076 with sweet, white-flower, citrus, gourmand and woody accords. Retailers disagree on exact named ingredients; broad accords only, flagged for review."
+  },
+  {
+    "productId": "p_1796593767575_2n8wvs",
+    "brand": "Calvin Klein",
+    "name": "Obsession",
+    "barcode": "088300103300",
+    "notesSource": "ai_draft",
+    "notesNeedsReview": true,
+    "notes": [
+      "Mandarin",
+      "Vanilla",
+      "Spices",
+      "Amber",
+      "Sandalwood"
+    ],
+    "vibe": "Warm, spicy, amber",
+    "bestFor": "Fall/winter; evenings",
+    "retailStatus": "estimated",
+    "priceCents": 11000,
+    "referenceSize": "100 mL",
+    "notesSources": [],
+    "retailSource": null,
+    "interpretation": "EDP barcodes identify Obsession for Women, not Obsession for Men EDT."
+  },
+  {
+    "productId": "p_1796593786335_40solq",
+    "brand": "Paco Rabanne",
+    "name": "Lady Million",
+    "barcode": "3349668612604",
+    "notesSource": "ai_draft",
+    "notesNeedsReview": true,
+    "notes": [
+      "Raspberry",
+      "Orange blossom",
+      "Jasmine",
+      "Honey",
+      "Patchouli"
+    ],
+    "vibe": "Sweet, floral, warm",
+    "bestFor": "Fall/spring; evenings",
+    "retailStatus": "estimated",
+    "priceCents": 22000,
+    "referenceSize": "200 mL",
+    "notesSources": [],
+    "retailSource": null,
+    "interpretation": "Normal Lady Million EDP bottle sizes identified as 30/50/80/200 mL; no 100 mL standard spray identified. Estimate uses largest 200 mL, consistent with the earlier reviewed line, not 80 mL or tester resale."
+  },
+  {
+    "productId": "p_1796593805604_yzim2b",
+    "brand": "Swiss Arabian",
+    "name": "Layali",
+    "barcode": "6295124026249",
+    "notesSource": "researched",
+    "notesNeedsReview": false,
+    "notes": [
+      "Plum",
+      "Blackcurrant",
+      "Jasmine",
+      "Oud",
+      "Amber"
+    ],
+    "vibe": "Fruity, floral, warm",
+    "bestFor": "Fall/winter; evenings",
+    "retailStatus": "estimated",
+    "priceCents": 4000,
+    "referenceSize": "50 mL",
+    "notesSources": [
+      "https://www.vperfumes.com/news.php/product/swiss-arabian-layali-edp-for-women-50ml"
+    ],
+    "retailSource": null,
+    "interpretation": "Exact barcode 6295124026249 identifies the 50 mL EDP spray. Do not substitute the popular 15 mL oil or Layali Rouge; no 100 mL spray identified."
+  },
+  {
+    "productId": "p_1796593809457_tg79ro",
+    "brand": "DKNY",
+    "name": "Golden Delicious Fragrance Mist",
+    "barcode": "085715950529",
+    "notesSource": "ai_draft",
+    "notesNeedsReview": true,
+    "notes": [
+      "Golden apple",
+      "Orange blossom",
+      "White rose",
+      "Sandalwood",
+      "Musk"
+    ],
+    "vibe": "Light, fruity, floral",
+    "bestFor": "Spring/summer; casual body mist",
+    "retailStatus": "estimated",
+    "priceCents": 2500,
+    "referenceSize": "250 mL body mist",
+    "notesSources": [
+      "https://gt.siman.com/body-mist-golden-delicious-250ml-104369075/p"
+    ],
+    "retailSource": null,
+    "interpretation": "Exact barcode body mist, not Golden Delicious EDP. Reference uses the 250 mL mist itself, not a full-size perfume price. Notes are a line-profile draft."
+  },
+  {
+    "productId": "p_1796593838555_f8uqxh",
+    "brand": "Marc Jacobs",
+    "name": "Daisy (Tester)",
+    "barcode": "009531112305",
+    "notesSource": "ai_draft",
+    "notesNeedsReview": true,
+    "notes": [
+      "Wild strawberry",
+      "Violet leaves",
+      "Gardenia",
+      "Jasmine",
+      "Musk"
+    ],
+    "vibe": "Fresh, floral, airy",
+    "bestFor": "Spring/summer; daytime",
+    "retailStatus": "estimated",
+    "priceCents": 13700,
+    "referenceSize": "100 mL",
+    "notesSources": [],
+    "retailSource": null,
+    "interpretation": "Original Daisy EDT, not Daisy Dream, Daisy Love or Daisy Wild. Normal retail 100 mL bottle reference."
+  },
+  {
+    "productId": "p_1796593852707_65z36n",
+    "brand": "Hugo Boss",
+    "name": "Hugo Deep Red (Tester)",
+    "barcode": "3616306721739",
+    "notesSource": "ai_draft",
+    "notesNeedsReview": true,
+    "notes": [
+      "Blackcurrant",
+      "Blood orange",
+      "Pear",
+      "Freesia",
+      "Sandalwood"
+    ],
+    "vibe": "Fruity, sweet, warm",
+    "bestFor": "Fall/winter; evenings",
+    "retailStatus": "estimated",
+    "priceCents": 9500,
+    "referenceSize": "75 mL",
+    "notesSources": [],
+    "retailSource": null,
+    "interpretation": "Normal retail 75 mL EDP reference for the new-pack tester; no standard 100 mL identified. Product identity is preserved."
+  },
+  {
+    "productId": "p_1796593859340_4wduwm",
+    "brand": "Dolce & Gabbana",
+    "name": "Q 2PC Set",
+    "barcode": "8054754403541",
+    "notesSource": "ai_draft",
+    "notesNeedsReview": true,
+    "notes": [
+      "Sicilian lemon",
+      "Cherry",
+      "Heliotrope",
+      "Cedarwood",
+      "Musk"
+    ],
+    "vibe": "Fruity, bright, woody",
+    "bestFor": "Spring/fall; daytime or gifting",
+    "retailStatus": "estimated",
+    "priceCents": 16500,
+    "referenceSize": "Estimated 2-piece set with Q EDP 100 mL; companion size unverified",
+    "notesSources": [],
+    "retailSource": null,
+    "interpretation": "Q Eau de Parfum, not Q Intense or Parfum. Estimate covers the named two-piece set; no invented companion size."
+  },
+  {
+    "productId": "p_1796593919966_wce6m4",
+    "brand": "Juicy Couture",
+    "name": "Viva La Juicy Rose (Tester)",
+    "barcode": "719346628402",
+    "notesSource": "ai_draft",
+    "notesNeedsReview": true,
+    "notes": [
+      "Pear",
+      "Mandarin",
+      "Rose",
+      "Peony",
+      "Ambroxan"
+    ],
+    "vibe": "Fresh, fruity, rosy",
+    "bestFor": "Spring/summer; daytime or celebrations",
+    "retailStatus": "estimated",
+    "priceCents": 12900,
+    "referenceSize": "100 mL",
+    "notesSources": [],
+    "retailSource": null,
+    "interpretation": null
+  },
+  {
+    "productId": "p_1796593927424_x58wu9",
+    "brand": "Juicy Couture",
+    "name": "Viva La Juicy La Fleur",
+    "barcode": "719346593953",
+    "notesSource": "ai_draft",
+    "notesNeedsReview": true,
+    "notes": [
+      "Red berries",
+      "Mandarin",
+      "Honeysuckle",
+      "Gardenia",
+      "Jasmine"
+    ],
+    "vibe": "Fruity, floral, light",
+    "bestFor": "Spring/summer; daytime",
+    "retailStatus": "estimated",
+    "priceCents": 12000,
+    "referenceSize": "150 mL",
+    "notesSources": [],
+    "retailSource": null,
+    "interpretation": "La Fleur Eau de Toilette, not Viva La Juicy Eau de Parfum. Largest standard 150 mL reference; no standard 100 mL identified."
+  },
+  {
+    "productId": "p_1796593934543_0x9zng",
+    "brand": "Juicy Couture",
+    "name": "Juicy Couture",
+    "barcode": "098691043161",
+    "notesSource": "ai_draft",
+    "notesNeedsReview": true,
+    "notes": [
+      "Watermelon",
+      "Tuberose",
+      "Caramel",
+      "Creme brulee",
+      "Vanilla"
+    ],
+    "vibe": "Fruity, white floral, sweet",
+    "bestFor": "Fall/spring; everyday or evenings",
+    "retailStatus": "estimated",
+    "priceCents": 12900,
+    "referenceSize": "100 mL",
+    "notesSources": [],
+    "retailSource": null,
+    "interpretation": null
+  },
+  {
+    "productId": "p_1796595308509_9fkxmp",
+    "brand": "Hugo Boss",
+    "name": "Boss No 1",
+    "barcode": "3616301623335",
+    "notesSource": "ai_draft",
+    "notesNeedsReview": true,
+    "notes": [
+      "Apple",
+      "Honey",
+      "Rose",
+      "Tobacco",
+      "Oakmoss"
+    ],
+    "vibe": "Rich, aromatic, classic",
+    "bestFor": "Fall/winter; evenings",
+    "retailStatus": "estimated",
+    "priceCents": 10000,
+    "referenceSize": "100 mL",
+    "notesSources": [],
+    "retailSource": null,
+    "interpretation": "Boss Number One EDT, not Boss Bottled or Boss The Scent."
+  },
+  {
+    "productId": "p_1796596251738_q8riml",
+    "brand": "Paco Rabanne",
+    "name": "1 Million",
+    "barcode": "3349668678099",
+    "notesSource": "ai_draft",
+    "notesNeedsReview": true,
+    "notes": [
+      "Blood mandarin",
+      "Mint",
+      "Cinnamon",
+      "Leather",
+      "Amber"
+    ],
+    "vibe": "Sweet, spicy, warm",
+    "bestFor": "Fall/winter; nights out",
+    "retailStatus": "estimated",
+    "priceCents": 12600,
+    "referenceSize": "100 mL",
+    "notesSources": [],
+    "retailSource": null,
+    "interpretation": null
+  },
+  {
+    "productId": "p_1796596295695_kdpmnw",
+    "brand": "Calvin Klein",
+    "name": "Eternity",
+    "barcode": "088300605309",
+    "notesSource": "ai_draft",
+    "notesNeedsReview": true,
+    "notes": [
+      "Lavender",
+      "Mandarin",
+      "Sage",
+      "Sandalwood",
+      "Vetiver"
+    ],
+    "vibe": "Fresh, green, classic aromatic",
+    "bestFor": "Spring/summer; daytime or work",
+    "retailStatus": "estimated",
+    "priceCents": 11000,
+    "referenceSize": "100 mL",
+    "notesSources": [],
+    "retailSource": null,
+    "interpretation": "Both provided Eternity barcodes identify the men's Eau de Toilette, not the women's EDP."
+  },
+  {
+    "productId": "p_1796596616597_xmgpcg",
+    "brand": "Burberry",
+    "name": "Touch (Men)",
+    "barcode": "3614227748729",
+    "notesSource": "researched",
+    "notesNeedsReview": false,
+    "notes": [
+      "Violet leaf",
+      "White pepper",
+      "Cedarwood",
+      "Vetiver",
+      "Musk"
+    ],
+    "vibe": "Fresh, soft, woody",
+    "bestFor": "All seasons; work or everyday",
+    "retailStatus": "verified",
+    "priceCents": 11200,
+    "referenceSize": "100 mL",
+    "notesSources": [
+      "https://us.burberry.com/burberry-touch-eau-de-toilette-100ml-p34546231"
+    ],
+    "retailSource": "https://us.burberry.com/burberry-touch-eau-de-toilette-100ml-p34546231",
+    "interpretation": null
+  },
+  {
+    "productId": "p_1796596741730_nciqjc",
+    "brand": "Calvin Klein",
+    "name": "Obsession",
+    "barcode": "088300603305",
+    "notesSource": "ai_draft",
+    "notesNeedsReview": true,
+    "notes": [
+      "Mandarin",
+      "Vanilla",
+      "Spices",
+      "Amber",
+      "Sandalwood"
+    ],
+    "vibe": "Warm, spicy, amber",
+    "bestFor": "Fall/winter; evenings",
+    "retailStatus": "estimated",
+    "priceCents": 11000,
+    "referenceSize": "100 mL",
+    "notesSources": [],
+    "retailSource": null,
+    "interpretation": "EDP barcodes identify Obsession for Women, not Obsession for Men EDT."
+  },
+  {
+    "productId": "p_1796597388963_60sjp1",
+    "brand": "Marc Jacobs",
+    "name": "Daisy 4PC Mini Set",
+    "barcode": "3616307084468",
+    "notesSource": "ai_draft",
+    "notesNeedsReview": true,
+    "notes": [
+      "Perfect: rhubarb",
+      "Daisy Eau So Fresh: raspberry",
+      "Daisy Wild: banana blossom"
+    ],
+    "vibe": "Mixed fresh, fruity, floral scents",
+    "bestFor": "Spring/summer; travel or gifting",
+    "retailStatus": "estimated",
+    "priceCents": 6500,
+    "referenceSize": "Estimated mixed 4-mini set, roughly 17 mL total; exact contents need packaging confirmation",
+    "notesSources": [
+      "https://www.imagebeauty.com/products/marc-jacobs-daisy-womens-mini-set-4-pc",
+      "https://www.beyondstyle.us/prod/3616307084468?id=jomashop_3616307084468"
+    ],
+    "retailSource": null,
+    "interpretation": "Barcode 3616307084468 is a different mini assortment from 3616303428174. Sources agree on Perfect, Daisy Eau So Fresh and Daisy Wild but disagree on the fourth vial (Daisy versus Daisy Pop). Notes cover only the three common named scents. Confirm packaging; do not reuse the older set's contents."
+  }
+]
