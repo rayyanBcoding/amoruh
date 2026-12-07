@@ -29,6 +29,7 @@ export async function GET(req: NextRequest) {
     const sessionId = req.nextUrl.searchParams.get("sessionId");
     if (sessionId) {
       const session = await getSession(sessionId);
+      if (session?.manualRecovery) return NextResponse.json({error:"Use /internal/live-manual-recovery for this recovered manual session."},{status:409,headers});
       if (!session?.saleWorkflow)
         return NextResponse.json(
           {

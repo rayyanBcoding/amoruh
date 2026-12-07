@@ -492,6 +492,8 @@ export async function settleSale(
     const sale = await redis.get<SaleRecord>(saleKeyOf(saleId));
     if (!sale?.provisional)
       throw new SalesError("Only new-workflow sales can be reconciled.", 409);
+    const session = sale.liveSessionId ? await redis.get<LiveSession>(PL.session(sale.liveSessionId)) : null;
+    if (session?.manualRecovery || sale.manualRecoveryId) throw new SalesError("This session uses dedicated manual recovery corrections; TikTok settlement is disabled.",409);
     const c = sale.provisional;
     if (c.source === "manual" && !evidence.manual)
       return {
@@ -589,7 +591,7 @@ export async function settleSale(
       next.canceledAt = timestamp;
       next.canceledBy = operator;
     }
-    const guards: Guard[] = [{ key: saleKeyOf(sale.id), value: sale }];
+    const guards: Guard[] = [{ key: saleKeyOf(sale.id), value: sale }, ...(session ? [{key:PL.session(session.id),value:session}] : [])];
     const writes: Write[] = [];
     if (!evidence.manual && evidence.roomId) {
       const binding = await redis.get<{ roomId: string }>(
@@ -726,6 +728,7 @@ export async function bindSessionRoom(sessionId: string, roomId: string) {
   if (!(await getRoom(roomId)))
     throw new SalesError("Import this TikTok room first.", 409);
   const session = await redis.get<LiveSession>(PL.session(sessionId));
+  if (session?.manualRecovery) throw new SalesError("TikTok binding is disabled for this recovered manual session.",409);
   if (!session?.saleWorkflow)
     throw new SalesError(
       "Historical sessions cannot be automatically backfilled.",
