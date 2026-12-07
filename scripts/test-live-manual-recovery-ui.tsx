@@ -16,7 +16,7 @@ async function main() {
     { createRoot } = await import("react-dom/client");
   const Page = (await import("../src/app/internal/live-manual-recovery/page"))
     .default;
-  const name = "12/06 (#129 SUN NIGHT)",
+  const name = "12/06(#129 SUN NIGHT)",
     writes: Record<string, unknown>[] = [];
   const session: {
     id: string;
@@ -39,7 +39,6 @@ async function main() {
       },
     },
   ];
-  let failCorrection = true;
   globalThis.fetch = async (_url, init) => {
     if (init?.method === "POST") {
       const body = JSON.parse(String(init.body));
@@ -47,15 +46,6 @@ async function main() {
       if (body.action === "finalize") {
         session.manualRecovery = { id: "dec6-129-manual-v1" };
         return Response.json({ converted: true });
-      }
-      if (body.action === "edit" && failCorrection) {
-        failCorrection = false;
-        throw Error("Response lost; retry safely");
-      }
-      if (body.action === "edit") {
-        sales[0].sale.price = body.newPrice;
-        sales[0].sale.saleVersion++;
-        return Response.json({ replayed: true });
       }
       throw Error("Unexpected POST action");
     }
@@ -71,6 +61,8 @@ async function main() {
         revenue: 6500,
         committedUnits: 217,
         missingCost: 0,
+        costOfGoods: 2000,
+        knownGrossProfit: 4500,
       },
       sales,
       products: [
@@ -139,7 +131,7 @@ async function main() {
   assert.equal(writes.length, 0);
   assert.ok(confirmation.includes(name));
   assert.ok(confirmation.includes("217"));
-  assert.ok(confirmation.includes("No additional stock deduction"));
+  assert.ok(confirmation.includes("No second inventory deduction"));
   dom.window.confirm = () => true;
   await act(async () => finalize().click());
   assert.equal(writes.length, 1);
@@ -148,46 +140,21 @@ async function main() {
   assert.equal(finalize(), undefined);
   assert.ok(
     document.body.textContent?.includes(
-      "Automatic TikTok reconciliation is disabled",
+      "TikTok reconciliation is disabled",
     ),
   );
-  await act(async () => button("Correct / cancel").click());
-  await change("Reason", "Correct product and winning total");
-  await change("Winning total", "21.05");
-  const select = document.querySelector<HTMLSelectElement>(
-    '[aria-label="Replacement product"]',
-  )!;
-  await act(async () => {
-    select.value = "p2";
-    select.dispatchEvent(new dom.window.Event("change", { bubbles: true }));
-  });
-  assert.equal(
-    button("Save correction").disabled,
-    true,
-    "stock-moving edit needs explicit stock confirmation",
-  );
-  assert.equal(button("Cancel / accidental extra sale").disabled, true);
-  await act(async () =>
-    document.querySelector<HTMLInputElement>('input[type="checkbox"]')!.click(),
-  );
-  assert.equal(button("Save correction").disabled, false);
-  await act(async () => button("Save correction").click());
   assert.ok(
-    document
-      .querySelector('[role="alert"]')
-      ?.textContent?.includes("Response lost"),
+    document.querySelector('a[href="/golive/sessions/live_dec6#orders"]'),
   );
-  await act(async () => button("Save correction").click());
-  assert.equal(writes.length, 3);
-  assert.equal(writes[1].idempotencyKey, writes[2].idempotencyKey);
-  assert.equal(writes[1].expectedVersion, 1);
-  assert.equal(writes[1].newProductId, "p2");
-  assert.equal(writes[1].newPrice, 21.05);
-  assert.equal(writes[1].stockCorrectionConfirmed, true);
+  assert.equal(
+    button("Correct / cancel"),
+    undefined,
+    "special page is conversion-only",
+  );
   await act(async () => root.unmount());
   dom.window.close();
   console.log(
-    "Manual recovery UI: preview never applies; exact-name/operator/reason and confirmation gates; converted-state display, stock confirmation and stable retry key passed.",
+    "Manual recovery UI: preview never applies; exact-name/operator/reason and confirmation gates; conversion-only page and link to normal LIVE History passed.",
   );
 }
 main().catch((e) => {

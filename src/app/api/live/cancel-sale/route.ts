@@ -1,3 +1,4 @@
+import {assertRecoveredSaleRequest} from "@/lib/recovered-sale-request";
 import { NextResponse } from "next/server";
 import { goLiveCancelSale } from "@/lib/live-db";
 import { broadcastStateChanged } from "@/lib/events";
@@ -12,7 +13,7 @@ export const dynamic = "force-dynamic";
 // aggregate — all atomically, CAS-guarded on both the sale's own version
 // AND the product's version. See cancelSale() in sales-analytics.ts.
 export async function POST(req: Request) {
-  let body: { saleId?: string; operator?: string; idempotencyKey?: string };
+  let body: { saleId?: string; operator?: string; expectedVersion?: number; reason?: string; stockCorrectionConfirmed?: boolean; idempotencyKey?: string };
   try {
     body = await req.json();
   } catch {
@@ -27,8 +28,12 @@ export async function POST(req: Request) {
   }
 
   try {
+    await assertRecoveredSaleRequest(req,body.saleId,body.operator);
     const sale = await goLiveCancelSale({
       saleId: body.saleId,
+      expectedVersion: body.expectedVersion,
+      reason: typeof body.reason === "string" ? body.reason : undefined,
+      stockCorrectionConfirmed: body.stockCorrectionConfirmed === true,
       operator: body.operator || "Live Show",
       idempotencyKey: body.idempotencyKey,
     });

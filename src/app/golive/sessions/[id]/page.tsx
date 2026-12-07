@@ -1,7 +1,7 @@
 "use client";
+import {isRecoveredManualSession} from "@/lib/manual-recovery-scope";
 
-import { useEffect, useState } from "react";
-import Link from "next/link";
+import { useCallback, useEffect, useState } from "react";
 import { useParams } from "next/navigation";
 import { Nav } from "@/components/Nav";
 import { BottleImage } from "@/components/BottleImage";
@@ -43,12 +43,14 @@ export default function LiveSessionSummaryPage() {
   const params = useParams<{ id: string }>();
   const [detail, setDetail] = useState<SessionDetail | null | "error">(null);
 
-  useEffect(() => {
-    fetch(`/api/live/session/${params.id}`)
-      .then((res) => (res.ok ? res.json() : Promise.reject()))
-      .then(setDetail)
-      .catch(() => setDetail("error"));
-  }, [params.id]);
+  const load = useCallback(async () => {
+    try {
+      const response=await fetch(`/api/live/session/${params.id}`,{cache:'no-store'});
+      if(!response.ok)throw Error('Could not load LIVE');
+      setDetail(await response.json());
+    } catch {setDetail('error');}
+  },[params.id]);
+  useEffect(()=>{Promise.resolve().then(()=>void load());},[load]);
 
   return (
     <div className="min-h-screen">
@@ -106,9 +108,9 @@ export default function LiveSessionSummaryPage() {
               </div>
             )}
 
-            {detail.session.manualRecovery && <Link href="/internal/live-manual-recovery" className="mb-4 block rounded border border-ld-amber p-3 text-ld-cyan">Manual recovery session — open audited corrections (TikTok reconciliation disabled) →</Link>}
+            {isRecoveredManualSession(detail.session) && <p className="mb-4 rounded border border-ld-border p-3 text-sm text-ld-muted">Manual confirmed LIVE — select an order below to correct its price/product or cancel it. TikTok reconciliation is disabled.</p>}
             <div id="orders" className="mb-2 scroll-mt-6">
-              <OrderLedgerPanel sessionId={detail.session.id} readOnly={detail.session.status !== "active"} />
+              <OrderLedgerPanel sessionId={detail.session.id} readOnly={detail.session.status !== "active" && !isRecoveredManualSession(detail.session)} onChanged={()=>void load()} />
             </div>
 
             <h2 className="mb-3 mt-8 font-display text-lg font-bold text-ld-white">Products Presented</h2>
