@@ -15,9 +15,8 @@ import type { LiveSession, LivePresentation } from "./live-types";
 import type { Product } from "./types";
 import type { InventoryTransaction } from "./intake-types";
 
-export const RECOVERY_NAME = "12/06 (#129 SUN NIGHT)";
-export const RECOVERY_ID = "dec6-129-manual-v1";
-export const EXPECTED_PROVISIONAL_COUNT = 217;
+import {RECOVERY_NAME,RECOVERY_ID,EXPECTED_PROVISIONAL_COUNT,isRecoveredManualSession} from './manual-recovery-scope';
+export {RECOVERY_NAME,RECOVERY_ID,EXPECTED_PROVISIONAL_COUNT} from './manual-recovery-scope';
 export interface ManualRecovery {
   id: typeof RECOVERY_ID;
   convertedAt: string;
@@ -612,7 +611,7 @@ export interface RecoveryCorrection {
 }
 export async function correctRecoveredSale(input: RecoveryCorrection) {
   assertReason(input.reason, input.operator);
-  if (!/^[A-Za-z0-9_-]{8,180}$/.test(input.idempotencyKey))
+  if (typeof input.idempotencyKey!=="string" || !/^[A-Za-z0-9_-]{8,180}$/.test(input.idempotencyKey))
     throw new SalesError("A valid idempotency key is required.");
   if (!Number.isSafeInteger(input.expectedVersion) || input.expectedVersion < 0)
     throw new SalesError("Sale version required. Refresh this order.");
@@ -642,6 +641,7 @@ export async function correctRecoveredSale(input: RecoveryCorrection) {
   if (
     session.id !== input.sessionId ||
     session.manualRecovery?.id !== RECOVERY_ID ||
+    !isRecoveredManualSession(session) ||
     !session.manualRecovery.saleIds.includes(input.saleId)
   )
     throw new SalesError(

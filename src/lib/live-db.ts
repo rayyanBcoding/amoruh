@@ -1,3 +1,4 @@
+import {isRecoveredManualSale} from "./manual-recovery-scope";
 import { redis } from "./kv";
 import { getProduct, getProducts, patchState } from "./db";
 import { getLotsWithRemaining, newId } from "./intake-db";
@@ -5,6 +6,7 @@ import { claimActiveSession, REAL_ACTIVE_KEY } from "./live-mode-guard";
 import { computeWeightedAverageLandedCost } from "./intake-costing";
 import { computeSessionProfit } from "./session-profit";
 import {
+  SalesError,
   cancelSale as cancelSaleRecord,
   computeAverageAuction,
   correctSalePrice as correctSalePriceRecord,
@@ -300,9 +302,27 @@ export async function goLiveRecordNoSale(input: GoLiveNoSaleInput): Promise<{pre
   });
 }
 
-export const goLiveCancelSale = cancelSaleRecord;
+interface RecoveryCorrectionFields { expectedVersion?: number; reason?: string; stockCorrectionConfirmed?: boolean; }
+export async function goLiveCancelSale(input:Parameters<typeof cancelSaleRecord>[0] & RecoveryCorrectionFields) {
+  const sale=await getSaleRecordById(input.saleId);
+  if(sale?.manualRecoveryId){
+    const {correctRecoveredSale}=await import('./live-manual-recovery');
+    await correctRecoveredSale({sessionId:sale.liveSessionId??'',saleId:sale.id,action:'cancel',expectedVersion:input.expectedVersion??NaN,operator:input.operator,reason:input.reason??'',idempotencyKey:input.idempotencyKey,stockCorrectionConfirmed:input.stockCorrectionConfirmed});
+    return (await getSaleRecordById(sale.id))!;
+  }
+  return cancelSaleRecord(input);
+}
 export const goLiveCorrectSalePrice = correctSalePriceRecord;
-export const goLiveEditSale = editSaleRecord;
+export async function goLiveEditSale(input:Parameters<typeof editSaleRecord>[0] & RecoveryCorrectionFields) {
+  const sale=await getSaleRecordById(input.saleId);
+  if(sale?.manualRecoveryId){
+    if(input.newQuantity!==undefined&&input.newQuantity!==sale.quantity)throw new SalesError('Quantity is preserved for this recovered session.',409);
+    const {correctRecoveredSale}=await import('./live-manual-recovery');
+    await correctRecoveredSale({sessionId:sale.liveSessionId??'',saleId:sale.id,action:'edit',newProductId:input.newProductId,newPrice:input.newPrice,expectedVersion:input.expectedVersion??NaN,operator:input.operator,reason:input.reason??'',idempotencyKey:input.idempotencyKey,stockCorrectionConfirmed:input.stockCorrectionConfirmed});
+    return (await getSaleRecordById(sale.id))!;
+  }
+  return editSaleRecord(input);
+}
 export const goLiveRestoreSale = restoreSaleRecord;
 
 // ---------------------------------------------------------------------
@@ -430,8 +450,9 @@ export async function getSessionOrderLedger(sessionId: string, query: OrderLedge
 export interface OrderDetail {
   row: OrderLedgerRow;
   session: LiveSession | null;
-  /** false once the Live has ended — the order is then read-only */
+  /** Ended sessions are read-only except the explicitly converted recovery allowlist. */
   editable: boolean;
+  correctionMode?: "manual_recovery";
   audit: SaleAuditEvent[];
 }
 
@@ -451,7 +472,8 @@ export async function getOrderDetail(saleId: string): Promise<OrderDetail | null
       status: sale.status === "completed" ? "active" : sale.status,
     },
     session,
-    editable: session ? session.status === "active" && !sale.provisional : false,
+    editable: isRecoveredManualSale(session,sale) ? sale.status==='completed'&&sale.provisional?.state==='finalized' : session ? session.status === "active" && !sale.provisional : false,
+    ...(isRecoveredManualSale(session,sale)?{correctionMode:'manual_recovery' as const}:{}),
     audit,
   };
 }

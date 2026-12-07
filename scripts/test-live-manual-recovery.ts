@@ -263,6 +263,18 @@ async function main() {
   fake.written.clear();
   await recovery.previewManualRecovery();
   assert.equal(fake.written.size, 0, "preview must not write anything");
+  assert.equal(recovery.RECOVERY_NAME, "12/06(#129 SUN NIGHT)");
+  assert.equal(
+    (await live.getOrderDetail(saleId(0)))!.editable,
+    false,
+    "no historical edits before conversion",
+  );
+  await fake.set(PL.session(id), {
+    ...session,
+    name: "12/06 (#129 SUN NIGHT)",
+  });
+  await assert.rejects(recovery.previewManualRecovery(), /exactly one/);
+  await fake.set(PL.session(id), session);
   const input = {
     previewHash: preview.previewHash,
     confirmationName: recovery.RECOVERY_NAME,
@@ -446,6 +458,212 @@ async function main() {
     }),
     /reconciliation/,
   );
+  // The ordinary History edit/cancel routes delegate only this scope to the
+  // guarded engine; no low-level legacy historical guard is removed.
+  process.env.SITE_PASSCODE = "test-only";
+  process.env.AUTH_COOKIE_SECRET = "recovery-test";
+  const authModule = await import("../src/lib/auth");
+  const authCookie = "amoruh_auth=" + (await authModule.computeAuthToken());
+  const editRoute = await import("../src/app/api/live/edit-sale/route");
+  const cancelRoute = await import("../src/app/api/live/cancel-sale/route");
+  const request = (
+    path: string,
+    body: unknown,
+    origin = "https://amoruh.test",
+    authenticated = true,
+  ) =>
+    new Request("https://amoruh.test/api/live/" + path, {
+      method: "POST",
+      headers: {
+        "content-type": "application/json",
+        origin,
+        ...(authenticated ? { cookie: authCookie } : {}),
+      },
+      body: JSON.stringify(body),
+    });
+  const historyEdit = {
+    saleId: saleId(100),
+    newPrice: 35.5,
+    expectedVersion: 1,
+    operator: "Admin",
+    reason: "Correct from regular History",
+    idempotencyKey: "history-price-100",
+  };
+  assert.equal((await live.getOrderDetail(saleId(100)))!.editable, true);
+  assert.equal(
+    (await live.getOrderDetail(saleId(100)))!.correctionMode,
+    "manual_recovery",
+  );
+  before = snapshot();
+  assert.equal(
+    (
+      await editRoute.POST(
+        request("edit-sale", historyEdit, "https://amoruh.test", false),
+      )
+    ).status,
+    401,
+  );
+  assert.equal(
+    (
+      await editRoute.POST(
+        request("edit-sale", historyEdit, "https://evil.test"),
+      )
+    ).status,
+    403,
+  );
+  assert.equal(
+    (await editRoute.POST(request("edit-sale", { ...historyEdit, reason: "" })))
+      .status,
+    400,
+  );
+  assert.equal(
+    (
+      await editRoute.POST(
+        request("edit-sale", { ...historyEdit, operator: "" }),
+      )
+    ).status,
+    400,
+  );
+  assert.equal(
+    (
+      await editRoute.POST(
+        request("edit-sale", { ...historyEdit, expectedVersion: undefined }),
+      )
+    ).status,
+    400,
+  );
+  assert.equal(
+    (
+      await editRoute.POST(
+        request("edit-sale", { ...historyEdit, newQuantity: 2 }),
+      )
+    ).status,
+    409,
+  );
+  assert.deepEqual(JSON.parse(snapshot()), JSON.parse(before));
+  const businessSnapshot = () => {
+    const state = JSON.parse(snapshot());
+    state.strings = state.strings.filter(
+      ([key]: [string, unknown]) => key !== "amoruh:version",
+    );
+    return state;
+  };
+  const beforeHistoryStock = await fake.get("amoruh:products"),
+    beforeHistoryLedger = await fake.get(KEYS.inventoryTransactions);
+  let api: Response = await editRoute.POST(request("edit-sale", historyEdit));
+  assert.equal(api.status, 200);
+  assert.equal((await api.json()).sale.price, 35.5);
+  assert.deepEqual(await fake.get("amoruh:products"), beforeHistoryStock);
+  assert.deepEqual(
+    await fake.get(KEYS.inventoryTransactions),
+    beforeHistoryLedger,
+  );
+  const priceReplay = businessSnapshot();
+  assert.equal(
+    (await editRoute.POST(request("edit-sale", historyEdit))).status,
+    200,
+  );
+  assert.deepEqual(businessSnapshot(), priceReplay);
+  assert.equal(
+    (
+      await editRoute.POST(
+        request("edit-sale", {
+          ...historyEdit,
+          idempotencyKey: "history-stale-100",
+        }),
+      )
+    ).status,
+    409,
+  );
+  const historyMove = {
+    ...historyEdit,
+    saleId: saleId(101),
+    newPrice: 30,
+    newProductId: "p2",
+    stockCorrectionConfirmed: true,
+    idempotencyKey: "history-product-101",
+  };
+  before = snapshot();
+  assert.equal(
+    (
+      await editRoute.POST(
+        request("edit-sale", {
+          ...historyMove,
+          stockCorrectionConfirmed: false,
+        }),
+      )
+    ).status,
+    400,
+  );
+  assert.deepEqual(JSON.parse(snapshot()), JSON.parse(before));
+  const p1History = (await inventoryAvailability("p1")).available,
+    p2History = (await inventoryAvailability("p2")).available;
+  api = await editRoute.POST(request("edit-sale", historyMove));
+  assert.equal(api.status, 200);
+  let historySale = (await api.json()).sale;
+  assert.equal(historySale.landedCostAtSale, 40);
+  assert.equal(historySale.liveOrderNumber, 102);
+  assert.equal((await inventoryAvailability("p1")).available, p1History + 1);
+  assert.equal((await inventoryAvailability("p2")).available, p2History - 1);
+  const historyCancel = {
+    saleId: historySale.id,
+    expectedVersion: historySale.saleVersion,
+    operator: "Admin",
+    reason: "Accidental extra via normal History",
+    stockCorrectionConfirmed: true,
+    idempotencyKey: "history-extra-101",
+  };
+  api = await cancelRoute.POST(request("cancel-sale", historyCancel));
+  assert.equal(api.status, 200);
+  historySale = (await api.json()).sale;
+  assert.equal(historySale.status, "canceled");
+  assert.equal((await inventoryAvailability("p2")).available, p2History);
+  const cancelReplay = businessSnapshot();
+  assert.equal(
+    (await cancelRoute.POST(request("cancel-sale", historyCancel))).status,
+    200,
+  );
+  assert.deepEqual(businessSnapshot(), cancelReplay);
+  assert.equal(
+    (await live.getOrderDetail(historySale.id))!.editable,
+    false,
+    "cancelled recovery record cannot restore stock twice",
+  );
+  await fake.set(PL.session("live_other"), {
+    ...session,
+    id: "live_other",
+    name: "Other completed manual LIVE",
+    saleWorkflow: "manual",
+  });
+  assert.equal((await live.getOrderDetail("unrelated"))!.editable, false);
+  await assert.rejects(
+    live.goLiveEditSale({
+      saleId: "unrelated",
+      newPrice: 124,
+      operator: "Admin",
+      idempotencyKey: "other-history-edit",
+    }),
+    /ended/,
+  );
+  const { POST: conversionOnly } =
+    await import("../src/app/api/internal/live-manual-recovery/route");
+  const { NextRequest: RequestType } = await import("next/server");
+  api = await conversionOnly(
+    new RequestType("https://amoruh.test/api/internal/live-manual-recovery", {
+      method: "POST",
+      headers: {
+        cookie: authCookie,
+        origin: "https://amoruh.test",
+        "content-type": "application/json",
+      },
+      body: JSON.stringify({
+        action: "edit",
+        operator: "Admin",
+        reason: "wrong page",
+      }),
+    }),
+  );
+  assert.equal(api.status, 400);
   const correction = {
     sessionId: id,
     saleId: saleId(0),
@@ -696,7 +914,7 @@ async function main() {
     recovery.RECOVERY_ID,
   );
   console.log(
-    "Manual recovery:217 entries atomically confirmed without stock/lot/cost/number/price changes; session/date/count/FIFO/preview/race guards; once-only cancellation (including oversold/no-lot), price and product corrections, frozen audit, idempotency, unrelated/future sessions, TikTok exclusion and auth/CSRF passed.",
+    "Manual recovery:217 entries atomically confirmed without stock/lot/cost/number/price changes; session/date/count/FIFO/preview/race guards; normal History edit/cancel API routing, scoped capabilities, once-only cancellation (including oversold/no-lot), price and product corrections, frozen audit, idempotency, unrelated/future sessions, TikTok exclusion and auth/CSRF passed.",
   );
 }
 main().catch((e) => {

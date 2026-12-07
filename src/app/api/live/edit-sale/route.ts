@@ -1,3 +1,4 @@
+import {assertRecoveredSaleRequest} from "@/lib/recovered-sale-request";
 import { NextResponse } from "next/server";
 import { goLiveEditSale } from "@/lib/live-db";
 import { broadcastStateChanged } from "@/lib/events";
@@ -14,6 +15,9 @@ export const dynamic = "force-dynamic";
 export async function POST(req: Request) {
   let body: {
     saleId?: string;
+    expectedVersion?: number;
+    reason?: string;
+    stockCorrectionConfirmed?: boolean;
     newPrice?: number;
     newQuantity?: number;
     newProductId?: string;
@@ -33,8 +37,12 @@ export async function POST(req: Request) {
   if (body.newProductId !== undefined && typeof body.newProductId !== "string") return NextResponse.json({ error: "newProductId must be a string." }, { status: 400 });
 
   try {
+    await assertRecoveredSaleRequest(req,body.saleId,body.operator);
     const sale = await goLiveEditSale({
       saleId: body.saleId,
+      expectedVersion: body.expectedVersion,
+      reason: typeof body.reason === "string" ? body.reason : undefined,
+      stockCorrectionConfirmed: body.stockCorrectionConfirmed === true,
       newPrice: body.newPrice,
       newQuantity: body.newQuantity,
       newProductId: body.newProductId,

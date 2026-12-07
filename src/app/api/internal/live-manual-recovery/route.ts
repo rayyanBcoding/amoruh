@@ -3,7 +3,6 @@ import { AUTH_COOKIE_NAME, verifyAuthToken } from "@/lib/auth";
 import {
   previewManualRecovery,
   finalizeManualRecovery,
-  correctRecoveredSale,
 } from "@/lib/live-manual-recovery";
 import { SalesError } from "@/lib/sales-analytics";
 import { broadcastStateChanged } from "@/lib/events";
@@ -62,29 +61,7 @@ export async function POST(req: NextRequest) {
         operator: b.operator,
         reason: b.reason,
       });
-    else if (
-      (b.action === "edit" || b.action === "cancel") &&
-      typeof b.sessionId === "string" &&
-      typeof b.saleId === "string" &&
-      typeof b.idempotencyKey === "string"
-    ) {
-      if (b.newProductId !== undefined && typeof b.newProductId !== "string")
-        throw new SalesError("Invalid product id.");
-      if (b.newPrice !== undefined && typeof b.newPrice !== "number")
-        throw new SalesError("Invalid price.");
-      result = await correctRecoveredSale({
-        action: b.action,
-        sessionId: b.sessionId,
-        saleId: b.saleId,
-        expectedVersion: b.expectedVersion,
-        newProductId: b.newProductId,
-        newPrice: b.newPrice,
-        operator: b.operator,
-        reason: b.reason,
-        idempotencyKey: b.idempotencyKey,
-        stockCorrectionConfirmed: b.stockCorrectionConfirmed === true,
-      });
-    } else throw new SalesError("Unsupported recovery action.");
+    else throw new SalesError("Use LIVE History to edit or cancel converted sales.");
     broadcastStateChanged("manual-live-recovery");
     return NextResponse.json(result, { headers });
   } catch (e) {
