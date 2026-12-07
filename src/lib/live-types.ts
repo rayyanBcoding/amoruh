@@ -18,6 +18,7 @@ export interface LiveSession {
   endedAt: string | null;
   /** Missing = historical workflow; new sessions opt in explicitly. */
   saleWorkflow?: "provisional" | "manual";
+  manualRecovery?: import("./live-manual-recovery").ManualRecovery;
 }
 
 /** High-frequency, per-session operational state — kept in its own key

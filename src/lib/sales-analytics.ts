@@ -48,6 +48,7 @@ export type SaleRecordStatus = "completed" | "provisional" | "canceled" | "refun
 
 export interface SaleRecord {
   id: string;
+  manualRecoveryId?: string;
   provisional?: import("./provisional-live").SaleCommitment;
   productId: string;
   sku: string;
@@ -106,12 +107,16 @@ export type SaleAuditAction =
   | "quantity_changed"
   | "product_changed"
   | "canceled"
-  | "restored";
+  | "restored"
+  | "finalized_manual"
+  | "manual_recovery_edit"
+  | "manual_recovery_cancel";
 
 /** One immutable entry of a sale's append-only audit list
  *  (`amoruh:live:sale_audit:{saleId}`, bounded to the latest 200 events). */
 export interface SaleAuditEvent {
   id: string;
+  reason?: string;
   saleId: string;
   liveOrderNumber: number | null;
   action: SaleAuditAction;

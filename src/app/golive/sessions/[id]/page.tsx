@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import { useParams } from "next/navigation";
 import { Nav } from "@/components/Nav";
 import { BottleImage } from "@/components/BottleImage";
@@ -105,6 +106,7 @@ export default function LiveSessionSummaryPage() {
               </div>
             )}
 
+            {detail.session.manualRecovery && <Link href="/internal/live-manual-recovery" className="mb-4 block rounded border border-ld-amber p-3 text-ld-cyan">Manual recovery session — open audited corrections (TikTok reconciliation disabled) →</Link>}
             <div id="orders" className="mb-2 scroll-mt-6">
               <OrderLedgerPanel sessionId={detail.session.id} readOnly={detail.session.status !== "active"} />
             </div>

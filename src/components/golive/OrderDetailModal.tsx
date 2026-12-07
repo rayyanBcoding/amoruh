@@ -32,6 +32,12 @@ function describeEvent(e: SaleAuditEvent): string {
       return `product: ${b.name ?? b.sku} → ${a.name ?? a.sku} (cost ${money(b.landedCostAtSale)} → ${money(a.landedCostAtSale)})`;
     case "canceled":
       return "Canceled — inventory restored";
+    case "finalized_manual":
+      return `Reservation finalized manually — no additional stock deduction. ${e.reason ?? ""}`;
+    case "manual_recovery_edit":
+      return `Manual correction: ${b.sku} → ${a.sku}; ${money(b.price)} → ${money(a.price)}. ${e.reason ?? ""}`;
+    case "manual_recovery_cancel":
+      return `Canceled — actual committed stock restored. ${e.reason ?? ""}`;
     case "restored":
       return "Restored — inventory decremented again";
     default:
@@ -46,6 +52,9 @@ const ACTION_LABEL: Record<SaleAuditEvent["action"], string> = {
   product_changed: "Product changed",
   canceled: "Canceled",
   restored: "Restored",
+  finalized_manual: "Finalized as manual",
+  manual_recovery_edit: "Manual recovery correction",
+  manual_recovery_cancel: "Manual recovery cancellation",
 };
 
 interface OrderDetailModalProps {

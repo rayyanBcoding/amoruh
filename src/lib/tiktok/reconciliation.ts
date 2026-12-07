@@ -180,6 +180,8 @@ export async function reconcileSession(
   offset = 0,
   limit = 25,
 ) {
+  const session = await redis.get<import('../live-types').LiveSession>(PL.session(sessionId));
+  if(session?.manualRecovery)return {changed:0,unresolved:0,errors:[],nextOffset:0,total:0,disabled:true};
   let binding = await redis.get<{ roomId: string }>(PL.binding(sessionId));
   // Existing explicit TikTok session links may be adopted, never a guessed latest room.
   if (!binding) {
@@ -193,6 +195,7 @@ export async function reconcileSession(
   const sales = await committedSales(sessionId),
     end = Math.min(sales.length, offset + limit);
   const summary = {
+    disabled: false,
     changed: 0,
     unresolved: 0,
     errors: [] as string[],
@@ -243,7 +246,7 @@ export async function reconcileImportedRooms(roomIds: string[]) {
         const key = `amoruh:live:reconcile_cursor:${link.sessionId}`,
           cursor = (await redis.get<number>(key)) ?? 0;
         const result = await reconcileSession(link.sessionId, cursor);
-        await redis.set(key, result.nextOffset);
+        if (!result.disabled) await redis.set(key, result.nextOffset);
         results.push({ sessionId: link.sessionId, ...result });
       }
     } catch (e) {

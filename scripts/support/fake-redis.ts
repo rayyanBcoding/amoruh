@@ -152,6 +152,8 @@ export class FakeRedis {
 
   private redisCall(cmd: string, a: string[]): string | number | false {
     switch (cmd.toUpperCase()) {
+      case "TYPE":
+        return this.strings.has(a[0]) ? "string" : this.zsets.has(a[0]) ? "zset" : this.lists.has(a[0]) ? "list" : "none";
       case "GET": {
         const v = this.rawGet(a[0]);
         return v === null ? false : v;
