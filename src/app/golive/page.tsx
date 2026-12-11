@@ -2,12 +2,14 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
+import { useLiveState } from "@/context/LiveStateContext";
 import { Nav } from "@/components/Nav";
 import { Button } from "@/components/Button";
 import { LiveSessionProvider, useLiveSession, type LiveMode } from "@/context/LiveSessionContext";
 import { ScannerPanel } from "@/components/golive/ScannerPanel";
 import { CurrentProductPanel } from "@/components/golive/CurrentProductPanel";
 import { QueuePanel } from "@/components/golive/QueuePanel";
+import { AskAmoruhPanel } from "@/components/golive/AskAmoruhPanel";
 import { SearchPanel } from "@/components/golive/SearchPanel";
 import { RecentSalesPanel } from "@/components/golive/RecentSalesPanel";
 import { SessionStatsBar } from "@/components/golive/SessionStatsBar";
@@ -19,6 +21,7 @@ import { TikTokLivePanel } from "@/components/golive/TikTokLivePanel";
 
 function GoLiveScreen({ onExit }: { onExit: () => void }) {
   const router = useRouter();
+  const { snapshot: catalogSnapshot } = useLiveState();
   const { mode, data, loading, lastError, endSession, refresh, ledgerVersion, lastRecordedOrder } = useLiveSession();
   const [ending, setEnding] = useState(false);
   const [toastOrder, setToastOrder] = useState<number | null>(null);
@@ -113,6 +116,7 @@ function GoLiveScreen({ onExit }: { onExit: () => void }) {
         <div className="space-y-6">
           <QueuePanel queue={data.queue ?? []} />
           <SearchPanel />
+          <AskAmoruhPanel catalog={catalogSnapshot?.allProducts} />
           <RecentSalesPanel recent={data.recent ?? []} />
           {mode === "real" && data.sellingConfig && <SellingConfigPanel config={data.sellingConfig} />}
         </div>
