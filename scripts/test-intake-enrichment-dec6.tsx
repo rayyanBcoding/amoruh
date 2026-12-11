@@ -14,8 +14,8 @@ import {RetailReferenceLine} from '../src/components/RetailReferenceLine';
 import type {Product} from '../src/lib/types';
 const fake=installFakeRedis();
 async function main(){
- assert.equal(RETAIL_COVERAGE_VERSION,'2026-12-06-v1');
- assert.equal(coverageRows.length,410);assert.equal(new Set(coverageRows.map(r=>r.productId)).size,410);
+ assert.equal(RETAIL_COVERAGE_VERSION,'2026-12-10-v1');
+ assert.equal(coverageRows.length,447);assert.equal(new Set(coverageRows.map(r=>r.productId)).size,447);
  assert.equal(createHash('sha256').update(JSON.stringify(coverageRows.slice(0,361))).digest('hex'),'aa2148563357d6ea85e57ffc4266d76e1f9071ef7673861df1f443bb61262a7a','previous 361 recipes must remain unchanged');
  const input=fixture.map(p=>({...seed[0],...p,cost:17.25,retailPrice:999,liveNotes:undefined,retailReference:undefined,sellingKeyNotes:[],sellingScentProfile:[],gender:'unisex'})) as Product[];
  assert.equal(input.length,49);assert.equal(input.filter(p=>p.inventory===0).length,5);
