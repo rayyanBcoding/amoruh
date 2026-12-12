@@ -2,9 +2,12 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { Product } from "@/lib/types";
-import { findFragrances } from "@/lib/fragrance-finder";
+import {
+  findFragrances,
+  withCurrentFinderProduct,
+} from "@/lib/fragrance-finder";
 import { useLiveSession } from "@/context/LiveSessionContext";
-import { getLiveNotesView } from "@/lib/live-notes";
+import { getLiveNotesView, liveNotesOneLiner } from "@/lib/live-notes";
 
 const chips = [
   "Vanilla",
@@ -17,7 +20,7 @@ const chips = [
   "Summer",
 ];
 export function AskAmoruhPanel({ catalog }: { catalog?: Product[] }) {
-  const { selectProduct, addToQueue, ledgerVersion } = useLiveSession();
+  const { data, selectProduct, addToQueue, ledgerVersion } = useLiveSession();
   const [products, setProducts] = useState<Product[]>([]),
     [query, setQuery] = useState(""),
     [submitted, setSubmitted] = useState("");
@@ -26,6 +29,7 @@ export function AskAmoruhPanel({ catalog }: { catalog?: Product[] }) {
     [catalogError, setCatalogError] = useState(""),
     [ready, setReady] = useState(false),
     [busy, setBusy] = useState(false);
+  const [page, setPage] = useState(0);
   const sequence = useRef(0),
     pending = useRef(false);
   const refresh = useCallback(async () => {
@@ -95,11 +99,30 @@ export function AskAmoruhPanel({ catalog }: { catalog?: Product[] }) {
       document.removeEventListener("visibilitychange", update);
     };
   }, [refresh, ledgerVersion, invalidateRefresh, hasCatalog]);
+  // A newly refreshed current-card snapshot updates the same search document.
+  // Do not re-overlay old card inventory after a newer no-store catalog check.
+  useEffect(() => {
+    if (!data?.currentProduct) return;
+    const product = data.currentProduct,
+      available = data.inventoryAvailability?.available;
+    Promise.resolve().then(() =>
+      setProducts((rows) => [
+        ...withCurrentFinderProduct(rows, product, available),
+      ]),
+    );
+  }, [data?.currentProduct, data?.inventoryAvailability?.available]);
   const response = useMemo(
-    () => findFragrances(products, submitted, { inStockOnly }),
-    [products, submitted, inStockOnly],
+    () =>
+      findFragrances(products, submitted, {
+        inStockOnly,
+        offset: page * 10,
+        preferredProductId: data?.currentProduct?.id,
+      }),
+    [products, submitted, inStockOnly, page, data?.currentProduct?.id],
   );
   const run = (value: string) => {
+    setPage(0);
+    void refresh();
     setQuery(value);
     setSubmitted(value.trim().slice(0, 300));
   };
@@ -118,8 +141,7 @@ export function AskAmoruhPanel({ catalog }: { catalog?: Product[] }) {
         !p ||
         p.inventory <= 0 ||
         p.status === "archived" ||
-        p.status === "draft" ||
-        p.status === "sold_out"
+        p.status === "draft"
       ) {
         setError("This item is no longer available. Choose another result.");
         return;
@@ -179,7 +201,10 @@ export function AskAmoruhPanel({ catalog }: { catalog?: Product[] }) {
         <input
           type="checkbox"
           checked={inStockOnly}
-          onChange={(e) => setInStockOnly(e.target.checked)}
+          onChange={(e) => {
+            setPage(0);
+            setInStockOnly(e.target.checked);
+          }}
         />
         In stock only
       </label>
@@ -224,6 +249,13 @@ export function AskAmoruhPanel({ catalog }: { catalog?: Product[] }) {
               note.
             </p>
           )}
+          {response.totalMatches > 0 && (
+            <p className="mt-1 text-xs text-ld-muted">
+              Showing {response.offset + 1}–
+              {response.offset + response.results.length} of{" "}
+              {response.totalMatches} matches
+            </p>
+          )}
           <div className="mt-2 space-y-2">
             {response.results.map(({ product: p, reasons, reviewNotes }) => (
               <article
@@ -247,11 +279,16 @@ export function AskAmoruhPanel({ catalog }: { catalog?: Product[] }) {
                 <p className="text-xs text-ld-muted">
                   Stock: {p.inventory} available
                 </p>
-                {getLiveNotesView(p)?.keyNotes.length ? (
-                  <p className="line-clamp-1 text-xs text-ld-muted">
-                    {getLiveNotesView(p)!.keyNotes.join(" · ")}
+                {getLiveNotesView(p) && (
+                  <p className="line-clamp-2 text-xs text-ld-muted">
+                    {[
+                      liveNotesOneLiner(getLiveNotesView(p)),
+                      getLiveNotesView(p)?.bestFor,
+                    ]
+                      .filter(Boolean)
+                      .join(" · ")}
                   </p>
-                ) : null}
+                )}
                 {reviewNotes && (
                   <p className="text-[11px] text-ld-muted">
                     Draft notes — check before quoting.
@@ -260,9 +297,7 @@ export function AskAmoruhPanel({ catalog }: { catalog?: Product[] }) {
                 <div className="mt-2 flex gap-2">
                   <button
                     type="button"
-                    disabled={
-                      busy || p.inventory <= 0 || p.status === "sold_out"
-                    }
+                    disabled={busy || p.inventory <= 0}
                     onClick={() => void choose(p.id, false)}
                     className="min-h-11 min-w-16 rounded-lg bg-ld-purple px-2 py-2 text-xs font-bold text-ld-white disabled:opacity-50"
                   >
@@ -270,9 +305,7 @@ export function AskAmoruhPanel({ catalog }: { catalog?: Product[] }) {
                   </button>
                   <button
                     type="button"
-                    disabled={
-                      busy || p.inventory <= 0 || p.status === "sold_out"
-                    }
+                    disabled={busy || p.inventory <= 0}
                     onClick={() => void choose(p.id, true)}
                     className="min-h-11 min-w-16 rounded-lg bg-ld-border/40 px-2 py-2 text-xs font-bold text-ld-muted disabled:opacity-50"
                   >
@@ -282,6 +315,31 @@ export function AskAmoruhPanel({ catalog }: { catalog?: Product[] }) {
               </article>
             ))}
           </div>
+          {response.totalMatches > 10 && (
+            <div className="mt-2 flex gap-2">
+              <button
+                type="button"
+                disabled={response.offset === 0}
+                onClick={() =>
+                  setPage(Math.max(0, Math.floor(response.offset / 10) - 1))
+                }
+                className="min-h-11 rounded-lg border border-ld-border px-3 text-xs text-ld-muted"
+              >
+                Previous matches
+              </button>
+              <button
+                type="button"
+                disabled={
+                  response.offset + response.results.length >=
+                  response.totalMatches
+                }
+                onClick={() => setPage(Math.floor(response.offset / 10) + 1)}
+                className="min-h-11 rounded-lg border border-ld-border px-3 text-xs text-ld-muted"
+              >
+                More matches
+              </button>
+            </div>
+          )}
         </div>
       )}
     </section>

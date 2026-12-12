@@ -41,7 +41,7 @@ export function CurrentProductPanel({
   financials: CurrentProductFinancialsView | null;
   hasQueue: boolean;
 }) {
-  const { mode, data, nextItem, noSale, recordSale } = useLiveSession();
+  const { mode, data, nextItem, noSale, recordSale, refresh } = useLiveSession();
   const isTest = mode === "test";
   const [busy, setBusy] = useState<string | null>(null);
   const [showRecordSale, setShowRecordSale] = useState(false);
@@ -119,7 +119,7 @@ export function CurrentProductPanel({
                 </p>
               </div>
 
-              <LiveNotesCard key={product.id} product={product} size="live" />
+              <LiveNotesCard key={product.id} product={product} size="live" onSaved={()=>void refresh()} />
 
               <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
                 <Stat
