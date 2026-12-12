@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import seed from "../data/products.json";
-import fixture from "./fixtures/intake-enrichment-dec10.json";
+import fixture from "./fixtures/finder-chrome-production-dec12.json";
 import type { Product } from "../src/lib/types";
 import { getLiveNotesView } from "../src/lib/live-notes";
 import { LiveNotesCard } from "../src/components/LiveNotesCard";
@@ -16,9 +16,6 @@ const original = fixture.find((p) => p.id === "p_1793929835988_jheka2")!;
 const chrome = {
   ...seed[0],
   ...original,
-  inventory: 3,
-  gender: "men",
-  status: "active",
   topNotes: [],
   middleNotes: [],
   baseNotes: [],

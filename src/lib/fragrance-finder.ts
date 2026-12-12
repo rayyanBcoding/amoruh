@@ -316,10 +316,7 @@ export function withCurrentFinderProduct(
     p.id === current.id
       ? {
           ...current,
-          status:
-            p.status === "archived" || p.status === "draft"
-              ? p.status
-              : current.status,
+          status: p.status === "archived" ? p.status : current.status,
           inventory: Number.isFinite(available) ? available! : p.inventory,
         }
       : p,
@@ -436,7 +433,8 @@ export function findFragrances(
   const results: FinderMatch[] = [];
   for (const product of products) {
     // Product.inventory is already available after provisional commitments.
-    if (product.status === "archived" || product.status === "draft") continue;
+    // Intake-created records remain draft after receiving; draft is not a stock lock.
+    if (product.status === "archived") continue;
     if (
       options.inStockOnly !== false &&
       (!Number.isFinite(product.inventory) || product.inventory <= 0)

@@ -140,8 +140,7 @@ export function AskAmoruhPanel({ catalog }: { catalog?: Product[] }) {
       if (
         !p ||
         p.inventory <= 0 ||
-        p.status === "archived" ||
-        p.status === "draft"
+        p.status === "archived"
       ) {
         setError("This item is no longer available. Choose another result.");
         return;

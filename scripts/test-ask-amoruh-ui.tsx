@@ -250,14 +250,14 @@ async function main() {
     "shared catalog changes do not add network polling",
   );
   // Production regression: same visible Chrome Legend vibe, crowded catalog,
-  // positive AVAILABLE with stale sold_out label, and no hidden result cutoff.
+  // positive AVAILABLE on an intake-created draft, and no hidden result cutoff.
   const chrome = {
     ...product,
     id: "chrome",
     brand: "Azzaro",
     name: "Chrome Legend",
-    inventory: 3,
-    status: "sold_out",
+    inventory: 17,
+    status: "draft",
     liveNotes: {
       ...product.liveNotes,
       keyNotes: ["Green Apple", "Tea"],
@@ -290,12 +290,12 @@ async function main() {
   assert.ok(
     document
       .querySelector("article")!
-      .textContent?.includes("Stock: 3 available"),
+      .textContent?.includes("Stock: 17 available"),
   );
   assert.equal(
     button("Load Now").disabled,
     false,
-    "sold_out is not a secondary stock veto",
+    "draft is not a secondary stock veto",
   );
   const beforeChromeWrite = writes.length;
   await act(async () => button("Load Now").click());
@@ -304,6 +304,15 @@ async function main() {
     url: "/api/live/test/select",
     body: { productId: "chrome" },
   });
+  await act(async () => button("+ Queue").click());
+  assert.deepEqual(
+    writes.pop(),
+    {
+      url: "/api/live/test/queue",
+      body: { productId: "chrome", action: "add" },
+    },
+    "stocked draft can use existing Queue behavior",
+  );
   const exact = aliases.map((p) => ({
     ...p,
     liveNotes: { ...p.liveNotes, vibe: "Fresh" },
