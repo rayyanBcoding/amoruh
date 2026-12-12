@@ -1,0 +1,104 @@
+[
+  {
+    "id": "p_1788591587928_dhiono",
+    "brand": "Azzaro",
+    "name": "Chrome Legend",
+    "size": "75ml",
+    "concentration": "Eau de Toilette",
+    "condition": "New",
+    "sku": "3351500015238",
+    "barcode": "3351500015238",
+    "inventory": 1,
+    "status": "draft",
+    "gender": "men",
+    "liveNotes": {
+      "keyNotes": [
+        "Green Apple",
+        "Bitter Orange",
+        "Tea",
+        "Vetiver",
+        "Amber & Musk"
+      ],
+      "vibe": "Fresh, clean, easy",
+      "bestFor": "Spring/summer · daytime, office",
+      "source": "researched",
+      "updatedAt": "2026-11-13T22:25:20.166Z"
+    },
+    "sellingKeyNotes": [
+      "Green Apple",
+      "Bitter Orange",
+      "Tea",
+      "Vetiver",
+      "Amber & Musk"
+    ],
+    "sellingScentProfile": [
+      "Fresh Aromatic",
+      "Fruity",
+      "Clean/Soapy"
+    ],
+    "fragranceNotes": [],
+    "topNotes": [],
+    "middleNotes": [],
+    "baseNotes": []
+  },
+  {
+    "id": "p_1793929835988_jheka2",
+    "brand": "Azzaro",
+    "name": "Chrome Legend",
+    "size": "4.2oz",
+    "concentration": "Eau de Toilette",
+    "condition": "New",
+    "sku": "3351500015245",
+    "barcode": "3351500015245",
+    "inventory": 17,
+    "status": "draft",
+    "gender": "men",
+    "liveNotes": {
+      "keyNotes": [
+        "Green Apple",
+        "Bitter Orange",
+        "Tea",
+        "Vetiver",
+        "Amber"
+      ],
+      "vibe": "Fresh, clean, easy",
+      "bestFor": "Spring/summer · daytime, office",
+      "source": "ai_draft",
+      "updatedAt": "2026-11-13T22:25:20.167Z"
+    },
+    "fragranceNotes": [],
+    "topNotes": [],
+    "middleNotes": [],
+    "baseNotes": []
+  },
+  {
+    "id": "p_1794090031202_rqhso9",
+    "brand": "Azzaro",
+    "name": "Chrome Legend",
+    "size": "3.4oz",
+    "concentration": "Eau de Toilette",
+    "condition": "New",
+    "sku": "3614273962391",
+    "barcode": "3614273962391",
+    "inventory": 0,
+    "status": "draft",
+    "gender": "men",
+    "liveNotes": {
+      "keyNotes": [
+        "Green Apple",
+        "Bitter Orange",
+        "Tea",
+        "Vetiver",
+        "Amber"
+      ],
+      "vibe": "Fresh, clean, easy",
+      "bestFor": "Spring/summer · daytime, office",
+      "source": "ai_draft",
+      "updatedAt": "2026-11-13T22:25:20.167Z"
+    },
+    "fragranceNotes": [],
+    "topNotes": [],
+    "middleNotes": [],
+    "baseNotes": []
+  }
+]
