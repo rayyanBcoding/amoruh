@@ -1,3 +1,4 @@
+import { getLiveNotesView } from "./live-notes";
 import type { Product } from "./types";
 import { isProductGender, type ProductGender } from "./product-gender";
 
@@ -8,6 +9,7 @@ const normalize = (s: string) =>
     .normalize("NFKD")
     .replace(/[\u0300-\u036f]/g, "")
     .toLowerCase()
+    .replace(/['’]/g, "")
     .replace(/[^a-z0-9]+/g, " ")
     .trim();
 const words = (s: string) => new Set(normalize(s).split(" ").filter(Boolean));
@@ -115,12 +117,6 @@ const occasions = {
   party: ["party", "club", "clubbing", "night out"],
   formal: ["formal", "dressy", "special occasions"],
 };
-const labels: Record<string, string> = {
-  "date night": "Date night",
-  office: "Office",
-  fall: "Fall",
-  strong: "Strong projection",
-};
 export interface FinderIntent {
   notes: string[];
   profiles: Concept[];
@@ -144,6 +140,8 @@ export interface FinderResponse {
   results: FinderMatch[];
   messages: string[];
   reference?: string;
+  totalMatches: number;
+  offset: number;
 }
 export function parseFinderIntent(query: string): FinderIntent {
   let text = normalize(query.slice(0, 300));
@@ -254,8 +252,10 @@ export function parseFinderIntent(query: string): FinderIntent {
     ...(reference ? { reference } : {}),
   };
 }
-function catalogText(p: Product) {
+export function buildFinderText(p: Product) {
+  const view = getLiveNotesView(p);
   const notes = [
+    ...(view?.keyNotes ?? []),
     ...(p.liveNotes?.keyNotes ?? []),
     ...(p.sellingKeyNotes ?? []),
     ...(p.fragranceNotes ?? []),
@@ -264,28 +264,66 @@ function catalogText(p: Product) {
     ...(p.baseNotes ?? []),
   ].filter(Boolean);
   const profile = normalize(
-    [p.liveNotes?.vibe, ...(p.sellingScentProfile ?? [])]
+    [view?.vibe, p.liveNotes?.vibe, ...(p.sellingScentProfile ?? [])]
       .filter(Boolean)
       .join(" "),
   );
-  const occasion = normalize(p.liveNotes?.bestFor ?? "");
+  const occasion = normalize(
+    [view?.bestFor, p.liveNotes?.bestFor].filter(Boolean).join(" "),
+  );
+  const live = normalize(
+    [...(view?.keyNotes ?? []), view?.vibe, view?.bestFor]
+      .filter(Boolean)
+      .join(" "),
+  );
+  const identity = normalize(
+    [
+      p.brand,
+      p.name,
+      p.concentration,
+      p.size,
+      p.condition,
+      p.sku,
+      p.barcode,
+      p.gender,
+    ]
+      .filter(Boolean)
+      .join(" "),
+  );
   return {
+    live,
+    full: normalize(
+      [notes.join(" "), profile, occasion, identity, p.projection, p.longevity]
+        .filter(Boolean)
+        .join(" "),
+    ),
     notes: normalize(notes.join(" ")),
     noteWords: new Set(notes.flatMap((n) => [...words(n)])),
     profile,
     occasion,
-    identity: normalize(
-      [
-        p.brand,
-        p.name,
-        p.concentration,
-        p.size,
-        p.condition,
-        p.sku,
-        p.barcode,
-      ].join(" "),
-    ),
+    identity,
   };
+}
+/** Use the exact currently displayed Go Live product/available count when its
+ * session snapshot is newer than the shared catalog feed. Derived, never stored. */
+export function withCurrentFinderProduct(
+  products: readonly Product[],
+  current: Product | null | undefined,
+  available?: number,
+): readonly Product[] {
+  if (!current) return products;
+  return products.map((p) =>
+    p.id === current.id
+      ? {
+          ...current,
+          status:
+            p.status === "archived" || p.status === "draft"
+              ? p.status
+              : current.status,
+          inventory: Number.isFinite(available) ? available! : p.inventory,
+        }
+      : p,
+  );
 }
 const matchesConcept = (text: string, key: Concept) =>
   concepts[key].some((alias) => contains(text, alias));
@@ -330,8 +368,8 @@ function referenceProduct(
       tied.map(({ p }) =>
         JSON.stringify([
           p.concentration,
-          catalogText(p).notes,
-          catalogText(p).profile,
+          buildFinderText(p).notes,
+          buildFinderText(p).profile,
         ]),
       ),
     );
@@ -342,7 +380,12 @@ function referenceProduct(
 export function findFragrances(
   products: readonly Product[],
   query: string,
-  options: { inStockOnly?: boolean; limit?: number } = {},
+  options: {
+    inStockOnly?: boolean;
+    limit?: number;
+    offset?: number;
+    preferredProductId?: string;
+  } = {},
 ): FinderResponse {
   const intent = parseFinderIntent(query),
     messages: string[] = [];
@@ -361,12 +404,14 @@ export function findFragrances(
     return {
       intent,
       results: [],
+      totalMatches: 0,
+      offset: 0,
       messages: [
         ...messages,
         "Reference fragrance not found unambiguously in AMORUH catalog. Use its exact name/concentration; no external notes were assumed.",
       ],
     };
-  const reference = ref ? catalogText(ref) : undefined;
+  const reference = ref ? buildFinderText(ref) : undefined;
   const queryHasCriteria = !!(
     intent.notes.length +
       intent.profiles.length +
@@ -382,6 +427,8 @@ export function findFragrances(
     return {
       intent,
       results: [],
+      totalMatches: 0,
+      offset: 0,
       messages: messages.length
         ? messages
         : ["Enter a note, scent profile, occasion or product name."],
@@ -392,9 +439,7 @@ export function findFragrances(
     if (product.status === "archived" || product.status === "draft") continue;
     if (
       options.inStockOnly !== false &&
-      (!Number.isFinite(product.inventory) ||
-        product.inventory <= 0 ||
-        product.status === "sold_out")
+      (!Number.isFinite(product.inventory) || product.inventory <= 0)
     )
       continue;
     if (
@@ -403,8 +448,8 @@ export function findFragrances(
         (product.gender !== intent.gender && product.gender !== "unisex"))
     )
       continue;
-    const t = catalogText(product),
-      all = t.notes + " " + t.profile;
+    const t = buildFinderText(product),
+      all = t.full;
     if (intent.exclusions.some((k) => matchesConcept(all, k))) continue;
     if (intent.exclusions.length && !t.notes && !t.profile) continue;
     const reasons: string[] = [];
@@ -415,30 +460,36 @@ export function findFragrances(
       hits++;
       reasons.push(reason);
     };
-    for (const note of intent.notes) {
-      const key = note as Concept;
-      if (contains(t.notes, note)) award(100, note);
-      else if (matchesConcept(t.notes, key)) award(85, note);
-      else if (matchesConcept(t.profile, key)) award(55, note + " profile");
-      else if (contains(t.identity, note)) award(20, note + " (name/brand)");
-    }
-    for (const key of intent.profiles)
-      if (matchesConcept(all, key)) award(45, key);
-      else if (contains(t.identity, key)) award(20, key + " (name/brand)");
+    // Every term searches the same normalized catalog document. Literal
+    // note/vibe evidence wins over generic synonyms (fresh > an aromatic alias).
+    const matchTerm = (
+      term: string,
+      aliases: readonly string[] = [],
+      allowPartial = true,
+    ) => {
+      if (contains(t.notes, term) || contains(t.profile, term))
+        award(100, term);
+      else if (contains(t.live, term)) award(80, term);
+      else if (aliases.some((alias) => contains(t.notes, alias)))
+        award(60, term);
+      else if (contains(t.identity, term)) award(30, term + " (name/brand)");
+      else if (contains(t.full, term)) award(25, term);
+      else if (aliases.some((alias) => contains(t.full, alias)))
+        award(35, term);
+      else if (
+        allowPartial &&
+        term.length >= 3 &&
+        t.full.includes(normalize(term))
+      )
+        award(8, term + " (partial text)");
+    };
+    for (const note of intent.notes)
+      matchTerm(note, concepts[note as Concept], false);
+    for (const key of intent.profiles) matchTerm(key, concepts[key]);
     for (const season of intent.seasons)
-      if (
-        seasons[season as keyof typeof seasons].some((a) =>
-          contains(t.occasion, a),
-        )
-      )
-        award(30, labels[season] ?? season);
+      matchTerm(season, seasons[season as keyof typeof seasons]);
     for (const occasion of intent.occasions)
-      if (
-        occasions[occasion as keyof typeof occasions].some((a) =>
-          contains(t.occasion + " " + t.profile, a),
-        )
-      )
-        award(35, labels[occasion] ?? occasion);
+      matchTerm(occasion, occasions[occasion as keyof typeof occasions]);
     if (intent.gender)
       award(
         20,
@@ -453,16 +504,7 @@ export function findFragrances(
       /\b(strong|very strong|beast)\b/.test(normalize(product.projection ?? ""))
     )
       award(35, "Strong projection");
-    for (const term of intent.terms) {
-      if (contains(t.notes, term)) award(100, term);
-      else if (contains(t.profile, term)) award(45, term);
-      else if (contains(t.occasion, term)) award(30, term);
-      else if (contains(t.identity, term)) award(20, term);
-      else if (term.length >= 3 && all.includes(term))
-        award(8, term + " (partial scent text)");
-      else if (term.length >= 3 && t.identity.includes(term))
-        award(5, term + " (partial name)");
-    }
+    for (const term of intent.terms) matchTerm(term);
     if (reference) {
       const shared = [...reference.noteWords].filter(
         (w) =>
@@ -505,13 +547,29 @@ export function findFragrances(
   results.sort(
     (a, b) =>
       b.score - a.score ||
+      Number(b.product.id === options.preferredProductId) -
+        Number(a.product.id === options.preferredProductId) ||
       a.product.brand.localeCompare(b.product.brand) ||
       a.product.name.localeCompare(b.product.name) ||
       a.product.id.localeCompare(b.product.id),
   );
+  const limit = Number.isSafeInteger(options.limit)
+    ? Math.max(1, Math.min(12, options.limit!))
+    : 10;
+  const requestedOffset = Number.isSafeInteger(options.offset)
+    ? Math.max(0, options.offset!)
+    : 0;
+  const offset = results.length
+    ? Math.min(
+        requestedOffset,
+        Math.floor((results.length - 1) / limit) * limit,
+      )
+    : 0;
   return {
     intent,
-    results: results.slice(0, Math.max(1, Math.min(12, options.limit ?? 10))),
+    results: results.slice(offset, offset + limit),
+    totalMatches: results.length,
+    offset,
     messages,
     ...(ref
       ? { reference: ref.brand + " " + ref.name + " · " + ref.concentration }

@@ -49,6 +49,7 @@ async function main() {
     name: "Sold-out vanilla",
     inventory: 0,
   };
+  let displayedProduct = product;
   let current = "original",
     catalog = [product, sold],
     catalogFailure = false,
@@ -70,7 +71,7 @@ async function main() {
       return Response.json({
         session: { id: "live_finder" },
         currentAuctionNumber: 27,
-        currentProduct: { ...product, id: current },
+        currentProduct: { ...displayedProduct, id: current },
         recent: [],
       });
     if (url.endsWith("/select") || url.endsWith("/queue")) {
@@ -248,6 +249,94 @@ async function main() {
     readsBeforeSharedUpdate,
     "shared catalog changes do not add network polling",
   );
+  // Production regression: same visible Chrome Legend vibe, crowded catalog,
+  // positive AVAILABLE with stale sold_out label, and no hidden result cutoff.
+  const chrome = {
+    ...product,
+    id: "chrome",
+    brand: "Azzaro",
+    name: "Chrome Legend",
+    inventory: 3,
+    status: "sold_out",
+    liveNotes: {
+      ...product.liveNotes,
+      keyNotes: ["Green Apple", "Tea"],
+      vibe: "Fresh, clean, easy",
+      bestFor: "Spring/summer · daytime, office",
+    },
+  };
+  current = chrome.id;
+  displayedProduct = chrome;
+  const aliases = Array.from({ length: 15 }, (_, i) => ({
+    ...product,
+    id: "alias" + i,
+    name: "Alias " + i,
+    brand: "Aardvark",
+    liveNotes: { ...product.liveNotes, vibe: "Aromatic", keyNotes: ["Tea"] },
+  }));
+  catalog = [...aliases, chrome];
+  await render("test", catalog);
+  await search("fresh");
+  assert.equal(
+    document.querySelector("article p[title]")!.textContent,
+    "Chrome Legend",
+    "literal Fresh outranks generic aliases",
+  );
+  assert.ok(
+    document
+      .querySelector("article")!
+      .textContent?.includes("Fresh, clean, easy"),
+  );
+  assert.ok(
+    document
+      .querySelector("article")!
+      .textContent?.includes("Stock: 3 available"),
+  );
+  assert.equal(
+    button("Load Now").disabled,
+    false,
+    "sold_out is not a secondary stock veto",
+  );
+  const beforeChromeWrite = writes.length;
+  await act(async () => button("Load Now").click());
+  assert.equal(writes.length, beforeChromeWrite + 1);
+  assert.deepEqual(writes.pop(), {
+    url: "/api/live/test/select",
+    body: { productId: "chrome" },
+  });
+  const exact = aliases.map((p) => ({
+    ...p,
+    liveNotes: { ...p.liveNotes, vibe: "Fresh" },
+  }));
+  catalog = [...exact, chrome];
+  await render("test", catalog);
+  await search("fresh");
+  assert.ok(document.body.textContent?.includes("of 16 matches"));
+  assert.equal(
+    document.querySelector("article p[title]")!.textContent,
+    "Chrome Legend",
+    "currently displayed exact match wins ties without overriding relevance",
+  );
+  const firstPageNames = [...document.querySelectorAll("article p[title]")].map(
+    (p) => p.textContent,
+  );
+  const beforePaging = writes.length;
+  await act(async () => button("More matches").click());
+  const secondPageNames = [
+    ...document.querySelectorAll("article p[title]"),
+  ].map((p) => p.textContent);
+  assert.equal(
+    new Set([...firstPageNames, ...secondPageNames]).size,
+    16,
+    "all 16 matches reachable without a silent cutoff",
+  );
+  assert.equal(
+    writes.length,
+    beforePaging,
+    "paging cannot stage/sell/queue anything",
+  );
+  await act(async () => button("Previous matches").click());
+  assert.equal(document.querySelectorAll("article").length, 10);
   await act(async () => root.unmount());
   dom.window.close();
   console.log(
@@ -256,5 +345,5 @@ async function main() {
 }
 main().catch((e) => {
   console.error(e);
-  process.exitCode = 1;
+  process.exit(1);
 });

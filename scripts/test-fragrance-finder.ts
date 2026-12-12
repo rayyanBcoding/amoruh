@@ -176,7 +176,7 @@ async function main() {
   );
   assert.ok(
     query("vanil").results.some((r) =>
-      r.reasons.includes("vanil (partial scent text)"),
+      r.reasons.includes("vanil (partial text)"),
     ),
   );
   const exactConcentration = [
