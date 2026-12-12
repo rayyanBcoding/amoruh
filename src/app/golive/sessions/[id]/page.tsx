@@ -69,14 +69,24 @@ export default function LiveSessionSummaryPage() {
               {detail.session.status === "active" && " · still live"}
             </p>
 
+            {detail.stats.provisionalRevenue !== undefined && <section aria-label="Provisional LIVE totals" className="mb-6 space-y-2">
+              <p className="text-xs text-ld-amber">Pending TikTok confirmation — correcting a provisional price updates these totals.</p>
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+                <StatCard label="Provisional Revenue" value={formatCurrency(detail.stats.provisionalRevenue)} accent="text-ld-green" />
+                <StatCard label="Provisional Cost" value={formatCurrency(detail.stats.provisionalCostOfGoods ?? 0)} />
+                <StatCard label="Provisional Gross Profit" value={detail.stats.provisionalGrossProfit != null ? formatCurrency(detail.stats.provisionalGrossProfit) : "—"} />
+              </div>
+              {!!detail.stats.provisionalOrdersMissingCost && <p className="text-xs text-ld-amber">Profit excludes {detail.stats.provisionalOrdersMissingCost} provisional order(s) with unknown frozen cost.</p>}
+            </section>}
+
             <div className="mb-6 grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-7">
               <StatCard label="Duration" value={formatDuration(detail.stats.liveTimeMs)} />
               <StatCard label="Presented" value={String(detail.stats.productsPresented)} />
               <StatCard label="Units Sold" value={String(detail.stats.unitsSold)} />
               <StatCard label="No Sales" value={String(detail.stats.noSaleCount)} />
-              <StatCard label={detail.stats.enteredOrders !== undefined ? "GMV" : "Revenue"} value={formatCurrency(detail.stats.revenue)} accent="text-ld-green" />
+              <StatCard label={detail.stats.provisionalRevenue !== undefined ? "Confirmed Revenue" : detail.stats.enteredOrders !== undefined ? "GMV" : "Revenue"} value={formatCurrency(detail.stats.revenue)} accent="text-ld-green" />
               <StatCard
-                label={detail.stats.enteredOrders !== undefined ? "Gross Profit" : "Est. Profit"}
+                label={detail.stats.provisionalRevenue !== undefined ? "Confirmed Gross Profit" : detail.stats.enteredOrders !== undefined ? "Gross Profit" : "Est. Profit"}
                 value={
                   detail.stats.estimatedGrossProfit != null
                     ? `${formatCurrency(detail.stats.estimatedGrossProfit)}${detail.stats.ordersMissingCost ? "*" : ""}`
@@ -110,7 +120,7 @@ export default function LiveSessionSummaryPage() {
 
             {isRecoveredManualSession(detail.session) && <p className="mb-4 rounded border border-ld-border p-3 text-sm text-ld-muted">Manual confirmed LIVE — select an order below to correct its price/product or cancel it. TikTok reconciliation is disabled.</p>}
             <div id="orders" className="mb-2 scroll-mt-6">
-              <OrderLedgerPanel sessionId={detail.session.id} readOnly={detail.session.status !== "active" && !isRecoveredManualSession(detail.session)} onChanged={()=>void load()} />
+              <OrderLedgerPanel allowProvisionalPriceCorrection={detail.session.saleWorkflow === "provisional"} sessionId={detail.session.id} readOnly={detail.session.status !== "active" && !isRecoveredManualSession(detail.session)} onChanged={()=>void load()} />
             </div>
 
             <h2 className="mb-3 mt-8 font-display text-lg font-bold text-ld-white">Products Presented</h2>

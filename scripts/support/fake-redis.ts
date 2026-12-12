@@ -222,7 +222,9 @@ export class FakeRedis {
       if (v === null) lua.lua_pushlightuserdata(L, NULL_SENTINEL);
       else if (typeof v === "boolean") lua.lua_pushboolean(L, v);
       else if (typeof v === "number") {
-        if (Number.isInteger(v)) lua.lua_pushinteger(L, v);
+        // Fengari integers are 32-bit; real Redis Lua numbers are doubles.
+        // Large accidental prices must round-trip instead of overflowing the fixture.
+        if (Number.isInteger(v) && v >= -2147483648 && v <= 2147483647) lua.lua_pushinteger(L, v);
         else lua.lua_pushnumber(L, v);
       }
       else if (typeof v === "string") pushStr(v);

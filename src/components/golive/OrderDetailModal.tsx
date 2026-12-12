@@ -25,7 +25,7 @@ function describeEvent(e: SaleAuditEvent): string {
     case "created":
       return `Recorded — ${money(a.price)} × ${a.quantity ?? 1}`;
     case "price_changed":
-      return `price: ${money(b.price)} → ${money(a.price)}`;
+      return `price: ${money(b.price)} → ${money(a.price)}${e.reason ? ". " + e.reason : ""}`;
     case "quantity_changed":
       return `quantity: ${b.quantity} → ${a.quantity}`;
     case "product_changed":
@@ -60,11 +60,12 @@ const ACTION_LABEL: Record<SaleAuditEvent["action"], string> = {
 interface OrderDetailModalProps {
   saleId: string;
   readOnly?: boolean;
+  allowProvisionalPriceCorrection?: boolean;
   onClose: () => void;
   onChanged: () => void;
 }
 
-export function OrderDetailModal({ saleId, readOnly = false, onClose, onChanged }: OrderDetailModalProps) {
+export function OrderDetailModal({ saleId, readOnly = false, allowProvisionalPriceCorrection = false, onClose, onChanged }: OrderDetailModalProps) {
   const [detail, setDetail] = useState<OrderDetail | null>(null);
   const [loadError, setLoadError] = useState<string | null>(null);
   const [price, setPrice] = useState("");
@@ -94,7 +95,8 @@ export function OrderDetailModal({ saleId, readOnly = false, onClose, onChanged 
       setQuantity(String(d.row.sale.quantity));
       setNewProduct(null);
       setProductQuery("");
-      setReason("");setStockConfirmed(false);
+      setReason(d.provisionalPriceEditable ? "Correct mistyped winning price" : "");setStockConfirmed(false);
+      if (d.provisionalPriceEditable) setOperator(d.session?.operator ?? "");
     } catch {
       setLoadError("Network error.");
     }
@@ -117,6 +119,9 @@ export function OrderDetailModal({ saleId, readOnly = false, onClose, onChanged 
   const sale = detail?.row.sale;
   const editable = Boolean(detail?.editable) && !readOnly;
   const active = detail?.row.status === "active";
+  const priceOnly = Boolean(detail?.provisionalPriceEditable) && (!readOnly || allowProvisionalPriceCorrection);
+  const priceValue = Number(price);
+  const validPrice = price.trim() !== "" && Number.isFinite(priceValue) && priceValue >= 0 && Number.isSafeInteger(Math.round(priceValue * 100)) && Math.abs(Math.round(priceValue * 100) - priceValue * 100) < 1e-8;
   const recovery = detail?.correctionMode === 'manual_recovery';
   const recoveryReady = !recovery || (!!operator.trim() && !!reason.trim());
 
@@ -158,7 +163,7 @@ export function OrderDetailModal({ saleId, readOnly = false, onClose, onChanged 
       const res = await fetch(url, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ saleId, ...body, ...(recovery ? {operator,reason,expectedVersion:sale!.saleVersion,stockCorrectionConfirmed:stockConfirmed} : {}), idempotencyKey: actionKey.current }),
+        body: JSON.stringify({ saleId, ...body, ...(priceOnly ? {sessionId:detail!.session!.id,operator,reason,expectedVersion:sale!.saleVersion} : recovery ? {operator,reason,expectedVersion:sale!.saleVersion,stockCorrectionConfirmed:stockConfirmed} : {}), idempotencyKey: actionKey.current }),
       });
       const payload = await res.json().catch(() => ({}));
       if (!res.ok) {
@@ -201,10 +206,10 @@ export function OrderDetailModal({ saleId, readOnly = false, onClose, onChanged 
               </div>
               <span
                 className={`shrink-0 rounded-full px-2.5 py-1 text-[11px] font-bold uppercase ${
-                  active ? "bg-ld-green/15 text-ld-green" : "bg-ld-red/15 text-ld-red"
+                  active ? "bg-ld-green/15 text-ld-green" : detail.row.status === "provisional" ? "bg-ld-amber/15 text-ld-amber" : "bg-ld-red/15 text-ld-red"
                 }`}
               >
-                {active ? "Active" : "Canceled"}
+                {active ? "Active" : detail.row.status}
               </span>
             </div>
 
@@ -227,7 +232,17 @@ export function OrderDetailModal({ saleId, readOnly = false, onClose, onChanged 
               <p className="mt-2 text-xs text-ld-muted">No cost basis was recorded for this product when it sold, so profit can&apos;t be calculated.</p>
             )}
 
-            {!editable && (
+            {priceOnly && <form aria-label="Correct provisional price" className="mt-4 space-y-3 rounded-xl border border-ld-border p-4" onSubmit={e=>{e.preventDefault();if(validPrice && priceValue!==sale.price && operator.trim() && reason.trim())void run("/api/live/provisional-price",{newPrice:priceValue});}}>
+              <p className="text-sm font-semibold text-ld-white">Correct provisional selling price</p>
+              <p className="text-xs text-ld-muted">Updates provisional revenue and gross profit only. Stock, reserved quantity, frozen cost and auction #{sale.liveOrderNumber ?? ""} stay unchanged. Still pending TikTok confirmation.</p>
+              <label className="block text-xs text-ld-muted">Selling price {sale.quantity>1?"(total for all units)":""}<input aria-label="Corrected provisional total price" value={price} onChange={e=>setPrice(e.target.value)} inputMode="decimal" className="mt-1 w-full rounded-lg border border-ld-border bg-ld-bg-elevated p-2 text-sm text-ld-white"/></label>
+              <label className="block text-xs text-ld-muted">Operator<input aria-label="Price correction operator" maxLength={100} value={operator} onChange={e=>setOperator(e.target.value)} className="mt-1 w-full rounded-lg border border-ld-border bg-ld-bg-elevated p-2 text-ld-white"/></label>
+              <label className="block text-xs text-ld-muted">Reason<input aria-label="Price correction reason" maxLength={1000} value={reason} onChange={e=>setReason(e.target.value)} className="mt-1 w-full rounded-lg border border-ld-border bg-ld-bg-elevated p-2 text-ld-white"/></label>
+              <p className="text-xs text-ld-muted">New provisional gross profit: {validPrice && f?.totalCost != null ? formatCurrency(priceValue-f.totalCost) : "— (cost unavailable or price invalid)"}</p>
+              {error&&<p role="alert" className="text-sm text-ld-red">{error}</p>}
+              <Button type="submit" variant="cyan" size="md" disabled={busy||!validPrice||priceValue===sale.price||!operator.trim()||!reason.trim()}>{busy?"Updating…":"Update price"}</Button>
+            </form>}
+            {!editable && !priceOnly && (
               <p className="mt-4 rounded-lg border border-ld-border bg-ld-bg-elevated px-3 py-2 text-xs text-ld-muted">
                 {recovery && !active ? "Cancelled order retained for audit; its committed stock was already restored." : detail.editable === false && detail.session?.status === "ended" ? "This Live has ended — its orders are read-only." : "Read-only."}
               </p>
