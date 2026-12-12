@@ -1,3 +1,4 @@
+import {canCorrectProvisionalPrice} from "./provisional-price-correction";
 import {isRecoveredManualSale} from "./manual-recovery-scope";
 import { redis } from "./kv";
 import { getProduct, getProducts, patchState } from "./db";
@@ -453,6 +454,8 @@ export interface OrderDetail {
   /** Ended sessions are read-only except the explicitly converted recovery allowlist. */
   editable: boolean;
   correctionMode?: "manual_recovery";
+  /** Price-only; does not unlock generic edit/cancel/restore. */
+  provisionalPriceEditable?: boolean;
   audit: SaleAuditEvent[];
 }
 
@@ -472,6 +475,7 @@ export async function getOrderDetail(saleId: string): Promise<OrderDetail | null
       status: sale.status === "completed" ? "active" : sale.status,
     },
     session,
+    provisionalPriceEditable: canCorrectProvisionalPrice(session,sale),
     editable: isRecoveredManualSale(session,sale) ? sale.status==='completed'&&sale.provisional?.state==='finalized' : session ? session.status === "active" && !sale.provisional : false,
     ...(isRecoveredManualSale(session,sale)?{correctionMode:'manual_recovery' as const}:{}),
     audit,
