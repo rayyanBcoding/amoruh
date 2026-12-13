@@ -71,6 +71,7 @@ interface OrderLedgerPanelProps {
   /** Ended Lives: the ledger is browse-only. */
   readOnly?: boolean;
   allowProvisionalPriceCorrection?: boolean;
+  allowProvisionalCancellation?: boolean;
   /** Bump to refetch (e.g. after a sale is recorded elsewhere on the page). */
   refreshToken?: number;
   /** Called after an edit / cancel / restore succeeds so the page can refresh its totals. */
@@ -80,7 +81,7 @@ interface OrderLedgerPanelProps {
 /** The full, searchable order ledger of ONE Live Session. Reads the session's
  *  complete order set from the server (never the capped recent-sales list) and
  *  pages through it: newest first, exact `#N` matches float to the top. */
-export function OrderLedgerPanel({ sessionId, readOnly = false, allowProvisionalPriceCorrection = false, refreshToken = 0, onChanged }: OrderLedgerPanelProps) {
+export function OrderLedgerPanel({ sessionId, readOnly = false, allowProvisionalPriceCorrection = false, allowProvisionalCancellation = false, refreshToken = 0, onChanged }: OrderLedgerPanelProps) {
   const [query, setQuery] = useState("");
   const [debounced, setDebounced] = useState("");
   const [status, setStatus] = useState<OrderLedgerStatusFilter>("all");
@@ -217,6 +218,7 @@ export function OrderLedgerPanel({ sessionId, readOnly = false, allowProvisional
           saleId={openSaleId}
           readOnly={readOnly}
           allowProvisionalPriceCorrection={allowProvisionalPriceCorrection}
+          allowProvisionalCancellation={allowProvisionalCancellation}
           onClose={() => setOpenSaleId(null)}
           onChanged={() => {
             void fetchPage(0, Math.max(PAGE_SIZE, loadedCount.current), false);
