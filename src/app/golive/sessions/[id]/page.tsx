@@ -120,7 +120,7 @@ export default function LiveSessionSummaryPage() {
 
             {isRecoveredManualSession(detail.session) && <p className="mb-4 rounded border border-ld-border p-3 text-sm text-ld-muted">Manual confirmed LIVE — select an order below to correct its price/product or cancel it. TikTok reconciliation is disabled.</p>}
             <div id="orders" className="mb-2 scroll-mt-6">
-              <OrderLedgerPanel allowProvisionalPriceCorrection={detail.session.saleWorkflow === "provisional"} sessionId={detail.session.id} readOnly={detail.session.status !== "active" && !isRecoveredManualSession(detail.session)} onChanged={()=>void load()} />
+              <OrderLedgerPanel allowProvisionalCancellation={detail.session.saleWorkflow === "provisional"} allowProvisionalPriceCorrection={detail.session.saleWorkflow === "provisional"} sessionId={detail.session.id} readOnly={detail.session.status !== "active" && !isRecoveredManualSession(detail.session)} onChanged={()=>void load()} />
             </div>
 
             <h2 className="mb-3 mt-8 font-display text-lg font-bold text-ld-white">Products Presented</h2>

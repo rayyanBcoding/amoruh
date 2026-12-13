@@ -31,7 +31,7 @@ function describeEvent(e: SaleAuditEvent): string {
     case "product_changed":
       return `product: ${b.name ?? b.sku} → ${a.name ?? a.sku} (cost ${money(b.landedCostAtSale)} → ${money(a.landedCostAtSale)})`;
     case "canceled":
-      return "Canceled — inventory restored";
+      return e.before?.provisional ? `Cancelled — actual reservation released. ${e.reason ?? ""}` : "Canceled — inventory restored";
     case "finalized_manual":
       return `Reservation finalized manually — no additional stock deduction. ${e.reason ?? ""}`;
     case "manual_recovery_edit":
@@ -61,11 +61,12 @@ interface OrderDetailModalProps {
   saleId: string;
   readOnly?: boolean;
   allowProvisionalPriceCorrection?: boolean;
+  allowProvisionalCancellation?: boolean;
   onClose: () => void;
   onChanged: () => void;
 }
 
-export function OrderDetailModal({ saleId, readOnly = false, allowProvisionalPriceCorrection = false, onClose, onChanged }: OrderDetailModalProps) {
+export function OrderDetailModal({ saleId, readOnly = false, allowProvisionalPriceCorrection = false, allowProvisionalCancellation = false, onClose, onChanged }: OrderDetailModalProps) {
   const [detail, setDetail] = useState<OrderDetail | null>(null);
   const [loadError, setLoadError] = useState<string | null>(null);
   const [price, setPrice] = useState("");
@@ -80,6 +81,10 @@ export function OrderDetailModal({ saleId, readOnly = false, allowProvisionalPri
   const [reason,setReason]=useState('');
   const [stockConfirmed,setStockConfirmed]=useState(false);
   const actionKey = useRef<string>(newKey());
+  const cancelKey = useRef<string>(newKey());
+  const [provisionalCancelOpen,setProvisionalCancelOpen]=useState(false);
+  const [cancelReason,setCancelReason]=useState("Failed payment");
+  const [cancelStockConfirmed,setCancelStockConfirmed]=useState(false);
 
   const load = async () => {
     try {
@@ -96,7 +101,8 @@ export function OrderDetailModal({ saleId, readOnly = false, allowProvisionalPri
       setNewProduct(null);
       setProductQuery("");
       setReason(d.provisionalPriceEditable ? "Correct mistyped winning price" : "");setStockConfirmed(false);
-      if (d.provisionalPriceEditable) setOperator(d.session?.operator ?? "");
+      setProvisionalCancelOpen(false);setCancelStockConfirmed(false);
+      if (d.provisionalPriceEditable || d.provisionalCancelEditable) setOperator(d.session?.operator ?? "");
     } catch {
       setLoadError("Network error.");
     }
@@ -120,6 +126,7 @@ export function OrderDetailModal({ saleId, readOnly = false, allowProvisionalPri
   const editable = Boolean(detail?.editable) && !readOnly;
   const active = detail?.row.status === "active";
   const priceOnly = Boolean(detail?.provisionalPriceEditable) && (!readOnly || allowProvisionalPriceCorrection);
+  const canCancelProvisional = Boolean(detail?.provisionalCancelEditable) && (!readOnly || allowProvisionalCancellation);
   const priceValue = Number(price);
   const validPrice = price.trim() !== "" && Number.isFinite(priceValue) && priceValue >= 0 && Number.isSafeInteger(Math.round(priceValue * 100)) && Math.abs(Math.round(priceValue * 100) - priceValue * 100) < 1e-8;
   const recovery = detail?.correctionMode === 'manual_recovery';
@@ -181,6 +188,17 @@ export function OrderDetailModal({ saleId, readOnly = false, allowProvisionalPri
     }
   };
 
+  const cancelProvisional = async () => {
+    if (!detail?.session || !sale || busy || !cancelStockConfirmed || !operator.trim() || !cancelReason.trim()) return;
+    setBusy(true);setError(null);
+    try {
+      const response = await fetch("/api/live/provisional-cancel",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({sessionId:detail.session.id,saleId:sale.id,expectedVersion:sale.saleVersion,operator,reason:cancelReason,stockRestorationConfirmed:cancelStockConfirmed,idempotencyKey:cancelKey.current})});
+      const body=await response.json().catch(()=>({}));
+      if(!response.ok){setError(body.error ?? "Could not cancel this sale.");return;}
+      cancelKey.current=newKey();await load();onChanged();
+    } catch {setError("Network error — retry this same cancellation safely.");} finally {setBusy(false);}
+  };
+
   const title = detail?.row.product ? `${detail.row.product.brand} ${detail.row.product.name}`.trim() : sale?.sku ?? "";
   const f = detail?.row.financials;
 
@@ -232,7 +250,7 @@ export function OrderDetailModal({ saleId, readOnly = false, allowProvisionalPri
               <p className="mt-2 text-xs text-ld-muted">No cost basis was recorded for this product when it sold, so profit can&apos;t be calculated.</p>
             )}
 
-            {priceOnly && <form aria-label="Correct provisional price" className="mt-4 space-y-3 rounded-xl border border-ld-border p-4" onSubmit={e=>{e.preventDefault();if(validPrice && priceValue!==sale.price && operator.trim() && reason.trim())void run("/api/live/provisional-price",{newPrice:priceValue});}}>
+            {priceOnly && !provisionalCancelOpen && <form aria-label="Correct provisional price" className="mt-4 space-y-3 rounded-xl border border-ld-border p-4" onSubmit={e=>{e.preventDefault();if(validPrice && priceValue!==sale.price && operator.trim() && reason.trim())void run("/api/live/provisional-price",{newPrice:priceValue});}}>
               <p className="text-sm font-semibold text-ld-white">Correct provisional selling price</p>
               <p className="text-xs text-ld-muted">Updates provisional revenue and gross profit only. Stock, reserved quantity, frozen cost and auction #{sale.liveOrderNumber ?? ""} stay unchanged. Still pending TikTok confirmation.</p>
               <label className="block text-xs text-ld-muted">Selling price {sale.quantity>1?"(total for all units)":""}<input aria-label="Corrected provisional total price" value={price} onChange={e=>setPrice(e.target.value)} inputMode="decimal" className="mt-1 w-full rounded-lg border border-ld-border bg-ld-bg-elevated p-2 text-sm text-ld-white"/></label>
@@ -242,9 +260,21 @@ export function OrderDetailModal({ saleId, readOnly = false, allowProvisionalPri
               {error&&<p role="alert" className="text-sm text-ld-red">{error}</p>}
               <Button type="submit" variant="cyan" size="md" disabled={busy||!validPrice||priceValue===sale.price||!operator.trim()||!reason.trim()}>{busy?"Updating…":"Update price"}</Button>
             </form>}
-            {!editable && !priceOnly && (
+            {canCancelProvisional && <section className="mt-4 rounded-xl border border-ld-border p-4" aria-label="Provisional cancellation">
+              {!provisionalCancelOpen ? <Button variant="danger" size="md" disabled={busy} onClick={()=>{setError(null);setProvisionalCancelOpen(true);}}>Cancel sale</Button> : <div className="space-y-3" role="group" aria-label="Confirm provisional cancellation">
+                <p className="text-sm font-semibold text-ld-white">Cancel auction #{sale.liveOrderNumber ?? ""} — {title}?</p>
+                <p className="text-xs text-ld-muted">Remove {formatCurrency(sale.price)} and its profit from provisional totals. Release exactly {sale.provisional?.committedQuantity ?? 0} committed unit(s) once. The sale and its original auction number remain in history.</p>
+                <label className="block text-xs text-ld-muted">Operator<input aria-label="Cancellation operator" maxLength={100} value={operator} onChange={e=>setOperator(e.target.value)} className="mt-1 w-full rounded border border-ld-border bg-ld-bg-elevated p-2 text-ld-white"/></label>
+                <label className="block text-xs text-ld-muted">Reason<input aria-label="Cancellation reason" maxLength={1000} value={cancelReason} onChange={e=>setCancelReason(e.target.value)} className="mt-1 w-full rounded border border-ld-border bg-ld-bg-elevated p-2 text-ld-white"/></label>
+                <label className="block text-xs text-ld-muted"><input aria-label="Confirm reservation release" type="checkbox" checked={cancelStockConfirmed} onChange={e=>setCancelStockConfirmed(e.target.checked)}/> I verified payment failed/the order was cancelled, and the committed units were not shipped or are physically in hand and sellable.</label>
+                {error&&<p role="alert" className="text-sm text-ld-red">{error}</p>}
+                <div className="flex gap-2"><Button variant="danger" size="md" disabled={busy||!operator.trim()||!cancelReason.trim()||!cancelStockConfirmed} onClick={()=>void cancelProvisional()}>{busy?"Cancelling…":"Confirm cancellation"}</Button><Button variant="ghost" size="md" disabled={busy} onClick={()=>{setProvisionalCancelOpen(false);setCancelStockConfirmed(false);setError(null);}}>Back</Button></div>
+              </div>}
+            </section>}
+            {sale.provisional && sale.status === "completed" && !recovery && <p className="mt-3 text-xs text-ld-muted">Payment is already confirmed. Use reconciliation refund/return review; cancelling a paid order must not automatically return shipped stock.</p>}
+            {!editable && !priceOnly && !canCancelProvisional && (
               <p className="mt-4 rounded-lg border border-ld-border bg-ld-bg-elevated px-3 py-2 text-xs text-ld-muted">
-                {recovery && !active ? "Cancelled order retained for audit; its committed stock was already restored." : detail.editable === false && detail.session?.status === "ended" ? "This Live has ended — its orders are read-only." : "Read-only."}
+                {sale.provisional?.state === "released" && sale.status === "canceled" ? "Cancelled sale retained for audit; its actual reservation was released once. No restore action is available here." : recovery && !active ? "Cancelled order retained for audit; its committed stock was already restored." : detail.editable === false && detail.session?.status === "ended" ? "This Live has ended — its orders are read-only." : "Read-only."}
               </p>
             )}
 

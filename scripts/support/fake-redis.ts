@@ -171,6 +171,10 @@ export class FakeRedis {
         this.rawSet(a[0], String(n));
         return n;
       }
+      case "ZSCORE": {
+        const score = this.zsets.get(a[0])?.get(a[1]);
+        return score === undefined ? false : String(score);
+      }
       case "ZCARD":
         return this.zsets.get(a[0])?.size ?? 0;
       case "ZADD":
