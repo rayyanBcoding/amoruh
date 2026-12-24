@@ -1,3 +1,4 @@
+import { canCorrectHistorySale } from "./live-history-correction";
 import {canCancelProvisionalSale} from "./provisional-cancellation";
 import {canCorrectProvisionalPrice} from "./provisional-price-correction";
 import {isRecoveredManualSale} from "./manual-recovery-scope";
@@ -455,7 +456,9 @@ export interface OrderDetail {
   /** Ended sessions are read-only except the explicitly converted recovery allowlist. */
   editable: boolean;
   correctionMode?: "manual_recovery";
-  /** Price-only; does not unlock generic edit/cancel/restore. */
+  /** Price/product corrections; does not unlock generic cancel/restore. */
+  historyEditEligible?: boolean;
+  /** Price-only compatibility capability. */
   provisionalPriceEditable?: boolean;
   provisionalCancelEditable?: boolean;
   audit: SaleAuditEvent[];
@@ -477,6 +480,7 @@ export async function getOrderDetail(saleId: string): Promise<OrderDetail | null
       status: sale.status === "completed" ? "active" : sale.status,
     },
     session,
+    historyEditEligible: canCorrectHistorySale(session,sale),
     provisionalPriceEditable: canCorrectProvisionalPrice(session,sale),
     provisionalCancelEditable: canCancelProvisionalSale(session,sale),
     editable: isRecoveredManualSale(session,sale) ? sale.status==='completed'&&sale.provisional?.state==='finalized' : session ? session.status === "active" && !sale.provisional : false,

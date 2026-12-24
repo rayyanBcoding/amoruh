@@ -200,24 +200,30 @@ export async function cancelProvisionalSale(
     c.committedQuantity
   )
     throw new SalesError("FIFO quantity exceeds the actual commitment.", 409);
+  // Corrections retain prior products' fully reversed entries for audit.
+  // Validate the net holding by BOTH product and lot, never ignore a foreign
+  // outstanding commitment or combine equal lot IDs across products.
   const held = new Map<string, number>();
+  const heldKey = (productId: string, lotId: string) =>
+    JSON.stringify([productId, lotId]);
   for (const t of transactions ?? []) {
     if (t.saleId !== sale.id) continue;
-    if (
-      t.productId !== sale.productId ||
-      !Number.isSafeInteger(t.quantityDelta)
-    )
+    if (!Number.isSafeInteger(t.quantityDelta))
       throw new SalesError("Reservation ledger needs review.", 409);
-    held.set(t.lotId, (held.get(t.lotId) ?? 0) - t.quantityDelta);
+    const key = heldKey(t.productId, t.lotId);
+    held.set(key, (held.get(key) ?? 0) - t.quantityDelta);
   }
-  for (const [lotId, a] of expected)
-    if (held.get(lotId) !== a.quantity)
+  const expectedHeld = new Map(
+    [...expected].map(([lotId, a]) => [heldKey(sale.productId, lotId), a.quantity]),
+  );
+  for (const [key, quantity] of expectedHeld)
+    if (held.get(key) !== quantity)
       throw new SalesError(
         "Reservation ledger/FIFO changed; review before cancelling.",
         409,
       );
-  for (const [lotId, n] of held)
-    if (n !== (expected.get(lotId)?.quantity ?? 0))
+  for (const [key, quantity] of held)
+    if (quantity !== (expectedHeld.get(key) ?? 0))
       throw new SalesError(
         "Reservation ledger contains an unrecognized held quantity.",
         409,

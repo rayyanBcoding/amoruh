@@ -26,11 +26,11 @@ export interface ManualRecovery {
 }
 export const recoveryAuditKey = (id: string) =>
   `amoruh:live:manual_recovery_audit:${id}`;
-interface Guard {
+export interface Guard {
   key: string;
   value: unknown;
 }
-interface Write {
+export interface Write {
   key: string;
   value: unknown;
 }
@@ -105,20 +105,21 @@ redis.call('SET',KEYS[1],p.marker)
 return 'OK'
 `;
 type Zop = { key: string; op: "ZREM" | "ZADD"; member: string; score?: number };
-async function commit(
+export async function commit(
   key: string,
   fingerprint: string,
   guards: Guard[],
   writes: Write[],
   audits: { key: string; value: unknown }[],
   zops: Zop[] = [],
+  namespace = `amoruh:live:manual_recovery_idem:${RECOVERY_ID}`,
 ) {
   if (zops.some((z) => z.op === "ZADD" && !Number.isFinite(z.score)))
     throw new SalesError(
       "Invalid history timestamp; no correction applied.",
       409,
     );
-  const keys = [`amoruh:live:manual_recovery_idem:${RECOVERY_ID}:${key}`];
+  const keys = [`${namespace}:${key}`];
   const index = (key: string) => {
     let i = keys.indexOf(key);
     if (i < 0) {
@@ -224,7 +225,7 @@ async function sessionSales(id: string) {
     .filter((s): s is SaleRecord => !!s && s.liveSessionId === id)
     .sort((a, b) => a.id.localeCompare(b.id));
 }
-function checkCommitment(
+export function checkCommitment(
   sale: SaleRecord,
   transactions: InventoryTransaction[],
 ) {
@@ -286,7 +287,7 @@ function checkCommitment(
       409,
     );
 }
-function checkLotIdentity(sale: SaleRecord, lots: unknown) {
+export function checkLotIdentity(sale: SaleRecord, lots: unknown) {
   for (const allocation of sale.provisional!.allocations) {
     if (
       !Array.isArray(lots) ||
@@ -304,7 +305,7 @@ function checkLotIdentity(sale: SaleRecord, lots: unknown) {
       );
   }
 }
-function adjustAggregate(
+export function adjustAggregate(
   raw: Aggregate | null,
   sale: SaleRecord,
   direction: 1 | -1,
