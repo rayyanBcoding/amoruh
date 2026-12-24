@@ -29,7 +29,7 @@ function describeEvent(e: SaleAuditEvent): string {
     case "quantity_changed":
       return `quantity: ${b.quantity} → ${a.quantity}`;
     case "product_changed":
-      return `product: ${b.name ?? b.sku} → ${a.name ?? a.sku} (cost ${money(b.landedCostAtSale)} → ${money(a.landedCostAtSale)})`;
+      return `product: ${b.name ?? b.sku} → ${a.name ?? a.sku} (cost ${money(b.landedCostAtSale)} → ${money(a.landedCostAtSale)}); price ${money(b.price)} → ${money(a.price)}. ${e.reason ?? ""}`;
     case "canceled":
       return e.before?.provisional ? `Cancelled — actual reservation released. ${e.reason ?? ""}` : "Canceled — inventory restored";
     case "finalized_manual":
@@ -60,13 +60,14 @@ const ACTION_LABEL: Record<SaleAuditEvent["action"], string> = {
 interface OrderDetailModalProps {
   saleId: string;
   readOnly?: boolean;
+  allowHistoricalCorrections?: boolean;
   allowProvisionalPriceCorrection?: boolean;
   allowProvisionalCancellation?: boolean;
   onClose: () => void;
   onChanged: () => void;
 }
 
-export function OrderDetailModal({ saleId, readOnly = false, allowProvisionalPriceCorrection = false, allowProvisionalCancellation = false, onClose, onChanged }: OrderDetailModalProps) {
+export function OrderDetailModal({ saleId, readOnly = false, allowHistoricalCorrections = false, allowProvisionalPriceCorrection = false, allowProvisionalCancellation = false, onClose, onChanged }: OrderDetailModalProps) {
   const [detail, setDetail] = useState<OrderDetail | null>(null);
   const [loadError, setLoadError] = useState<string | null>(null);
   const [price, setPrice] = useState("");
@@ -100,9 +101,9 @@ export function OrderDetailModal({ saleId, readOnly = false, allowProvisionalPri
       setQuantity(String(d.row.sale.quantity));
       setNewProduct(null);
       setProductQuery("");
-      setReason(d.provisionalPriceEditable ? "Correct mistyped winning price" : "");setStockConfirmed(false);
+      setReason(d.historyEditEligible ? "Correct LIVE sale" : d.provisionalPriceEditable ? "Correct mistyped winning price" : "");setStockConfirmed(false);
       setProvisionalCancelOpen(false);setCancelStockConfirmed(false);
-      if (d.provisionalPriceEditable || d.provisionalCancelEditable) setOperator(d.session?.operator ?? "");
+      if (d.historyEditEligible || d.provisionalPriceEditable || d.provisionalCancelEditable) setOperator(d.session?.operator ?? "");
     } catch {
       setLoadError("Network error.");
     }
@@ -125,12 +126,13 @@ export function OrderDetailModal({ saleId, readOnly = false, allowProvisionalPri
   const sale = detail?.row.sale;
   const editable = Boolean(detail?.editable) && !readOnly;
   const active = detail?.row.status === "active";
-  const priceOnly = Boolean(detail?.provisionalPriceEditable) && (!readOnly || allowProvisionalPriceCorrection);
+  const historyEdit = Boolean(detail?.historyEditEligible) && (!readOnly || allowHistoricalCorrections);
+  const priceOnly = !historyEdit && Boolean(detail?.provisionalPriceEditable) && (!readOnly || allowProvisionalPriceCorrection);
   const canCancelProvisional = Boolean(detail?.provisionalCancelEditable) && (!readOnly || allowProvisionalCancellation);
   const priceValue = Number(price);
   const validPrice = price.trim() !== "" && Number.isFinite(priceValue) && priceValue >= 0 && Number.isSafeInteger(Math.round(priceValue * 100)) && Math.abs(Math.round(priceValue * 100) - priceValue * 100) < 1e-8;
   const recovery = detail?.correctionMode === 'manual_recovery';
-  const recoveryReady = !recovery || (!!operator.trim() && !!reason.trim());
+  const recoveryReady = !(recovery || historyEdit) || (!!operator.trim() && !!reason.trim());
 
   const ensureProducts = async () => {
     if (products) return;
@@ -147,9 +149,10 @@ export function OrderDetailModal({ saleId, readOnly = false, allowProvisionalPri
     const q = productQuery.trim().toLowerCase();
     if (!q || !products) return [];
     return products
-      .filter((p) => `${p.brand} ${p.name} ${p.size}`.toLowerCase().includes(q) || p.sku.toLowerCase().includes(q) || p.barcode.toLowerCase().includes(q))
+      .filter(p => p.id !== sale?.productId && p.status !== "archived" && p.inventory >= (sale?.quantity ?? 1))
+      .filter((p) => `${p.brand} ${p.name} ${p.size}`.toLowerCase().includes(q) || (p.sku ?? "").toLowerCase().includes(q) || (p.barcode ?? "").toLowerCase().includes(q))
       .slice(0, 6);
-  }, [products, productQuery]);
+  }, [products, productQuery, sale]);
 
   const changes = useMemo(() => {
     if (!sale) return {};
@@ -157,20 +160,20 @@ export function OrderDetailModal({ saleId, readOnly = false, allowProvisionalPri
     const p = Number(price);
     const q = Number(quantity);
     if (Number.isFinite(p) && price.trim() !== "" && p !== sale.price) out.newPrice = p;
-    if (!recovery && Number.isFinite(q) && quantity.trim() !== "" && q !== sale.quantity) out.newQuantity = q;
+    if (!recovery && !historyEdit && Number.isFinite(q) && quantity.trim() !== "" && q !== sale.quantity) out.newQuantity = q;
     if (newProduct && newProduct.id !== sale.productId) out.newProductId = newProduct.id;
     return out;
-  }, [sale, price, quantity, newProduct, recovery]);
+  }, [sale, price, quantity, newProduct, recovery, historyEdit]);
   const hasChanges = Object.keys(changes).length > 0;
 
   const run = async (url: string, body: Record<string, unknown>) => {
     setBusy(true);
     setError(null);
     try {
-      const res = await fetch(url, {
+      const res = await fetch(historyEdit && url === "/api/live/edit-sale" ? "/api/live/history-edit" : url, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ saleId, ...body, ...(priceOnly ? {sessionId:detail!.session!.id,operator,reason,expectedVersion:sale!.saleVersion} : recovery ? {operator,reason,expectedVersion:sale!.saleVersion,stockCorrectionConfirmed:stockConfirmed} : {}), idempotencyKey: actionKey.current }),
+        body: JSON.stringify({ saleId, ...body, ...(historyEdit && url === "/api/live/edit-sale" ? {sessionId:detail!.session!.id,operator,reason,expectedVersion:sale!.saleVersion ?? 0,stockCorrectionConfirmed:stockConfirmed} : priceOnly ? {sessionId:detail!.session!.id,operator,reason,expectedVersion:sale!.saleVersion} : recovery ? {operator,reason,expectedVersion:sale!.saleVersion,stockCorrectionConfirmed:stockConfirmed} : {}), idempotencyKey: actionKey.current }),
       });
       const payload = await res.json().catch(() => ({}));
       if (!res.ok) {
@@ -272,24 +275,24 @@ export function OrderDetailModal({ saleId, readOnly = false, allowProvisionalPri
               </div>}
             </section>}
             {sale.provisional && sale.status === "completed" && !recovery && <p className="mt-3 text-xs text-ld-muted">Payment is already confirmed. Use reconciliation refund/return review; cancelling a paid order must not automatically return shipped stock.</p>}
-            {!editable && !priceOnly && !canCancelProvisional && (
+            {!editable && !historyEdit && !priceOnly && !canCancelProvisional && (
               <p className="mt-4 rounded-lg border border-ld-border bg-ld-bg-elevated px-3 py-2 text-xs text-ld-muted">
                 {sale.provisional?.state === "released" && sale.status === "canceled" ? "Cancelled sale retained for audit; its actual reservation was released once. No restore action is available here." : recovery && !active ? "Cancelled order retained for audit; its committed stock was already restored." : detail.editable === false && detail.session?.status === "ended" ? "This Live has ended — its orders are read-only." : "Read-only."}
               </p>
             )}
 
-            {editable && recovery && <section className="mt-4 space-y-2 rounded-xl border border-ld-border p-3 text-xs text-ld-muted">
-              <p>Manual confirmed historical LIVE. Price edits move no stock; product corrections and cancellation restore only the actual commitment. Quantity and auction numbers stay unchanged.</p>
+            {((editable && recovery) || historyEdit) && <section className="mt-4 space-y-2 rounded-xl border border-ld-border p-3 text-xs text-ld-muted">
+              <p>Price edits update revenue and profit without moving stock. Product corrections restore only the original commitment and consume the replacement using FIFO. Quantity, auction number and payment status stay unchanged.</p>
               <label className="block">Operator<input aria-label="Correction operator" value={operator} onChange={e=>setOperator(e.target.value)} className="mt-1 w-full rounded border border-ld-border bg-ld-bg-elevated p-2 text-ld-white"/></label>
               <label className="block">Reason<textarea aria-label="Correction reason" maxLength={1000} value={reason} onChange={e=>setReason(e.target.value)} className="mt-1 w-full rounded border border-ld-border bg-ld-bg-elevated p-2 text-ld-white"/></label>
               <label className="block"><input aria-label="Confirm committed stock restoration" type="checkbox" checked={stockConfirmed} onChange={e=>setStockConfirmed(e.target.checked)}/> For product changes or cancellation, I verified that the original committed units were not sold/shipped, or are in hand and sellable.</label>
             </section>}
-            {editable && active && (
+            {((editable && active) || historyEdit) && (
               <form
                 className="mt-5 space-y-3 rounded-xl border border-ld-border p-4"
                 onSubmit={(e) => {
                   e.preventDefault();
-                  if (hasChanges) void run("/api/live/edit-sale", changes);
+                  if (hasChanges && validPrice && recoveryReady && (!(historyEdit || recovery) || !changes.newProductId || stockConfirmed)) void run("/api/live/edit-sale", changes);
                 }}
               >
                 <p className="text-xs font-bold uppercase tracking-widest text-ld-muted">Edit order</p>
@@ -307,7 +310,7 @@ export function OrderDetailModal({ saleId, readOnly = false, allowProvisionalPri
                     Quantity
                     <input
                       value={quantity}
-                      disabled={recovery}
+                      disabled={recovery || historyEdit}
                       onChange={(e) => setQuantity(e.target.value)}
                       inputMode="numeric"
                       className="mt-1 w-full rounded-lg border border-ld-border bg-ld-bg-elevated px-3 py-2 text-sm text-ld-white outline-none focus:border-ld-purple"
@@ -321,7 +324,7 @@ export function OrderDetailModal({ saleId, readOnly = false, allowProvisionalPri
                       <span>
                         Change to <strong>{newProduct.brand} {newProduct.name}</strong> {newProduct.size}
                         <span className="block text-[11px] text-ld-muted">
-                          Stock returns to the original product and is taken from this one; its cost becomes the cost at the time of this edit.
+                          Only the original committed quantity returns to stock. The replacement is consumed once with a new FIFO cost; profit is recalculated.
                         </span>
                       </span>
                       <button type="button" onClick={() => setNewProduct(null)} className="text-xs font-semibold text-ld-muted hover:text-ld-white">
@@ -353,9 +356,9 @@ export function OrderDetailModal({ saleId, readOnly = false, allowProvisionalPri
                               className="flex w-full items-center justify-between px-3 py-2 text-left text-sm text-ld-white hover:bg-ld-bg-elevated"
                             >
                               <span>
-                                {p.brand} {p.name} <span className="text-ld-muted">{p.size}</span>
+                                {p.brand} {p.name} <span className="block text-xs text-ld-muted">{p.concentration} · {p.size} · {p.condition} · {p.sku || p.barcode}</span>
                               </span>
-                              <span className="text-xs text-ld-muted">in stock {p.inventory}</span>
+                              <span className="text-xs text-ld-muted">available {p.inventory}</span>
                             </button>
                           ))}
                         </div>
@@ -365,7 +368,7 @@ export function OrderDetailModal({ saleId, readOnly = false, allowProvisionalPri
                 </div>
                 {error && <p className="text-sm font-medium text-ld-red">{error}</p>}
                 <div className="flex items-center gap-2">
-                  <Button type="submit" variant="cyan" size="md" disabled={busy || !hasChanges || !recoveryReady || (recovery && !!changes.newProductId && !stockConfirmed)}>
+                  <Button type="submit" variant="cyan" size="md" disabled={busy || !hasChanges || !validPrice || !recoveryReady || ((recovery || historyEdit) && !!changes.newProductId && !stockConfirmed)}>
                     {busy && !confirm ? "Saving…" : "Save changes"}
                   </Button>
                   {!hasChanges && <span className="text-xs text-ld-muted">Change a value to save.</span>}

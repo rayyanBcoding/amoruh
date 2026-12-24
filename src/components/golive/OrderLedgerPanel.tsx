@@ -68,8 +68,9 @@ function OrderRow({ row, onOpen }: { row: OrderLedgerRow; onOpen: () => void }) 
 interface OrderLedgerPanelProps {
   /** Omit for the currently active Live. */
   sessionId?: string;
-  /** Ended Lives: the ledger is browse-only. */
+  /** Keep generic mutations off; history corrections have a separate capability. */
   readOnly?: boolean;
+  allowHistoricalCorrections?: boolean;
   allowProvisionalPriceCorrection?: boolean;
   allowProvisionalCancellation?: boolean;
   /** Bump to refetch (e.g. after a sale is recorded elsewhere on the page). */
@@ -81,7 +82,7 @@ interface OrderLedgerPanelProps {
 /** The full, searchable order ledger of ONE Live Session. Reads the session's
  *  complete order set from the server (never the capped recent-sales list) and
  *  pages through it: newest first, exact `#N` matches float to the top. */
-export function OrderLedgerPanel({ sessionId, readOnly = false, allowProvisionalPriceCorrection = false, allowProvisionalCancellation = false, refreshToken = 0, onChanged }: OrderLedgerPanelProps) {
+export function OrderLedgerPanel({ sessionId, readOnly = false, allowHistoricalCorrections = false, allowProvisionalPriceCorrection = false, allowProvisionalCancellation = false, refreshToken = 0, onChanged }: OrderLedgerPanelProps) {
   const [query, setQuery] = useState("");
   const [debounced, setDebounced] = useState("");
   const [status, setStatus] = useState<OrderLedgerStatusFilter>("all");
@@ -217,6 +218,7 @@ export function OrderLedgerPanel({ sessionId, readOnly = false, allowProvisional
         <OrderDetailModal
           saleId={openSaleId}
           readOnly={readOnly}
+          allowHistoricalCorrections={allowHistoricalCorrections}
           allowProvisionalPriceCorrection={allowProvisionalPriceCorrection}
           allowProvisionalCancellation={allowProvisionalCancellation}
           onClose={() => setOpenSaleId(null)}
