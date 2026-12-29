@@ -734,8 +734,12 @@ export async function bindSessionRoom(sessionId: string, roomId: string) {
       "Historical sessions cannot be automatically backfilled.",
       409,
     );
-  const existing = await redis.get<{ roomId: string }>(PL.binding(sessionId));
-  if (existing && existing.roomId !== roomId)
+  const existing = await redis.get<import("./live-room-unlink").RoomBinding>(
+    PL.binding(sessionId),
+  );
+  if (existing?.unlink?.phase === "blocked")
+    throw new SalesError("Room unlink cleanup is pending. Resume it before relinking.", 409);
+  if (existing?.roomId && existing.roomId !== roomId)
     throw new SalesError(
       "Session already bound to another room. Do not merge auction sequences.",
       409,
@@ -748,7 +752,7 @@ export async function bindSessionRoom(sessionId: string, roomId: string) {
   if (owner && owner.sessionId !== sessionId)
     throw new SalesError("Room already claimed by another session.", 409);
   const result = await commit(
-    `bind:${sessionId}:${roomId}`,
+    `bind:${sessionId}:${roomId}${existing?.unlink ? ":after_unlink:" + existing.unlink.id : ""}`,
     sessionId,
     [
       { key: PL.session(sessionId), value: session },
@@ -762,6 +766,9 @@ export async function bindSessionRoom(sessionId: string, roomId: string) {
   );
   if (result === "CONFLICT")
     throw new SalesError("Room binding changed; refresh.", 409);
+  const latest = await redis.get<{ roomId: string | null }>(PL.binding(sessionId));
+  if (latest?.roomId !== roomId)
+    throw new SalesError("Room binding changed before linking; refresh.", 409);
   await linkRoomToSession(sessionId, roomId);
   return { roomId };
 }

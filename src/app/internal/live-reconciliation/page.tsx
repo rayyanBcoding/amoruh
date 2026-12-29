@@ -1,6 +1,7 @@
 "use client";
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
+import { UnlinkRoomRecovery } from "@/components/golive/UnlinkRoomRecovery";
 import type { LiveSession } from "@/lib/live-types";
 import type { reconciliationRows } from "@/lib/tiktok/reconciliation";
 type Detail = Awaited<ReturnType<typeof reconciliationRows>>;
@@ -136,6 +137,9 @@ export default function Reconciliation() {
           {busy ? "Working…" : "Reconcile all stored orders"}
         </button>
       </div>
+      {sessionId && /#(?:138|139)(?!\d)/.test(sessions.find(s => s.id === sessionId)?.name ?? "") && (
+        <UnlinkRoomRecovery key={sessionId} sessionId={sessionId} onChanged={() => void load(sessionId)} />
+      )}
       {detail && (
         <>
           <p>
