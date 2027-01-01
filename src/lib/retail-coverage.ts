@@ -3,7 +3,7 @@ import type { Product, LiveNotes } from "./types";
 import { buildLiveNotes, getLiveNotesView } from "./live-notes";
 import { retailIdentity, retailPriceView, retailReferenceError, type RetailIdentity, type RetailReference } from "./retail-reference";
 
-export const RETAIL_COVERAGE_VERSION = "2026-12-10-v1";
+export const RETAIL_COVERAGE_VERSION = "2027-01-01-v1";
 export interface CoverageRow {
   productId: string; identity: RetailIdentity; retailReference: RetailReference;
   liveNotes: LiveNotes | null; notesIssue: string | null; interpretation: string | null;
@@ -29,14 +29,14 @@ export function coverageTotals(products: Product[]) {
  * skipped on replay, so stopping/retrying needs no external cursor/job state.
  * updateCatalogMetadata provides whole-catalog CAS and protected-field checks. */
 export function planRetailCoverage(current: Product[], limit = 25, rows: readonly CoverageRow[] = coverageRows) {
-  const byId = new Map(rows.map((r) => [r.productId, r]));
+  const byIdentity = new Map(rows.map((r) => [JSON.stringify([r.productId, retailIdentity(r.identity)]), r]));
   const unresolvedNotes: { id: string; product: string; reason: string }[] = [];
   const missing: { id: string; product: string; reason: string }[] = [];
   const proposed = new Map<string, Product>();
   let changedNotes = 0, changedRetail = 0;
   for (const p of current) {
     const label = `${p.brand} ${p.name}`;
-    const row = byId.get(p.id);
+    const row = byIdentity.get(JSON.stringify([p.id, retailIdentity(p)]));
     if (!row || retailIdentity(row.identity) !== retailIdentity(p)) {
       if (!retailPriceView(p)) missing.push({ id:p.id, product:label, reason:"Not in the reviewed exact-identity batch, or identity changed. Research/update the manifest; never reuse a different variant." });
       if (!getLiveNotesView(p)?.keyNotes.length) unresolvedNotes.push({id:p.id,product:label,reason:"Exact identity not in the reviewed batch."});
