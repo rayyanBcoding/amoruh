@@ -16,6 +16,7 @@ import { RetailReferenceLine } from "../src/components/RetailReferenceLine";
 const coverageRows=entireCoverageRows.slice(0,315);
 const fake=installFakeRedis();
 async function main(){
+  Date.now=()=>Date.parse("2026-11-27T12:00:00Z");
   assert.equal(coverageRows.length,315);
   assert.equal(new Set(coverageRows.map(r=>r.productId)).size,315);
   const existingNotes=new Set(fixture.existingLiveNotesIds),fallback=new Set(fixture.fallbackNotesIds),inStock=new Set(fixture.inStockIds);

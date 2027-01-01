@@ -1,0 +1,1340 @@
+[
+  {
+    "productId": "p_1797288320670_n58l19",
+    "identity": {
+      "brand": "Juicy Couture",
+      "name": "Couture Couture",
+      "concentration": "Eau de Parfum",
+      "size": "3.4oz",
+      "condition": "New",
+      "barcode": "719346128070",
+      "sku": "719346128070"
+    },
+    "retailReference": {
+      "status": "estimated",
+      "priceCents": 10000,
+      "currency": "USD",
+      "referenceSize": "100 mL",
+      "concentration": "Eau de Parfum",
+      "retailer": null,
+      "sourceUrl": null,
+      "checkedAt": "2027-01-01",
+      "identityKey": "[\"Juicy Couture\",\"Couture Couture\",\"Eau de Parfum\",\"3.4oz\",\"New\",\"719346128070\",\"719346128070\"]",
+      "manuallyEdited": false,
+      "verificationNotes": "Estimated regular USD retail for Juicy Couture Couture Couture, Eau de Parfum. Named-fragrance/brand-tier estimate, not a current verified listing. Reference: 100 mL normal retail bottle; testers use the retail bottle. Uses 100 mL where available, otherwise an estimated largest standard bottle. Standard-size assumptions need review if packaging differs. Not based on inventory cost, Product.retailPrice, sales, auctions or discount prices."
+    },
+    "liveNotes": {
+      "keyNotes": [
+        "Orange blossom",
+        "Plum",
+        "Jasmine",
+        "Amber",
+        "Vanilla"
+      ],
+      "vibe": "Sweet, fruity, white floral",
+      "bestFor": "Fall/spring · daytime to dinner",
+      "source": "ai_draft",
+      "check": true,
+      "updatedAt": "2027-01-01T01:00:00.000Z"
+    },
+    "notesIssue": null,
+    "interpretation": null,
+    "notesSourceUrl": null,
+    "notesBasis": "Editorial quick-note draft for this named fragrance/concentration. Review flag retained; not claimed verified."
+  },
+  {
+    "productId": "p_1797984576013_gorqav",
+    "identity": {
+      "brand": "Paco Rabanne",
+      "name": "Invictus (Tester)",
+      "concentration": "Eau de Toilette",
+      "size": "3.4oz",
+      "condition": "New",
+      "barcode": "3349668515677",
+      "sku": "3349668515677"
+    },
+    "retailReference": {
+      "status": "estimated",
+      "priceCents": 13000,
+      "currency": "USD",
+      "referenceSize": "100 mL",
+      "concentration": "Eau de Toilette",
+      "retailer": null,
+      "sourceUrl": null,
+      "checkedAt": "2027-01-01",
+      "identityKey": "[\"Paco Rabanne\",\"Invictus (Tester)\",\"Eau de Toilette\",\"3.4oz\",\"New\",\"3349668515677\",\"3349668515677\"]",
+      "manuallyEdited": false,
+      "verificationNotes": "Estimated regular USD retail for Paco Rabanne Invictus (Tester), Eau de Toilette. Named-fragrance/brand-tier estimate, not a current verified listing. Reference: 100 mL normal retail bottle; testers use the retail bottle. Uses 100 mL where available, otherwise an estimated largest standard bottle. Standard-size assumptions need review if packaging differs. Not based on inventory cost, Product.retailPrice, sales, auctions or discount prices."
+    },
+    "liveNotes": {
+      "keyNotes": [
+        "Grapefruit",
+        "Marine accord",
+        "Bay leaf",
+        "Guaiac wood",
+        "Ambergris"
+      ],
+      "vibe": "Fresh, aquatic, woody",
+      "bestFor": "Spring/summer · daytime, casual",
+      "source": "ai_draft",
+      "check": true,
+      "updatedAt": "2027-01-01T01:00:00.000Z"
+    },
+    "notesIssue": null,
+    "interpretation": null,
+    "notesSourceUrl": null,
+    "notesBasis": "Editorial quick-note draft for this named fragrance/concentration. Review flag retained; not claimed verified."
+  },
+  {
+    "productId": "p_1798759478218_dcpr4w",
+    "identity": {
+      "brand": "Coach",
+      "name": "Signature",
+      "concentration": "Eau de Toilette",
+      "size": "2.0oz",
+      "condition": "New",
+      "barcode": "3386460086332",
+      "sku": "3386460086332"
+    },
+    "retailReference": {
+      "status": "estimated",
+      "priceCents": 13000,
+      "currency": "USD",
+      "referenceSize": "100 mL",
+      "concentration": "Eau de Toilette",
+      "retailer": null,
+      "sourceUrl": null,
+      "checkedAt": "2027-01-01",
+      "identityKey": "[\"Coach\",\"Signature\",\"Eau de Toilette\",\"2.0oz\",\"New\",\"3386460086332\",\"3386460086332\"]",
+      "manuallyEdited": false,
+      "verificationNotes": "Estimated regular USD retail for Coach Signature, Eau de Toilette. Named-fragrance/brand-tier estimate, not a current verified listing. Reference: 100 mL normal retail bottle; testers use the retail bottle. Uses 100 mL where available, otherwise an estimated largest standard bottle. Standard-size assumptions need review if packaging differs. Not based on inventory cost, Product.retailPrice, sales, auctions or discount prices."
+    },
+    "liveNotes": {
+      "keyNotes": [
+        "Nashi pear",
+        "Bergamot",
+        "Cardamom",
+        "Vetiver",
+        "Suede"
+      ],
+      "vibe": "Fresh, aromatic, softly woody",
+      "bestFor": "Spring/fall · work, everyday",
+      "source": "ai_draft",
+      "check": true,
+      "updatedAt": "2027-01-01T01:00:00.000Z"
+    },
+    "notesIssue": null,
+    "interpretation": "Coach for Men EDT 60 mL, based on the supplied SKU/barcode. Product name remains Signature.",
+    "notesSourceUrl": null,
+    "notesBasis": "Editorial quick-note draft for this named fragrance/concentration. Review flag retained; not claimed verified."
+  },
+  {
+    "productId": "p_1798759487033_dssvnq",
+    "identity": {
+      "brand": "Mont Blanc",
+      "name": "Explorer Extreme",
+      "concentration": "Parfum",
+      "size": "3.3oz",
+      "condition": "New",
+      "barcode": "3386460153805",
+      "sku": "3386460153805"
+    },
+    "retailReference": {
+      "status": "estimated",
+      "priceCents": 14500,
+      "currency": "USD",
+      "referenceSize": "100 mL",
+      "concentration": "Parfum",
+      "retailer": null,
+      "sourceUrl": null,
+      "checkedAt": "2027-01-01",
+      "identityKey": "[\"Mont Blanc\",\"Explorer Extreme\",\"Parfum\",\"3.3oz\",\"New\",\"3386460153805\",\"3386460153805\"]",
+      "manuallyEdited": false,
+      "verificationNotes": "Estimated regular USD retail for Mont Blanc Explorer Extreme, Parfum. Named-fragrance/brand-tier estimate, not a current verified listing. Reference: 100 mL normal retail bottle; testers use the retail bottle. Uses 100 mL where available, otherwise an estimated largest standard bottle. Standard-size assumptions need review if packaging differs. Not based on inventory cost, Product.retailPrice, sales, auctions or discount prices."
+    },
+    "liveNotes": {
+      "keyNotes": [
+        "Bergamot",
+        "Clary sage",
+        "Patchouli",
+        "Leather",
+        "Amber"
+      ],
+      "vibe": "Warm, woody, leathery",
+      "bestFor": "Fall/winter · evening, dinner",
+      "source": "ai_draft",
+      "check": true,
+      "updatedAt": "2027-01-01T01:00:00.000Z"
+    },
+    "notesIssue": null,
+    "interpretation": null,
+    "notesSourceUrl": null,
+    "notesBasis": "Editorial quick-note draft for this named fragrance/concentration. Review flag retained; not claimed verified."
+  },
+  {
+    "productId": "p_1798759495240_tpm3o7",
+    "identity": {
+      "brand": "Versace",
+      "name": "Pour Homme",
+      "concentration": "Eau de Toilette",
+      "size": "1.7oz",
+      "condition": "New",
+      "barcode": "8011003995950",
+      "sku": "8011003995950"
+    },
+    "retailReference": {
+      "status": "estimated",
+      "priceCents": 12000,
+      "currency": "USD",
+      "referenceSize": "100 mL",
+      "concentration": "Eau de Toilette",
+      "retailer": null,
+      "sourceUrl": null,
+      "checkedAt": "2027-01-01",
+      "identityKey": "[\"Versace\",\"Pour Homme\",\"Eau de Toilette\",\"1.7oz\",\"New\",\"8011003995950\",\"8011003995950\"]",
+      "manuallyEdited": false,
+      "verificationNotes": "Estimated regular USD retail for Versace Pour Homme, Eau de Toilette. Named-fragrance/brand-tier estimate, not a current verified listing. Reference: 100 mL normal retail bottle; testers use the retail bottle. Uses 100 mL where available, otherwise an estimated largest standard bottle. Standard-size assumptions need review if packaging differs. Not based on inventory cost, Product.retailPrice, sales, auctions or discount prices."
+    },
+    "liveNotes": {
+      "keyNotes": [
+        "Lemon",
+        "Neroli",
+        "Bergamot",
+        "Cedarwood",
+        "Musk"
+      ],
+      "vibe": "Fresh, citrus, aromatic",
+      "bestFor": "Spring/summer · daytime, office",
+      "source": "ai_draft",
+      "check": true,
+      "updatedAt": "2027-01-01T01:00:00.000Z"
+    },
+    "notesIssue": null,
+    "interpretation": null,
+    "notesSourceUrl": null,
+    "notesBasis": "Editorial quick-note draft for this named fragrance/concentration. Review flag retained; not claimed verified."
+  },
+  {
+    "productId": "p_1798759500226_nsg3if",
+    "identity": {
+      "brand": "Jean Paul Gaultier",
+      "name": "Le Beau",
+      "concentration": "Eau de Toilette",
+      "size": "4.2oz",
+      "condition": "New",
+      "barcode": "8435415017220",
+      "sku": "8435415017220"
+    },
+    "retailReference": {
+      "status": "estimated",
+      "priceCents": 16000,
+      "currency": "USD",
+      "referenceSize": "125 mL",
+      "concentration": "Eau de Toilette",
+      "retailer": null,
+      "sourceUrl": null,
+      "checkedAt": "2027-01-01",
+      "identityKey": "[\"Jean Paul Gaultier\",\"Le Beau\",\"Eau de Toilette\",\"4.2oz\",\"New\",\"8435415017220\",\"8435415017220\"]",
+      "manuallyEdited": false,
+      "verificationNotes": "Estimated regular USD retail for Jean Paul Gaultier Le Beau, Eau de Toilette. Named-fragrance/brand-tier estimate, not a current verified listing. Reference: 125 mL normal retail bottle; testers use the retail bottle. Uses 100 mL where available, otherwise an estimated largest standard bottle. Standard-size assumptions need review if packaging differs. Not based on inventory cost, Product.retailPrice, sales, auctions or discount prices."
+    },
+    "liveNotes": {
+      "keyNotes": [
+        "Bergamot",
+        "Coconut wood",
+        "Tonka bean"
+      ],
+      "vibe": "Fresh, tropical, sweet woody",
+      "bestFor": "Spring/summer · vacation, casual dates",
+      "source": "ai_draft",
+      "check": true,
+      "updatedAt": "2027-01-01T01:00:00.000Z"
+    },
+    "notesIssue": null,
+    "interpretation": null,
+    "notesSourceUrl": null,
+    "notesBasis": "Editorial quick-note draft for this named fragrance/concentration. Review flag retained; not claimed verified."
+  },
+  {
+    "productId": "p_1798759514950_3u20oc",
+    "identity": {
+      "brand": "Jean Paul Gaultier",
+      "name": "Le Male Elixir Absolu (Tester)",
+      "concentration": "Parfum Intense",
+      "size": "4.2oz",
+      "condition": "New",
+      "barcode": "8435415102384",
+      "sku": "8435415102384"
+    },
+    "retailReference": {
+      "status": "estimated",
+      "priceCents": 24400,
+      "currency": "USD",
+      "referenceSize": "200 mL",
+      "concentration": "Parfum Intense",
+      "retailer": null,
+      "sourceUrl": null,
+      "checkedAt": "2027-01-01",
+      "identityKey": "[\"Jean Paul Gaultier\",\"Le Male Elixir Absolu (Tester)\",\"Parfum Intense\",\"4.2oz\",\"New\",\"8435415102384\",\"8435415102384\"]",
+      "manuallyEdited": false,
+      "verificationNotes": "Estimated regular USD retail for Jean Paul Gaultier Le Male Elixir Absolu (Tester), Parfum Intense. Named-fragrance/brand-tier estimate, not a current verified listing. Reference: 200 mL normal retail bottle; testers use the retail bottle. Uses 100 mL where available, otherwise an estimated largest standard bottle. Standard-size assumptions need review if packaging differs. Not based on inventory cost, Product.retailPrice, sales, auctions or discount prices. Earlier official 200 mL observation was $244; used here as an estimate, not a new verification."
+    },
+    "liveNotes": {
+      "keyNotes": [
+        "Plum",
+        "Lavender",
+        "Tonka bean"
+      ],
+      "vibe": "Rich, fruity, warm",
+      "bestFor": "Fall/winter · evening, dates",
+      "source": "ai_draft",
+      "check": true,
+      "updatedAt": "2027-01-01T01:00:00.000Z"
+    },
+    "notesIssue": null,
+    "interpretation": null,
+    "notesSourceUrl": null,
+    "notesBasis": "Editorial quick-note draft for this named fragrance/concentration. Review flag retained; not claimed verified."
+  },
+  {
+    "productId": "p_1798759524345_yc9ycs",
+    "identity": {
+      "brand": "Burberry",
+      "name": "Goddess Intense",
+      "concentration": "Eau de Parfum",
+      "size": "3.3oz",
+      "condition": "New",
+      "barcode": "3616304967122",
+      "sku": "3616304967122"
+    },
+    "retailReference": {
+      "status": "estimated",
+      "priceCents": 18500,
+      "currency": "USD",
+      "referenceSize": "100 mL",
+      "concentration": "Eau de Parfum",
+      "retailer": null,
+      "sourceUrl": null,
+      "checkedAt": "2027-01-01",
+      "identityKey": "[\"Burberry\",\"Goddess Intense\",\"Eau de Parfum\",\"3.3oz\",\"New\",\"3616304967122\",\"3616304967122\"]",
+      "manuallyEdited": false,
+      "verificationNotes": "Estimated regular USD retail for Burberry Goddess Intense, Eau de Parfum. Named-fragrance/brand-tier estimate, not a current verified listing. Reference: 100 mL normal retail bottle; testers use the retail bottle. Uses 100 mL where available, otherwise an estimated largest standard bottle. Standard-size assumptions need review if packaging differs. Not based on inventory cost, Product.retailPrice, sales, auctions or discount prices."
+    },
+    "liveNotes": {
+      "keyNotes": [
+        "Lavender",
+        "Vanilla infusion",
+        "Vanilla caviar",
+        "Vanilla absolute",
+        "Patchouli"
+      ],
+      "vibe": "Deep vanilla, aromatic, woody",
+      "bestFor": "Fall/winter · evening, dates",
+      "source": "ai_draft",
+      "check": true,
+      "updatedAt": "2027-01-01T01:00:00.000Z"
+    },
+    "notesIssue": null,
+    "interpretation": null,
+    "notesSourceUrl": null,
+    "notesBasis": "Editorial quick-note draft for this named fragrance/concentration. Review flag retained; not claimed verified."
+  },
+  {
+    "productId": "p_1798759541432_61iwil",
+    "identity": {
+      "brand": "Coach",
+      "name": "Dreams Sunset",
+      "concentration": "Eau de Parfum",
+      "size": "2.0oz",
+      "condition": "New",
+      "barcode": "3386460123518",
+      "sku": "3386460123518"
+    },
+    "retailReference": {
+      "status": "estimated",
+      "priceCents": 13200,
+      "currency": "USD",
+      "referenceSize": "90 mL",
+      "concentration": "Eau de Parfum",
+      "retailer": null,
+      "sourceUrl": null,
+      "checkedAt": "2027-01-01",
+      "identityKey": "[\"Coach\",\"Dreams Sunset\",\"Eau de Parfum\",\"2.0oz\",\"New\",\"3386460123518\",\"3386460123518\"]",
+      "manuallyEdited": false,
+      "verificationNotes": "Estimated regular USD retail for Coach Dreams Sunset, Eau de Parfum. Named-fragrance/brand-tier estimate, not a current verified listing. Reference: 90 mL normal retail bottle; testers use the retail bottle. Uses 100 mL where available, otherwise an estimated largest standard bottle. Standard-size assumptions need review if packaging differs. Not based on inventory cost, Product.retailPrice, sales, auctions or discount prices."
+    },
+    "liveNotes": {
+      "keyNotes": [
+        "Pear",
+        "Bergamot",
+        "Jasmine",
+        "Vanilla",
+        "Tonka bean"
+      ],
+      "vibe": "Soft, fruity floral, creamy",
+      "bestFor": "Spring/fall · daytime, dinner",
+      "source": "ai_draft",
+      "check": true,
+      "updatedAt": "2027-01-01T01:00:00.000Z"
+    },
+    "notesIssue": null,
+    "interpretation": null,
+    "notesSourceUrl": null,
+    "notesBasis": "Editorial quick-note draft for this named fragrance/concentration. Review flag retained; not claimed verified."
+  },
+  {
+    "productId": "p_1798759551998_2r9s9o",
+    "identity": {
+      "brand": "Dolce & Gabbana",
+      "name": "Dolce Shine",
+      "concentration": "Eau de Parfum",
+      "size": "2.5oz",
+      "condition": "New",
+      "barcode": "8057971180042",
+      "sku": "8057971180042"
+    },
+    "retailReference": {
+      "status": "estimated",
+      "priceCents": 14000,
+      "currency": "USD",
+      "referenceSize": "75 mL",
+      "concentration": "Eau de Parfum",
+      "retailer": null,
+      "sourceUrl": null,
+      "checkedAt": "2027-01-01",
+      "identityKey": "[\"Dolce & Gabbana\",\"Dolce Shine\",\"Eau de Parfum\",\"2.5oz\",\"New\",\"8057971180042\",\"8057971180042\"]",
+      "manuallyEdited": false,
+      "verificationNotes": "Estimated regular USD retail for Dolce & Gabbana Dolce Shine, Eau de Parfum. Named-fragrance/brand-tier estimate, not a current verified listing. Reference: 75 mL normal retail bottle; testers use the retail bottle. Uses 100 mL where available, otherwise an estimated largest standard bottle. Standard-size assumptions need review if packaging differs. Not based on inventory cost, Product.retailPrice, sales, auctions or discount prices."
+    },
+    "liveNotes": {
+      "keyNotes": [
+        "Mango",
+        "Quince",
+        "Jasmine",
+        "Orange blossom",
+        "Sandalwood"
+      ],
+      "vibe": "Sunny, tropical, white floral",
+      "bestFor": "Spring/summer · daytime, vacation",
+      "source": "ai_draft",
+      "check": true,
+      "updatedAt": "2027-01-01T01:00:00.000Z"
+    },
+    "notesIssue": null,
+    "interpretation": null,
+    "notesSourceUrl": null,
+    "notesBasis": "Editorial quick-note draft for this named fragrance/concentration. Review flag retained; not claimed verified."
+  },
+  {
+    "productId": "p_1798759578151_myf74i",
+    "identity": {
+      "brand": "Dolce & Gabbana",
+      "name": "The Only One Intense",
+      "concentration": "Eau de Parfum",
+      "size": "1.7oz",
+      "condition": "New",
+      "barcode": "8057971186679",
+      "sku": "8057971186679"
+    },
+    "retailReference": {
+      "status": "estimated",
+      "priceCents": 15500,
+      "currency": "USD",
+      "referenceSize": "100 mL",
+      "concentration": "Eau de Parfum",
+      "retailer": null,
+      "sourceUrl": null,
+      "checkedAt": "2027-01-01",
+      "identityKey": "[\"Dolce & Gabbana\",\"The Only One Intense\",\"Eau de Parfum\",\"1.7oz\",\"New\",\"8057971186679\",\"8057971186679\"]",
+      "manuallyEdited": false,
+      "verificationNotes": "Estimated regular USD retail for Dolce & Gabbana The Only One Intense, Eau de Parfum. Named-fragrance/brand-tier estimate, not a current verified listing. Reference: 100 mL normal retail bottle; testers use the retail bottle. Uses 100 mL where available, otherwise an estimated largest standard bottle. Standard-size assumptions need review if packaging differs. Not based on inventory cost, Product.retailPrice, sales, auctions or discount prices."
+    },
+    "liveNotes": {
+      "keyNotes": [
+        "Neroli",
+        "Green apple",
+        "Jasmine",
+        "Coconut",
+        "Vanilla"
+      ],
+      "vibe": "Creamy, white floral, warm",
+      "bestFor": "Fall/winter · dinner, date night",
+      "source": "ai_draft",
+      "check": true,
+      "updatedAt": "2027-01-01T01:00:00.000Z"
+    },
+    "notesIssue": null,
+    "interpretation": null,
+    "notesSourceUrl": null,
+    "notesBasis": "Editorial quick-note draft for this named fragrance/concentration. Review flag retained; not claimed verified."
+  },
+  {
+    "productId": "p_1798759583494_m9ayxc",
+    "identity": {
+      "brand": "Katy Perry",
+      "name": "Mad Potion",
+      "concentration": "Eau de Parfum",
+      "size": "3.4oz",
+      "condition": "New",
+      "barcode": "3607343820318",
+      "sku": "3607343820318"
+    },
+    "retailReference": {
+      "status": "estimated",
+      "priceCents": 6500,
+      "currency": "USD",
+      "referenceSize": "100 mL",
+      "concentration": "Eau de Parfum",
+      "retailer": null,
+      "sourceUrl": null,
+      "checkedAt": "2027-01-01",
+      "identityKey": "[\"Katy Perry\",\"Mad Potion\",\"Eau de Parfum\",\"3.4oz\",\"New\",\"3607343820318\",\"3607343820318\"]",
+      "manuallyEdited": false,
+      "verificationNotes": "Estimated regular USD retail for Katy Perry Mad Potion, Eau de Parfum. Named-fragrance/brand-tier estimate, not a current verified listing. Reference: 100 mL normal retail bottle; testers use the retail bottle. Uses 100 mL where available, otherwise an estimated largest standard bottle. Standard-size assumptions need review if packaging differs. Not based on inventory cost, Product.retailPrice, sales, auctions or discount prices."
+    },
+    "liveNotes": {
+      "keyNotes": [
+        "Vanilla orchid",
+        "Apple",
+        "Bourbon vanilla",
+        "Jasmine",
+        "Musk"
+      ],
+      "vibe": "Sweet vanilla, soft, playful",
+      "bestFor": "Fall/winter · casual days, cozy evenings",
+      "source": "ai_draft",
+      "check": true,
+      "updatedAt": "2027-01-01T01:00:00.000Z"
+    },
+    "notesIssue": null,
+    "interpretation": null,
+    "notesSourceUrl": null,
+    "notesBasis": "Editorial quick-note draft for this named fragrance/concentration. Review flag retained; not claimed verified."
+  },
+  {
+    "productId": "p_1798759587255_77fz8w",
+    "identity": {
+      "brand": "Katy Perry",
+      "name": "Purr",
+      "concentration": "Eau de Parfum",
+      "size": "3.4oz",
+      "condition": "New",
+      "barcode": "3607349312459",
+      "sku": "3607349312459"
+    },
+    "retailReference": {
+      "status": "estimated",
+      "priceCents": 6500,
+      "currency": "USD",
+      "referenceSize": "100 mL",
+      "concentration": "Eau de Parfum",
+      "retailer": null,
+      "sourceUrl": null,
+      "checkedAt": "2027-01-01",
+      "identityKey": "[\"Katy Perry\",\"Purr\",\"Eau de Parfum\",\"3.4oz\",\"New\",\"3607349312459\",\"3607349312459\"]",
+      "manuallyEdited": false,
+      "verificationNotes": "Estimated regular USD retail for Katy Perry Purr, Eau de Parfum. Named-fragrance/brand-tier estimate, not a current verified listing. Reference: 100 mL normal retail bottle; testers use the retail bottle. Uses 100 mL where available, otherwise an estimated largest standard bottle. Standard-size assumptions need review if packaging differs. Not based on inventory cost, Product.retailPrice, sales, auctions or discount prices."
+    },
+    "liveNotes": {
+      "keyNotes": [
+        "Peach",
+        "Apple",
+        "Gardenia",
+        "Vanilla",
+        "Coconut"
+      ],
+      "vibe": "Fruity, floral, creamy",
+      "bestFor": "Spring/fall · everyday, casual dates",
+      "source": "ai_draft",
+      "check": true,
+      "updatedAt": "2027-01-01T01:00:00.000Z"
+    },
+    "notesIssue": null,
+    "interpretation": null,
+    "notesSourceUrl": null,
+    "notesBasis": "Editorial quick-note draft for this named fragrance/concentration. Review flag retained; not claimed verified."
+  },
+  {
+    "productId": "p_1798759589869_6gxqsk",
+    "identity": {
+      "brand": "Katy Perry",
+      "name": "Royal Revolution",
+      "concentration": "Eau de Parfum",
+      "size": "3.4oz",
+      "condition": "New",
+      "barcode": "3607349843076",
+      "sku": "3607349843076"
+    },
+    "retailReference": {
+      "status": "estimated",
+      "priceCents": 6500,
+      "currency": "USD",
+      "referenceSize": "100 mL",
+      "concentration": "Eau de Parfum",
+      "retailer": null,
+      "sourceUrl": null,
+      "checkedAt": "2027-01-01",
+      "identityKey": "[\"Katy Perry\",\"Royal Revolution\",\"Eau de Parfum\",\"3.4oz\",\"New\",\"3607349843076\",\"3607349843076\"]",
+      "manuallyEdited": false,
+      "verificationNotes": "Estimated regular USD retail for Katy Perry Royal Revolution, Eau de Parfum. Named-fragrance/brand-tier estimate, not a current verified listing. Reference: 100 mL normal retail bottle; testers use the retail bottle. Uses 100 mL where available, otherwise an estimated largest standard bottle. Standard-size assumptions need review if packaging differs. Not based on inventory cost, Product.retailPrice, sales, auctions or discount prices."
+    },
+    "liveNotes": {
+      "keyNotes": [
+        "Pomegranate",
+        "Pink freesia",
+        "Orange blossom",
+        "Sandalwood",
+        "Musk"
+      ],
+      "vibe": "Bright fruit, floral, woody",
+      "bestFor": "Spring/fall · daytime to evening",
+      "source": "ai_draft",
+      "check": true,
+      "updatedAt": "2027-01-01T01:00:00.000Z"
+    },
+    "notesIssue": null,
+    "interpretation": null,
+    "notesSourceUrl": null,
+    "notesBasis": "Editorial quick-note draft for this named fragrance/concentration. Review flag retained; not claimed verified."
+  },
+  {
+    "productId": "p_1798759597107_box74u",
+    "identity": {
+      "brand": "Maison Margiela",
+      "name": "Replica Lazy Sunday Morning",
+      "concentration": "Eau de Toilette",
+      "size": "3.4oz",
+      "condition": "New",
+      "barcode": "3605521932464",
+      "sku": "3605521932464"
+    },
+    "retailReference": {
+      "status": "verified",
+      "priceCents": 17000,
+      "currency": "USD",
+      "referenceSize": "100 mL",
+      "concentration": "Eau de Toilette",
+      "retailer": "Official brand website",
+      "sourceUrl": "https://www.maisonmargiela-fragrances.us/fragrances/replica-eau-de-toilette/replica-lazy-sunday-morning/MM009.html",
+      "checkedAt": "2027-01-01",
+      "identityKey": "[\"Maison Margiela\",\"Replica Lazy Sunday Morning\",\"Eau de Toilette\",\"3.4oz\",\"New\",\"3605521932464\",\"3605521932464\"]",
+      "manuallyEdited": false,
+      "verificationNotes": "Official US product-page ProductGroup/hasVariant JSON-LD identifies GTIN 3605521932464, 100 mL EDT spray bottle, USD 170. Visible product metadata also shows USD 170. This is the bottle, not a refill/subscription price. Checked January 1, 2027."
+    },
+    "liveNotes": {
+      "keyNotes": [
+        "Lily of the valley",
+        "White musk",
+        "Iris",
+        "Ambrette seeds"
+      ],
+      "vibe": "Fresh linen, clean, soft floral",
+      "bestFor": "Spring/summer · daytime, work, relaxing",
+      "source": "researched",
+      "updatedAt": "2027-01-01T01:00:00.000Z"
+    },
+    "notesIssue": null,
+    "interpretation": null,
+    "notesSourceUrl": "https://www.maisonmargiela-fragrances.us/fragrances/replica-eau-de-toilette/replica-lazy-sunday-morning/MM009.html",
+    "notesBasis": "Official fragrance description names lily of the valley, white musks, iris and ambrette seeds; editorial vibe/best-for summarizes the brand description."
+  },
+  {
+    "productId": "p_1798759603420_agougm",
+    "identity": {
+      "brand": "Mont Blanc",
+      "name": "Signature",
+      "concentration": "Eau de Parfum",
+      "size": "1.7oz",
+      "condition": "New",
+      "barcode": "3386460113595",
+      "sku": "3386460113595"
+    },
+    "retailReference": {
+      "status": "estimated",
+      "priceCents": 13000,
+      "currency": "USD",
+      "referenceSize": "90 mL",
+      "concentration": "Eau de Parfum",
+      "retailer": null,
+      "sourceUrl": null,
+      "checkedAt": "2027-01-01",
+      "identityKey": "[\"Mont Blanc\",\"Signature\",\"Eau de Parfum\",\"1.7oz\",\"New\",\"3386460113595\",\"3386460113595\"]",
+      "manuallyEdited": false,
+      "verificationNotes": "Estimated regular USD retail for Mont Blanc Signature, Eau de Parfum. Named-fragrance/brand-tier estimate, not a current verified listing. Reference: 90 mL normal retail bottle; testers use the retail bottle. Uses 100 mL where available, otherwise an estimated largest standard bottle. Standard-size assumptions need review if packaging differs. Not based on inventory cost, Product.retailPrice, sales, auctions or discount prices."
+    },
+    "liveNotes": {
+      "keyNotes": [
+        "Clementine",
+        "Magnolia",
+        "Ylang-ylang",
+        "Vanilla",
+        "White musk"
+      ],
+      "vibe": "Creamy, floral, softly musky",
+      "bestFor": "Spring/fall · everyday, office",
+      "source": "ai_draft",
+      "check": true,
+      "updatedAt": "2027-01-01T01:00:00.000Z"
+    },
+    "notesIssue": null,
+    "interpretation": null,
+    "notesSourceUrl": null,
+    "notesBasis": "Editorial quick-note draft for this named fragrance/concentration. Review flag retained; not claimed verified."
+  },
+  {
+    "productId": "p_1798759613930_8qdik8",
+    "identity": {
+      "brand": "Versace",
+      "name": "Yellow Diamond",
+      "concentration": "Eau de Toilette",
+      "size": "1.7oz",
+      "condition": "New",
+      "barcode": "8011003804559",
+      "sku": "8011003804559"
+    },
+    "retailReference": {
+      "status": "estimated",
+      "priceCents": 13000,
+      "currency": "USD",
+      "referenceSize": "90 mL",
+      "concentration": "Eau de Toilette",
+      "retailer": null,
+      "sourceUrl": null,
+      "checkedAt": "2027-01-01",
+      "identityKey": "[\"Versace\",\"Yellow Diamond\",\"Eau de Toilette\",\"1.7oz\",\"New\",\"8011003804559\",\"8011003804559\"]",
+      "manuallyEdited": false,
+      "verificationNotes": "Estimated regular USD retail for Versace Yellow Diamond, Eau de Toilette. Named-fragrance/brand-tier estimate, not a current verified listing. Reference: 90 mL normal retail bottle; testers use the retail bottle. Uses 100 mL where available, otherwise an estimated largest standard bottle. Standard-size assumptions need review if packaging differs. Not based on inventory cost, Product.retailPrice, sales, auctions or discount prices."
+    },
+    "liveNotes": {
+      "keyNotes": [
+        "Lemon",
+        "Pear",
+        "Neroli",
+        "Freesia",
+        "Musk"
+      ],
+      "vibe": "Sparkling citrus, light floral",
+      "bestFor": "Spring/summer · daytime, work",
+      "source": "ai_draft",
+      "check": true,
+      "updatedAt": "2027-01-01T01:00:00.000Z"
+    },
+    "notesIssue": null,
+    "interpretation": null,
+    "notesSourceUrl": null,
+    "notesBasis": "Editorial quick-note draft for this named fragrance/concentration. Review flag retained; not claimed verified."
+  },
+  {
+    "productId": "p_1798759653218_r5zavt",
+    "identity": {
+      "brand": "Jean Paul Gaultier",
+      "name": "Scandal",
+      "concentration": "Eau de Toilette",
+      "size": "3.4oz",
+      "condition": "New",
+      "barcode": "8435415051828",
+      "sku": "8435415051828"
+    },
+    "retailReference": {
+      "status": "estimated",
+      "priceCents": 14500,
+      "currency": "USD",
+      "referenceSize": "100 mL",
+      "concentration": "Eau de Toilette",
+      "retailer": null,
+      "sourceUrl": null,
+      "checkedAt": "2027-01-01",
+      "identityKey": "[\"Jean Paul Gaultier\",\"Scandal\",\"Eau de Toilette\",\"3.4oz\",\"New\",\"8435415051828\",\"8435415051828\"]",
+      "manuallyEdited": false,
+      "verificationNotes": "Estimated regular USD retail for Jean Paul Gaultier Scandal, Eau de Toilette. Named-fragrance/brand-tier estimate, not a current verified listing. Reference: 100 mL normal retail bottle; testers use the retail bottle. Uses 100 mL where available, otherwise an estimated largest standard bottle. Standard-size assumptions need review if packaging differs. Not based on inventory cost, Product.retailPrice, sales, auctions or discount prices."
+    },
+    "liveNotes": {
+      "keyNotes": [
+        "Clary sage",
+        "Caramel",
+        "Tonka bean",
+        "Vetiver"
+      ],
+      "vibe": "Sweet, aromatic, warm woody",
+      "bestFor": "Fall/winter · parties, dates",
+      "source": "ai_draft",
+      "check": true,
+      "updatedAt": "2027-01-01T01:00:00.000Z"
+    },
+    "notesIssue": null,
+    "interpretation": null,
+    "notesSourceUrl": null,
+    "notesBasis": "Editorial quick-note draft for this named fragrance/concentration. Review flag retained; not claimed verified."
+  },
+  {
+    "productId": "p_1798759659474_610y00",
+    "identity": {
+      "brand": "Jean Paul Gaultier",
+      "name": "Le Beau Paradise Garden",
+      "concentration": "Eau de Parfum",
+      "size": "4.2oz",
+      "condition": "New",
+      "barcode": "8435415091275",
+      "sku": "8435415091275"
+    },
+    "retailReference": {
+      "status": "estimated",
+      "priceCents": 17500,
+      "currency": "USD",
+      "referenceSize": "125 mL",
+      "concentration": "Eau de Parfum",
+      "retailer": null,
+      "sourceUrl": null,
+      "checkedAt": "2027-01-01",
+      "identityKey": "[\"Jean Paul Gaultier\",\"Le Beau Paradise Garden\",\"Eau de Parfum\",\"4.2oz\",\"New\",\"8435415091275\",\"8435415091275\"]",
+      "manuallyEdited": false,
+      "verificationNotes": "Estimated regular USD retail for Jean Paul Gaultier Le Beau Paradise Garden, Eau de Parfum. Named-fragrance/brand-tier estimate, not a current verified listing. Reference: 125 mL normal retail bottle; testers use the retail bottle. Uses 100 mL where available, otherwise an estimated largest standard bottle. Standard-size assumptions need review if packaging differs. Not based on inventory cost, Product.retailPrice, sales, auctions or discount prices."
+    },
+    "liveNotes": {
+      "keyNotes": [
+        "Green fig",
+        "Coconut",
+        "Mint",
+        "Ginger",
+        "Sandalwood"
+      ],
+      "vibe": "Green, tropical, creamy",
+      "bestFor": "Spring/summer · vacation, casual dates",
+      "source": "ai_draft",
+      "check": true,
+      "updatedAt": "2027-01-01T01:00:00.000Z"
+    },
+    "notesIssue": null,
+    "interpretation": null,
+    "notesSourceUrl": null,
+    "notesBasis": "Editorial quick-note draft for this named fragrance/concentration. Review flag retained; not claimed verified."
+  },
+  {
+    "productId": "p_1798759663244_u5tjtm",
+    "identity": {
+      "brand": "Giorgio Armani",
+      "name": "Armani Code",
+      "concentration": "Eau de Toilette",
+      "size": "1.7oz",
+      "condition": "New",
+      "barcode": "3614273636582",
+      "sku": "3614273636582"
+    },
+    "retailReference": {
+      "status": "estimated",
+      "priceCents": 15000,
+      "currency": "USD",
+      "referenceSize": "125 mL",
+      "concentration": "Eau de Toilette",
+      "retailer": null,
+      "sourceUrl": null,
+      "checkedAt": "2027-01-01",
+      "identityKey": "[\"Giorgio Armani\",\"Armani Code\",\"Eau de Toilette\",\"1.7oz\",\"New\",\"3614273636582\",\"3614273636582\"]",
+      "manuallyEdited": false,
+      "verificationNotes": "Estimated regular USD retail for Giorgio Armani Armani Code, Eau de Toilette. Named-fragrance/brand-tier estimate, not a current verified listing. Reference: 125 mL normal retail bottle; testers use the retail bottle. Uses 100 mL where available, otherwise an estimated largest standard bottle. Standard-size assumptions need review if packaging differs. Not based on inventory cost, Product.retailPrice, sales, auctions or discount prices."
+    },
+    "liveNotes": {
+      "keyNotes": [
+        "Green mandarin",
+        "Lavandin",
+        "Tonka bean",
+        "Cedarwood"
+      ],
+      "vibe": "Citrus, aromatic, smooth woody",
+      "bestFor": "Spring/fall · work, dinner",
+      "source": "ai_draft",
+      "check": true,
+      "updatedAt": "2027-01-01T01:00:00.000Z"
+    },
+    "notesIssue": null,
+    "interpretation": null,
+    "notesSourceUrl": null,
+    "notesBasis": "Editorial quick-note draft for this named fragrance/concentration. Review flag retained; not claimed verified."
+  },
+  {
+    "productId": "p_1798759669370_155mcl",
+    "identity": {
+      "brand": "Ralph Lauren",
+      "name": "Polo Red",
+      "concentration": "Eau de Toilette",
+      "size": "4.2oz",
+      "condition": "New",
+      "barcode": "3605970416003",
+      "sku": "3605970416003"
+    },
+    "retailReference": {
+      "status": "estimated",
+      "priceCents": 16500,
+      "currency": "USD",
+      "referenceSize": "200 mL",
+      "concentration": "Eau de Toilette",
+      "retailer": null,
+      "sourceUrl": null,
+      "checkedAt": "2027-01-01",
+      "identityKey": "[\"Ralph Lauren\",\"Polo Red\",\"Eau de Toilette\",\"4.2oz\",\"New\",\"3605970416003\",\"3605970416003\"]",
+      "manuallyEdited": false,
+      "verificationNotes": "Estimated regular USD retail for Ralph Lauren Polo Red, Eau de Toilette. Named-fragrance/brand-tier estimate, not a current verified listing. Reference: 200 mL normal retail bottle; testers use the retail bottle. Uses 100 mL where available, otherwise an estimated largest standard bottle. Standard-size assumptions need review if packaging differs. Not based on inventory cost, Product.retailPrice, sales, auctions or discount prices."
+    },
+    "liveNotes": {
+      "keyNotes": [
+        "Red grapefruit",
+        "Cranberry",
+        "Saffron",
+        "Coffee",
+        "Amber"
+      ],
+      "vibe": "Zesty, spicy, warm",
+      "bestFor": "Fall/spring · daytime to night out",
+      "source": "ai_draft",
+      "check": true,
+      "updatedAt": "2027-01-01T01:00:00.000Z"
+    },
+    "notesIssue": null,
+    "interpretation": null,
+    "notesSourceUrl": null,
+    "notesBasis": "Editorial quick-note draft for this named fragrance/concentration. Review flag retained; not claimed verified."
+  },
+  {
+    "productId": "p_1798759683919_h2augz",
+    "identity": {
+      "brand": "Moschino",
+      "name": "Toy Boy (Tester)",
+      "concentration": "Eau de Parfum",
+      "size": "3.4oz",
+      "condition": "New",
+      "barcode": "8011003845163",
+      "sku": "8011003845163"
+    },
+    "retailReference": {
+      "status": "estimated",
+      "priceCents": 13000,
+      "currency": "USD",
+      "referenceSize": "100 mL",
+      "concentration": "Eau de Parfum",
+      "retailer": null,
+      "sourceUrl": null,
+      "checkedAt": "2027-01-01",
+      "identityKey": "[\"Moschino\",\"Toy Boy (Tester)\",\"Eau de Parfum\",\"3.4oz\",\"New\",\"8011003845163\",\"8011003845163\"]",
+      "manuallyEdited": false,
+      "verificationNotes": "Estimated regular USD retail for Moschino Toy Boy (Tester), Eau de Parfum. Named-fragrance/brand-tier estimate, not a current verified listing. Reference: 100 mL normal retail bottle; testers use the retail bottle. Uses 100 mL where available, otherwise an estimated largest standard bottle. Standard-size assumptions need review if packaging differs. Not based on inventory cost, Product.retailPrice, sales, auctions or discount prices."
+    },
+    "liveNotes": {
+      "keyNotes": [
+        "Pink pepper",
+        "Pear",
+        "Rose",
+        "Vetiver",
+        "Sandalwood"
+      ],
+      "vibe": "Spicy rose, fresh woods",
+      "bestFor": "Spring/fall · evening, dressy occasions",
+      "source": "ai_draft",
+      "check": true,
+      "updatedAt": "2027-01-01T01:00:00.000Z"
+    },
+    "notesIssue": null,
+    "interpretation": null,
+    "notesSourceUrl": null,
+    "notesBasis": "Editorial quick-note draft for this named fragrance/concentration. Review flag retained; not claimed verified."
+  },
+  {
+    "productId": "p_1798759735573_7h5avg",
+    "identity": {
+      "brand": "Jean Paul Gaultier",
+      "name": "Scandal Elixir (Tester)",
+      "concentration": "Parfum",
+      "size": "2.7oz",
+      "condition": "New",
+      "barcode": "8435415114141",
+      "sku": "8435415114141"
+    },
+    "retailReference": {
+      "status": "estimated",
+      "priceCents": 20000,
+      "currency": "USD",
+      "referenceSize": "80 mL",
+      "concentration": "Parfum",
+      "retailer": null,
+      "sourceUrl": null,
+      "checkedAt": "2027-01-01",
+      "identityKey": "[\"Jean Paul Gaultier\",\"Scandal Elixir (Tester)\",\"Parfum\",\"2.7oz\",\"New\",\"8435415114141\",\"8435415114141\"]",
+      "manuallyEdited": false,
+      "verificationNotes": "Estimated regular USD retail for Jean Paul Gaultier Scandal Elixir (Tester), Parfum. Named-fragrance/brand-tier estimate, not a current verified listing. Reference: 80 mL normal retail bottle; testers use the retail bottle. Uses 100 mL where available, otherwise an estimated largest standard bottle. Standard-size assumptions need review if packaging differs. Not based on inventory cost, Product.retailPrice, sales, auctions or discount prices."
+    },
+    "liveNotes": {
+      "keyNotes": [
+        "Blackberry",
+        "Jasmine",
+        "Patchouli"
+      ],
+      "vibe": "Dark fruity, floral, rich",
+      "bestFor": "Fall/winter · evening, date night",
+      "source": "ai_draft",
+      "check": true,
+      "updatedAt": "2027-01-01T01:00:00.000Z"
+    },
+    "notesIssue": null,
+    "interpretation": "Scandal Elixir female Parfum, 80 mL tester; distinct from male Scandal EDT and other Scandal flankers. Draft notes/size reference retain review status.",
+    "notesSourceUrl": null,
+    "notesBasis": "Editorial quick-note draft for this named fragrance/concentration. Review flag retained; not claimed verified."
+  },
+  {
+    "productId": "p_1798759776910_r2gnpj",
+    "identity": {
+      "brand": "Moschino",
+      "name": "Toy 2 Bubble Gum (Tester)",
+      "concentration": "Eau de Toilette",
+      "size": "3.4oz",
+      "condition": "New",
+      "barcode": "8011003864515",
+      "sku": "8011003864515"
+    },
+    "retailReference": {
+      "status": "estimated",
+      "priceCents": 11000,
+      "currency": "USD",
+      "referenceSize": "100 mL",
+      "concentration": "Eau de Toilette",
+      "retailer": null,
+      "sourceUrl": null,
+      "checkedAt": "2027-01-01",
+      "identityKey": "[\"Moschino\",\"Toy 2 Bubble Gum (Tester)\",\"Eau de Toilette\",\"3.4oz\",\"New\",\"8011003864515\",\"8011003864515\"]",
+      "manuallyEdited": false,
+      "verificationNotes": "Estimated regular USD retail for Moschino Toy 2 Bubble Gum (Tester), Eau de Toilette. Named-fragrance/brand-tier estimate, not a current verified listing. Reference: 100 mL normal retail bottle; testers use the retail bottle. Uses 100 mL where available, otherwise an estimated largest standard bottle. Standard-size assumptions need review if packaging differs. Not based on inventory cost, Product.retailPrice, sales, auctions or discount prices."
+    },
+    "liveNotes": {
+      "keyNotes": [
+        "Bubble gum accord",
+        "Candied fruit",
+        "Rose",
+        "Peach",
+        "Musk"
+      ],
+      "vibe": "Sweet, playful, rosy",
+      "bestFor": "Spring/summer · casual daytime",
+      "source": "ai_draft",
+      "check": true,
+      "updatedAt": "2027-01-01T01:00:00.000Z"
+    },
+    "notesIssue": null,
+    "interpretation": null,
+    "notesSourceUrl": null,
+    "notesBasis": "Editorial quick-note draft for this named fragrance/concentration. Review flag retained; not claimed verified."
+  },
+  {
+    "productId": "p_1798759787718_nxc94b",
+    "identity": {
+      "brand": "Moschino",
+      "name": "Toy 2 Pearl (Tester)",
+      "concentration": "Eau de Parfum",
+      "size": "3.4oz",
+      "condition": "New",
+      "barcode": "8011003878628",
+      "sku": "8011003878628"
+    },
+    "retailReference": {
+      "status": "estimated",
+      "priceCents": 12000,
+      "currency": "USD",
+      "referenceSize": "100 mL",
+      "concentration": "Eau de Parfum",
+      "retailer": null,
+      "sourceUrl": null,
+      "checkedAt": "2027-01-01",
+      "identityKey": "[\"Moschino\",\"Toy 2 Pearl (Tester)\",\"Eau de Parfum\",\"3.4oz\",\"New\",\"8011003878628\",\"8011003878628\"]",
+      "manuallyEdited": false,
+      "verificationNotes": "Estimated regular USD retail for Moschino Toy 2 Pearl (Tester), Eau de Parfum. Named-fragrance/brand-tier estimate, not a current verified listing. Reference: 100 mL normal retail bottle; testers use the retail bottle. Uses 100 mL where available, otherwise an estimated largest standard bottle. Standard-size assumptions need review if packaging differs. Not based on inventory cost, Product.retailPrice, sales, auctions or discount prices."
+    },
+    "liveNotes": {
+      "keyNotes": [
+        "Lemon sorbet",
+        "Oregano",
+        "Jasmine",
+        "Freesia",
+        "Musk"
+      ],
+      "vibe": "Fresh citrus, floral, musky",
+      "bestFor": "Spring/summer · daytime, vacation",
+      "source": "ai_draft",
+      "check": true,
+      "updatedAt": "2027-01-01T01:00:00.000Z"
+    },
+    "notesIssue": null,
+    "interpretation": null,
+    "notesSourceUrl": null,
+    "notesBasis": "Editorial quick-note draft for this named fragrance/concentration. Review flag retained; not claimed verified."
+  },
+  {
+    "productId": "p_1798759822755_cku15s",
+    "identity": {
+      "brand": "Versace",
+      "name": "Dylan Blue (Tester)",
+      "concentration": "Eau de Parfum",
+      "size": "3.4oz",
+      "condition": "New",
+      "barcode": "8011003839148",
+      "sku": "8011003839148"
+    },
+    "retailReference": {
+      "status": "estimated",
+      "priceCents": 15000,
+      "currency": "USD",
+      "referenceSize": "100 mL",
+      "concentration": "Eau de Parfum",
+      "retailer": null,
+      "sourceUrl": null,
+      "checkedAt": "2027-01-01",
+      "identityKey": "[\"Versace\",\"Dylan Blue (Tester)\",\"Eau de Parfum\",\"3.4oz\",\"New\",\"8011003839148\",\"8011003839148\"]",
+      "manuallyEdited": false,
+      "verificationNotes": "Estimated regular USD retail for Versace Dylan Blue (Tester), Eau de Parfum. Named-fragrance/brand-tier estimate, not a current verified listing. Reference: 100 mL normal retail bottle; testers use the retail bottle. Uses 100 mL where available, otherwise an estimated largest standard bottle. Standard-size assumptions need review if packaging differs. Not based on inventory cost, Product.retailPrice, sales, auctions or discount prices."
+    },
+    "liveNotes": {
+      "keyNotes": [
+        "Blackcurrant",
+        "Granny Smith apple",
+        "Rose",
+        "Jasmine",
+        "Musk"
+      ],
+      "vibe": "Crisp fruity, floral, woody",
+      "bestFor": "Spring/summer · daytime, dinner",
+      "source": "ai_draft",
+      "check": true,
+      "updatedAt": "2027-01-01T01:00:00.000Z"
+    },
+    "notesIssue": null,
+    "interpretation": "Dylan Blue Pour Femme EDP. Do not reuse the male Dylan Blue EDT notes or price.",
+    "notesSourceUrl": null,
+    "notesBasis": "Editorial quick-note draft for this named fragrance/concentration. Review flag retained; not claimed verified."
+  },
+  {
+    "productId": "p_1798759833080_a7tczr",
+    "identity": {
+      "brand": "Versace",
+      "name": "Eros Pour Femme (Tester)",
+      "concentration": "Eau de Parfum",
+      "size": "3.4oz",
+      "condition": "New",
+      "barcode": "8011003823581",
+      "sku": "8011003823581"
+    },
+    "retailReference": {
+      "status": "estimated",
+      "priceCents": 15500,
+      "currency": "USD",
+      "referenceSize": "100 mL",
+      "concentration": "Eau de Parfum",
+      "retailer": null,
+      "sourceUrl": null,
+      "checkedAt": "2027-01-01",
+      "identityKey": "[\"Versace\",\"Eros Pour Femme (Tester)\",\"Eau de Parfum\",\"3.4oz\",\"New\",\"8011003823581\",\"8011003823581\"]",
+      "manuallyEdited": false,
+      "verificationNotes": "Estimated regular USD retail for Versace Eros Pour Femme (Tester), Eau de Parfum. Named-fragrance/brand-tier estimate, not a current verified listing. Reference: 100 mL normal retail bottle; testers use the retail bottle. Uses 100 mL where available, otherwise an estimated largest standard bottle. Standard-size assumptions need review if packaging differs. Not based on inventory cost, Product.retailPrice, sales, auctions or discount prices."
+    },
+    "liveNotes": {
+      "keyNotes": [
+        "Sicilian lemon",
+        "Pomegranate",
+        "Jasmine",
+        "Peony",
+        "Sandalwood"
+      ],
+      "vibe": "Bright citrus, floral, sensual",
+      "bestFor": "Spring/summer · daytime to dates",
+      "source": "ai_draft",
+      "check": true,
+      "updatedAt": "2027-01-01T01:00:00.000Z"
+    },
+    "notesIssue": null,
+    "interpretation": null,
+    "notesSourceUrl": null,
+    "notesBasis": "Editorial quick-note draft for this named fragrance/concentration. Review flag retained; not claimed verified."
+  },
+  {
+    "productId": "p_1798759868046_c179qa",
+    "identity": {
+      "brand": "Mont Blanc",
+      "name": "Explorer",
+      "concentration": "Eau de Parfum",
+      "size": "2.0oz",
+      "condition": "New",
+      "barcode": "3386460101042",
+      "sku": "3386460101042"
+    },
+    "retailReference": {
+      "status": "estimated",
+      "priceCents": 13000,
+      "currency": "USD",
+      "referenceSize": "100 mL",
+      "concentration": "Eau de Parfum",
+      "retailer": null,
+      "sourceUrl": null,
+      "checkedAt": "2027-01-01",
+      "identityKey": "[\"Mont Blanc\",\"Explorer\",\"Eau de Parfum\",\"2.0oz\",\"New\",\"3386460101042\",\"3386460101042\"]",
+      "manuallyEdited": false,
+      "verificationNotes": "Estimated regular USD retail for Mont Blanc Explorer, Eau de Parfum. Named-fragrance/brand-tier estimate, not a current verified listing. Reference: 100 mL normal retail bottle; testers use the retail bottle. Uses 100 mL where available, otherwise an estimated largest standard bottle. Standard-size assumptions need review if packaging differs. Not based on inventory cost, Product.retailPrice, sales, auctions or discount prices."
+    },
+    "liveNotes": {
+      "keyNotes": [
+        "Bergamot",
+        "Pink pepper",
+        "Vetiver",
+        "Leather",
+        "Patchouli"
+      ],
+      "vibe": "Fresh, woody, earthy",
+      "bestFor": "Spring/fall · office, everyday",
+      "source": "ai_draft",
+      "check": true,
+      "updatedAt": "2027-01-01T01:00:00.000Z"
+    },
+    "notesIssue": null,
+    "interpretation": null,
+    "notesSourceUrl": null,
+    "notesBasis": "Editorial quick-note draft for this named fragrance/concentration. Review flag retained; not claimed verified."
+  },
+  {
+    "productId": "p_1798759872964_2s3hge",
+    "identity": {
+      "brand": "Dolce & Gabbana",
+      "name": "Light Blue Summer Vibes",
+      "concentration": "Eau de Toilette",
+      "size": "3.3oz",
+      "condition": "New",
+      "barcode": "8057971183500",
+      "sku": "8057971183500"
+    },
+    "retailReference": {
+      "status": "estimated",
+      "priceCents": 14000,
+      "currency": "USD",
+      "referenceSize": "100 mL",
+      "concentration": "Eau de Toilette",
+      "retailer": null,
+      "sourceUrl": null,
+      "checkedAt": "2027-01-01",
+      "identityKey": "[\"Dolce & Gabbana\",\"Light Blue Summer Vibes\",\"Eau de Toilette\",\"3.3oz\",\"New\",\"8057971183500\",\"8057971183500\"]",
+      "manuallyEdited": false,
+      "verificationNotes": "Estimated regular USD retail for Dolce & Gabbana Light Blue Summer Vibes, Eau de Toilette. Named-fragrance/brand-tier estimate, not a current verified listing. Reference: 100 mL normal retail bottle; testers use the retail bottle. Uses 100 mL where available, otherwise an estimated largest standard bottle. Standard-size assumptions need review if packaging differs. Not based on inventory cost, Product.retailPrice, sales, auctions or discount prices."
+    },
+    "liveNotes": {
+      "keyNotes": [
+        "Calabrian bergamot",
+        "Peach",
+        "Cedarwood"
+      ],
+      "vibe": "Fresh, fruity, woody",
+      "bestFor": "Summer · daytime, vacation",
+      "source": "ai_draft",
+      "check": true,
+      "updatedAt": "2027-01-01T01:00:00.000Z"
+    },
+    "notesIssue": null,
+    "interpretation": "Light Blue Summer Vibes female EDT (bergamot/peach/cedar), not the Pour Homme lemon/cypress variant.",
+    "notesSourceUrl": null,
+    "notesBasis": "Editorial quick-note draft for this named fragrance/concentration. Review flag retained; not claimed verified."
+  },
+  {
+    "productId": "p_1798761115483_hylu4w",
+    "identity": {
+      "brand": "Moschino",
+      "name": "Toy 2 Bubble Gum (Tester)",
+      "concentration": "Eau de Toilette",
+      "size": "3.4oz",
+      "condition": "New",
+      "barcode": "8011003864508",
+      "sku": "8011003864508"
+    },
+    "retailReference": {
+      "status": "estimated",
+      "priceCents": 11000,
+      "currency": "USD",
+      "referenceSize": "100 mL",
+      "concentration": "Eau de Toilette",
+      "retailer": null,
+      "sourceUrl": null,
+      "checkedAt": "2027-01-01",
+      "identityKey": "[\"Moschino\",\"Toy 2 Bubble Gum (Tester)\",\"Eau de Toilette\",\"3.4oz\",\"New\",\"8011003864508\",\"8011003864508\"]",
+      "manuallyEdited": false,
+      "verificationNotes": "Estimated regular USD retail for Moschino Toy 2 Bubble Gum (Tester), Eau de Toilette. Named-fragrance/brand-tier estimate, not a current verified listing. Reference: 100 mL normal retail bottle; testers use the retail bottle. Uses 100 mL where available, otherwise an estimated largest standard bottle. Standard-size assumptions need review if packaging differs. Not based on inventory cost, Product.retailPrice, sales, auctions or discount prices."
+    },
+    "liveNotes": {
+      "keyNotes": [
+        "Bubble gum accord",
+        "Candied fruit",
+        "Rose",
+        "Peach",
+        "Musk"
+      ],
+      "vibe": "Sweet, playful, rosy",
+      "bestFor": "Spring/summer · casual daytime",
+      "source": "ai_draft",
+      "check": true,
+      "updatedAt": "2027-01-01T01:00:00.000Z"
+    },
+    "notesIssue": null,
+    "interpretation": null,
+    "notesSourceUrl": null,
+    "notesBasis": "Editorial quick-note draft for this named fragrance/concentration. Review flag retained; not claimed verified."
+  },
+  {
+    "productId": "p_1795746083238_y5h7zs",
+    "identity": {
+      "brand": "Azzaro",
+      "name": "The Most Wanted Intense EDP",
+      "concentration": "Parfum",
+      "size": "3.38oz",
+      "condition": "New",
+      "barcode": "3614273638852",
+      "sku": "3614273638852"
+    },
+    "retailReference": {
+      "status": "estimated",
+      "priceCents": 15500,
+      "currency": "USD",
+      "referenceSize": "100 mL",
+      "concentration": "Parfum",
+      "retailer": null,
+      "sourceUrl": null,
+      "checkedAt": "2027-01-01",
+      "identityKey": "[\"Azzaro\",\"The Most Wanted Intense EDP\",\"Parfum\",\"3.38oz\",\"New\",\"3614273638852\",\"3614273638852\"]",
+      "manuallyEdited": false,
+      "verificationNotes": "Reviewed current-identity estimate, not a verified current listing. Same barcode/concentration retail tier as the prior reference; 100 mL normal retail bottle. Current name says Intense EDP but structured concentration and existing notes indicate Parfum. Preserve all identity fields/notes; estimate is for the stored Parfum concentration and same barcode, not a verified EDP substitution. Operator should review labeling."
+    },
+    "liveNotes": null,
+    "notesIssue": null,
+    "interpretation": "Current name says Intense EDP but structured concentration and existing notes indicate Parfum. Preserve all identity fields/notes; estimate is for the stored Parfum concentration and same barcode, not a verified EDP substitution. Operator should review labeling.",
+    "notesSourceUrl": null,
+    "notesBasis": "Existing saved notes preserved unchanged; this row repairs only an unusable retail identity reference."
+  },
+  {
+    "productId": "p_1796945211431_v276g8",
+    "identity": {
+      "brand": "Versace ",
+      "name": "Versace for Women",
+      "concentration": "Eau de Parfum",
+      "size": "1.7oz",
+      "condition": "New",
+      "barcode": "8018365250260",
+      "sku": "8018365250260"
+    },
+    "retailReference": {
+      "status": "estimated",
+      "priceCents": 10500,
+      "currency": "USD",
+      "referenceSize": "100 mL",
+      "concentration": "Eau de Parfum",
+      "retailer": null,
+      "sourceUrl": null,
+      "checkedAt": "2027-01-01",
+      "identityKey": "[\"Versace \",\"Versace for Women\",\"Eau de Parfum\",\"1.7oz\",\"New\",\"8018365250260\",\"8018365250260\"]",
+      "manuallyEdited": false,
+      "verificationNotes": "Reviewed current-identity estimate, not a verified current listing. Same barcode/concentration retail tier as the prior reference; 100 mL normal retail bottle. Current brand includes a trailing space and the product was renamed Versace for Women. Same supplied EDP concentration/size/SKU/barcode as the earlier Versace (W) record. Exact current identity explicitly reviewed; no global whitespace/name normalization. Existing good notes are preserved."
+    },
+    "liveNotes": null,
+    "notesIssue": null,
+    "interpretation": "Current brand includes a trailing space and the product was renamed Versace for Women. Same supplied EDP concentration/size/SKU/barcode as the earlier Versace (W) record. Exact current identity explicitly reviewed; no global whitespace/name normalization. Existing good notes are preserved.",
+    "notesSourceUrl": null,
+    "notesBasis": "Existing saved notes preserved unchanged; this row repairs only an unusable retail identity reference."
+  }
+]

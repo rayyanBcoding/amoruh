@@ -5,6 +5,7 @@ import snapshot from './fixtures/catalog-refresh-2026-11-27.json';
 import { coverageRows, coverageTotals, planRetailCoverage } from '../src/lib/retail-coverage';
 import { retailReferenceError, retailIdentity, retailPriceView } from '../src/lib/retail-reference';
 import type { Product } from '../src/lib/types';
+Date.now=()=>Date.parse('2026-11-27T12:00:00Z');
 const products=snapshot.map(p=>({...p,cost:12.34,retailPrice:987,lootPrice:40,minPrice:25,notes:'Synthetic protected sentinel'})) as unknown as Product[];
 const before=JSON.stringify(products);
 assert.equal(products.length,361);
